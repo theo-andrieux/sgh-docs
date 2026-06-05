@@ -1,0 +1,25 @@
+fast_heat_solv.factories
+========================
+
+.. py:module:: fast_heat_solv.factories
+
+.. autoapi-nested-parse::
+
+   Factory implementations for CPU and GPU simulation backends.
+
+   **Internal Implementation Detail**
+
+   Preferably use the high-level runner (StandaloneHeatRunner) or create solvers
+   directly via the solver classes instead of using factory patterns.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/fast_heat_solv/factories/base/index
+
+

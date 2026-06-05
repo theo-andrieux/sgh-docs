@@ -1,0 +1,211 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fastHeatSolv Documentation &mdash; fastHeatSolv 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Theory &amp; Physics" href="theory.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            fastHeatSolv
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory &amp; Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation &amp; Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="outputs.html">Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="status.html">Status &amp; Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing &amp; Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ARCHITECTURE.html">Architecture &amp; Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">fastHeatSolv</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">fastHeatSolv Documentation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="fastheatsolv-documentation">
+<h1>fastHeatSolv Documentation<a class="headerlink" href="#fastheatsolv-documentation" title="Link to this heading"></a></h1>
+<p><strong>A fast spectral-Galerkin solver for the non-linear heat equation in metal additive manufacturing.</strong></p>
+<p>fastHeatSolv resolves the transient thermal field of a scanning laser — including phase change,
+evaporative cooling, and convection — on cuboid domains, driving the laser directly from G-code.
+By integrating the linear diffusion exactly in a spectral eigenbasis and confining the
+non-linear work to the boundary and the melt pool, it reaches finite-element fidelity while
+running on both CPU and GPU backends.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="_images/fig_lines_2.png"><img alt="Simulation of a laser path with fastHeatSolv" src="_images/fig_lines_2.png" style="width: 500px;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>Simulation of a laser path with fastHeatSolv.</em></span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="tip admonition">
+<p class="admonition-title">Scanned this from a poster?</p>
+<p>Start with the <a class="reference internal" href="theory.html"><span class="doc">Theory &amp; Physics</span></a> (how the method works) and the <a class="reference internal" href="validation.html"><span class="doc">Validation &amp; Results</span></a>
+(how it compares against analytical, finite-element, and published references). The code is
+not yet public — see <a class="reference internal" href="status.html"><span class="doc">Status &amp; Access</span></a> for access.</p>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory &amp; Physics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#problem-governing-equation">Problem &amp; governing equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#model-reduction">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#spectral-galerkin-discretisation">Spectral (Galerkin) discretisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#time-integration">Time integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#dimensional-reduction-why-it-s-fast">Dimensional reduction — why it’s fast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#notation-units">Notation &amp; units</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation &amp; Results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#against-analytical-solutions-linear-regime">Against analytical solutions (linear regime)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#against-a-finite-element-reference-non-linear-regime">Against a finite-element reference (non-linear regime)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#application-to-a-literature-case-study">Application to a literature case study</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#installing-the-project">Installing the Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#running-simulations">Running Simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#building-the-documentation">Building the Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#property-reference">Property Reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="outputs.html">Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#a-standard-test">A Standard Test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#library-integration">Library Integration</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">About:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="status.html">Status &amp; Access</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="status.html#code-availability">Code availability</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing &amp; Contact</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="citing.html#contact">Contact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="citing.html#license">License</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Developer Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ARCHITECTURE.html">Architecture &amp; Design</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ARCHITECTURE.html#directory-structure">Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ARCHITECTURE.html#component-descriptions">Component Descriptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ARCHITECTURE.html#architecture-diagram">Architecture Diagram</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/fast_heat_solv/index.html">fast_heat_solv</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="theory.html" class="btn btn-neutral float-right" title="Theory &amp; Physics" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Laboratoire de Mécanique des Solides (LMS), École Polytechnique.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

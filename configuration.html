@@ -1,0 +1,237 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuration Guide &mdash; fastHeatSolv 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Output Types" href="outputs.html" />
+    <link rel="prev" title="Installation" href="installation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            fastHeatSolv
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory &amp; Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation &amp; Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Configuration Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#property-reference">Property Reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#simulation"><code class="docutils literal notranslate"><span class="pre">simulation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#domain"><code class="docutils literal notranslate"><span class="pre">domain</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#material"><code class="docutils literal notranslate"><span class="pre">material</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#laser"><code class="docutils literal notranslate"><span class="pre">laser</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#io"><code class="docutils literal notranslate"><span class="pre">io</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#global-dataclass-simulationcontext">Global Dataclass <code class="docutils literal notranslate"><span class="pre">SimulationContext</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="outputs.html">Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="status.html">Status &amp; Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing &amp; Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ARCHITECTURE.html">Architecture &amp; Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">fastHeatSolv</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Configuration Guide</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/configuration.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="configuration-guide">
+<h1>Configuration Guide<a class="headerlink" href="#configuration-guide" title="Link to this heading"></a></h1>
+<p>Simulations are configured with YAML files that map the physical properties and runtime
+settings. Example configurations live under <code class="docutils literal notranslate"><span class="pre">simulations/config/</span></code>; this page mirrors
+<a class="reference download internal" download="" href="_downloads/7e9b03cf6de805c6324e1d72f494ce38/standard_test.yaml"><code class="xref download docutils literal notranslate"><span class="pre">standard_test.yaml</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Physical quantities are written as a <code class="docutils literal notranslate"><span class="pre">{value,</span> <span class="pre">unit}</span></code> mapping, for example:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">dt</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.5e-6</span>
+<span class="w">  </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;s&quot;</span>
+</pre></div>
+</div>
+<p>A plain scalar (<code class="docutils literal notranslate"><span class="pre">dt:</span> <span class="pre">2.5e-6</span></code>) is also accepted; the unit then defaults to the SI unit listed
+below.</p>
+</div>
+<section id="property-reference">
+<h2>Property Reference<a class="headerlink" href="#property-reference" title="Link to this heading"></a></h2>
+<section id="simulation">
+<h3><code class="docutils literal notranslate"><span class="pre">simulation</span></code><a class="headerlink" href="#simulation" title="Link to this heading"></a></h3>
+<p>Declares the run and solver behavior.</p>
+<ul class="simple">
+<li><p><strong>name</strong>: Identifier tag for the run (<code class="docutils literal notranslate"><span class="pre">str</span></code>).</p></li>
+<li><p><strong>method</strong>: Solver type (<code class="docutils literal notranslate"><span class="pre">str</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;spectral&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;fem&quot;</span></code>).</p></li>
+<li><p><strong>backend</strong>: Execution device (<code class="docutils literal notranslate"><span class="pre">str</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cpu&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;gpu&quot;</span></code>).</p></li>
+<li><p><strong>duration</strong>: Total physical simulation time (<code class="docutils literal notranslate"><span class="pre">s</span></code>).</p></li>
+<li><p><strong>dt</strong>: Time step size (<code class="docutils literal notranslate"><span class="pre">s</span></code>).</p></li>
+<li><p><strong>update_interval</strong>: Steps between ETA prints to the terminal (<code class="docutils literal notranslate"><span class="pre">int</span></code>).</p></li>
+</ul>
+</section>
+<section id="domain">
+<h3><code class="docutils literal notranslate"><span class="pre">domain</span></code><a class="headerlink" href="#domain" title="Link to this heading"></a></h3>
+<p>Dimensions and grid resolution.</p>
+<ul class="simple">
+<li><p><strong>size</strong>: Box dimensions <code class="docutils literal notranslate"><span class="pre">[Lx,</span> <span class="pre">Ly,</span> <span class="pre">Lz]</span></code> in metres.</p></li>
+<li><p><strong>mesh</strong>: Grid resolution <code class="docutils literal notranslate"><span class="pre">[nx,</span> <span class="pre">ny,</span> <span class="pre">nz]</span></code> (integers).</p></li>
+</ul>
+</section>
+<section id="material">
+<h3><code class="docutils literal notranslate"><span class="pre">material</span></code><a class="headerlink" href="#material" title="Link to this heading"></a></h3>
+<p>Physical material parameters.</p>
+<ul class="simple">
+<li><p><strong>name</strong>: Material label (<code class="docutils literal notranslate"><span class="pre">str</span></code>).</p></li>
+<li><p><strong>rho</strong>: Density (<code class="docutils literal notranslate"><span class="pre">kg/m3</span></code>)</p></li>
+<li><p><strong>k</strong>: Thermal conductivity (<code class="docutils literal notranslate"><span class="pre">W/(m.K)</span></code>)</p></li>
+<li><p><strong>Cp</strong>: Specific heat capacity (<code class="docutils literal notranslate"><span class="pre">J/(kg.K)</span></code>)</p></li>
+<li><p><strong>L_f</strong>: Latent heat of fusion (<code class="docutils literal notranslate"><span class="pre">J/kg</span></code>)</p></li>
+<li><p><strong>T_solidus</strong>: Solidus temperature (<code class="docutils literal notranslate"><span class="pre">K</span></code>)</p></li>
+<li><p><strong>T_liquidus</strong>: Liquidus temperature (<code class="docutils literal notranslate"><span class="pre">K</span></code>)</p></li>
+<li><p><strong>T0</strong>: Initial / ambient temperature (<code class="docutils literal notranslate"><span class="pre">K</span></code>)</p></li>
+<li><p><strong>h_conv</strong>: Convective heat transfer coefficient (<code class="docutils literal notranslate"><span class="pre">W/(m2.K)</span></code>)</p></li>
+<li><p><strong>DeltaH_LV</strong>: Specific enthalpy of vaporization (<code class="docutils literal notranslate"><span class="pre">J/kg</span></code>)</p></li>
+<li><p><strong>R_v</strong>: Specific gas constant for vapor (<code class="docutils literal notranslate"><span class="pre">J/(kg.K)</span></code>)</p></li>
+<li><p><strong>Pa</strong>: Ambient pressure (<code class="docutils literal notranslate"><span class="pre">Pa</span></code>)</p></li>
+<li><p><strong>T_boil</strong>: Boiling temperature (<code class="docutils literal notranslate"><span class="pre">K</span></code>)</p></li>
+</ul>
+</section>
+<section id="laser">
+<h3><code class="docutils literal notranslate"><span class="pre">laser</span></code><a class="headerlink" href="#laser" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>radius</strong>: Beam radius (<code class="docutils literal notranslate"><span class="pre">m</span></code>).</p></li>
+<li><p><strong>absorptivity</strong>: Power fraction absorbed (dimensionless, 0–1; a plain scalar).</p></li>
+<li><p><strong>power_nominal</strong>: Nominal emitted power (<code class="docutils literal notranslate"><span class="pre">W</span></code>).</p></li>
+<li><p><strong>path</strong>: <code class="docutils literal notranslate"><span class="pre">type</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;gcode&quot;</span></code>) and <code class="docutils literal notranslate"><span class="pre">file</span></code> pointing to the path file.</p></li>
+</ul>
+</section>
+<section id="io">
+<h3><code class="docutils literal notranslate"><span class="pre">io</span></code><a class="headerlink" href="#io" title="Link to this heading"></a></h3>
+<p>Export settings controlling what is saved and when.</p>
+<ul class="simple">
+<li><p><strong>output_interval</strong>: Steps between outputs during the run (<code class="docutils literal notranslate"><span class="pre">int</span></code>). Set the value to <code class="docutils literal notranslate"><span class="pre">null</span></code> to
+disable periodic outputs.</p></li>
+<li><p><strong>outputs</strong>: Output types saved at each interval (e.g. <code class="docutils literal notranslate"><span class="pre">full_volume</span></code>). See <a class="reference internal" href="outputs.html#output-types"><span class="std std-ref">Output Types</span></a>.</p></li>
+<li><p><strong>at_end</strong>: Output types saved once at the end (e.g. <code class="docutils literal notranslate"><span class="pre">profiles</span></code>, <code class="docutils literal notranslate"><span class="pre">cut_views</span></code>). See
+<a class="reference internal" href="outputs.html#output-types"><span class="std std-ref">Output Types</span></a>.</p></li>
+<li><p><strong>profiles_locations</strong>: Optional. <code class="docutils literal notranslate"><span class="pre">'laser'</span></code>, <code class="docutils literal notranslate"><span class="pre">'hotspot'</span></code>, or an explicit <code class="docutils literal notranslate"><span class="pre">[x,</span> <span class="pre">y]</span></code> in metres.</p></li>
+<li><p><strong>cut_views_planes</strong>: Optional. Planes for 2D cut views (<code class="docutils literal notranslate"><span class="pre">xy</span></code>, <code class="docutils literal notranslate"><span class="pre">yz</span></code>, <code class="docutils literal notranslate"><span class="pre">xz</span></code>).</p></li>
+</ul>
+</section>
+<section id="global-dataclass-simulationcontext">
+<h3>Global Dataclass <code class="docutils literal notranslate"><span class="pre">SimulationContext</span></code><a class="headerlink" href="#global-dataclass-simulationcontext" title="Link to this heading"></a></h3>
+<p>All configuration sections are deserialized into a unified <code class="docutils literal notranslate"><span class="pre">SimulationContext</span></code> object passed to
+the Abstract Factory.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fast_heat_solv.core.parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumParams</span><span class="p">,</span> <span class="n">GeomParams</span><span class="p">,</span> <span class="n">MaterialParams</span><span class="p">,</span> <span class="n">IOParams</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fast_heat_solv.core.laser</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaserPath</span>
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimulationContext</span><span class="p">:</span>
+    <span class="n">num</span><span class="p">:</span> <span class="n">NumParams</span>
+    <span class="n">geom</span><span class="p">:</span> <span class="n">GeomParams</span>
+    <span class="n">mat</span><span class="p">:</span> <span class="n">MaterialParams</span>
+    <span class="n">laser_path</span><span class="p">:</span> <span class="n">LaserPath</span>
+    <span class="n">io</span><span class="p">:</span> <span class="n">IOParams</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;spectral&quot;</span>
+    <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;cpu&quot;</span>
+</pre></div>
+</div>
+</content>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="outputs.html" class="btn btn-neutral float-right" title="Output Types" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Laboratoire de Mécanique des Solides (LMS), École Polytechnique.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

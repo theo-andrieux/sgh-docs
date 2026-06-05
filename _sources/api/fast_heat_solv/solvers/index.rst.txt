@@ -1,0 +1,23 @@
+fast_heat_solv.solvers
+======================
+
+.. py:module:: fast_heat_solv.solvers
+
+.. autoapi-nested-parse::
+
+   Concrete solver implementations.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/fast_heat_solv/solvers/base/index
+   /api/fast_heat_solv/solvers/spectral_cpu/index
+   /api/fast_heat_solv/solvers/spectral_cpu_linear/index
+   /api/fast_heat_solv/solvers/spectral_gpu/index
+
+

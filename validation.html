@@ -1,0 +1,267 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validation &amp; Results &mdash; fastHeatSolv 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Installation" href="installation.html" />
+    <link rel="prev" title="Theory &amp; Physics" href="theory.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            fastHeatSolv
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory &amp; Physics</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Validation &amp; Results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#against-analytical-solutions-linear-regime">Against analytical solutions (linear regime)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#against-a-finite-element-reference-non-linear-regime">Against a finite-element reference (non-linear regime)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#application-to-a-literature-case-study">Application to a literature case study</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="outputs.html">Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="status.html">Status &amp; Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing &amp; Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ARCHITECTURE.html">Architecture &amp; Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">fastHeatSolv</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Validation &amp; Results</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/validation.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="validation-results">
+<h1>Validation &amp; Results<a class="headerlink" href="#validation-results" title="Link to this heading"></a></h1>
+<p>fastHeatSolv has been checked against three references: closed-form analytical solutions in the
+linear regime, a finite-element (FE) model in the non-linear regime, and a published case study.
+In each case it reproduces the reference temperature field at a lower computational cost than an
+implicit FE solver.</p>
+<section id="against-analytical-solutions-linear-regime">
+<h2>Against analytical solutions (linear regime)<a class="headerlink" href="#against-analytical-solutions-linear-regime" title="Link to this heading"></a></h2>
+<p>In the linear regime the moving-source solutions of Rosenthal (point source) and Eagar–Tsai
+(distributed Gaussian beam) provide exact references. The spectral solver is analytically exact
+here up to truncation, and its centreline temperature on the top surface follows the Eagar–Tsai
+solution.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="_images/linear_lines.png"><img alt="Centreline temperature for Rosenthal, Eagar–Tsai and spectral solutions" src="_images/linear_lines.png" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Temperature along the centreline on the top surface, comparing the Rosenthal, Eagar–Tsai and
+spectral (SG) solutions.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Refining the spectral resolution lowers the relative <span class="math notranslate nohighlight">\(L^2\)</span> error, with exponential convergence
+in the in-plane directions (<span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span>). Convergence in the build direction (<span class="math notranslate nohighlight">\(z\)</span>) is slower,
+reflecting the steep gradients of the localized surface heat source.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="_images/error_analytical_three_plots.png"><img alt="Relative L2 error versus number of modes per direction" src="_images/error_analytical_three_plots.png" style="width: 55%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Relative <span class="math notranslate nohighlight">\(L^2\)</span> error between the spectral and analytical solutions versus the number of modes
+in each direction (log–log).</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="against-a-finite-element-reference-non-linear-regime">
+<h2>Against a finite-element reference (non-linear regime)<a class="headerlink" href="#against-a-finite-element-reference-non-linear-regime" title="Link to this heading"></a></h2>
+<p>Once latent heat of fusion and evaporative cooling enter, no closed form exists, so the spectral
+solver is compared against an FE model that solves the same governing equations on the same
+domain with the same properties. The cut views show the spectral solver resolving the near-source
+gradients and the melt-pool shape, in agreement with FE and distinct from the analytical
+solution, which omits latent heat and evaporation.</p>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="_images/cut_stacked_y.png"><img alt="xz-plane cut views for analytical, FE and spectral models" src="_images/cut_stacked_y.png" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Cut views of the temperature field in the <span class="math notranslate nohighlight">\(xz\)</span> plane: (a) Eagar–Tsai analytical, (b) finite
+element, (c) spectral.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="_images/nonlinear_lines.png"><img alt="Centreline temperature for analytical, FE and spectral models (non-linear)" src="_images/nonlinear_lines.png" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Centreline temperature on the top surface comparing the Eagar–Tsai, FE and spectral solutions
+in the non-linear regime.</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>As in the analytical case, refining the modal resolution lowers the error of the spectral
+solution against the FE reference, again exponentially.</p>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="_images/error_FE_spectral_modes.png"><img alt="Relative L2 error between spectral and FE solutions versus modes" src="_images/error_FE_spectral_modes.png" style="width: 55%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Relative <span class="math notranslate nohighlight">\(L^2\)</span> error between the spectral solver and the FE reference versus the number of modes
+per direction (log–log).</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="performance">
+<h2>Performance<a class="headerlink" href="#performance" title="Link to this heading"></a></h2>
+<p>The solver advances linear diffusion by element-wise spectral updates, projects surface fluxes
+through a 2-D transform on the boundary, and contracts the latent-heat source over the melt-pool
+region alone, so it performs no global 3-D transforms (see <a class="reference internal" href="theory.html"><span class="doc">Theory &amp; Physics</span></a>). On a single CPU core
+it reaches FE-level accuracy at a fraction of the FE runtime, and the runtime-versus-DoF curve
+approaches a log–log slope near 3, consistent with the asymptotic
+<span class="math notranslate nohighlight">\(\mathcal{O}(N_{\text{vol}} \log N_{\text{vol}})\)</span> cost.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-column docutils">
+<figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="_images/runtime_vs_dof.png"><img alt="Runtime versus degrees of freedom for spectral and FE" src="_images/runtime_vs_dof.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Execution time versus number of degrees of freedom, spectral and FE (single core, Ryzen 9
+5900X).</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="_images/runtime_vs_error.png"><img alt="Work-precision diagram, runtime versus error" src="_images/runtime_vs_error.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Work–precision diagram: runtime as a function of numerical error. Lower-left is better.</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="application-to-a-literature-case-study">
+<h2>Application to a literature case study<a class="headerlink" href="#application-to-a-literature-case-study" title="Link to this heading"></a></h2>
+<p>As an independent check, the solver reproduces the multi-island scan-strategy study of
+Ramani et al. (2022) for powder-bed fusion of 316L stainless steel, using the same process
+parameters and scan strategies. Evaluated at the same collocation points, the spectral model
+reproduces the published ranking of strategies through the thermal-uniformity metric <span class="math notranslate nohighlight">\(R(t)\)</span> and
+the per-strategy temperature fields.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-column docutils">
+<figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="_images/sg_thermal_uniformity.png"><img alt="Thermal uniformity metric R(t) computed by the spectral model" src="_images/sg_thermal_uniformity.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Thermal-uniformity metric <span class="math notranslate nohighlight">\(R(t)\)</span> per scan strategy, computed with the spectral model.</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="_images/sg_thermal_maps.png"><img alt="End-of-scan temperature fields per strategy, spectral model" src="_images/sg_thermal_maps.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">End-of-scan temperature fields for each strategy (spectral model).</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Reproducibility</p>
+<p>The timings above were measured on a single core of an AMD Ryzen 9 5900X CPU; GPU runs used an
+NVIDIA GeForce RTX 4070. The configuration files and scripts that generate each figure will be
+released with the code — see <a class="reference internal" href="status.html"><span class="doc">Status &amp; Access</span></a>.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="theory.html" class="btn btn-neutral float-left" title="Theory &amp; Physics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="installation.html" class="btn btn-neutral float-right" title="Installation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Laboratoire de Mécanique des Solides (LMS), École Polytechnique.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

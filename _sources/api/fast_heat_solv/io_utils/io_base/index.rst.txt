@@ -1,0 +1,121 @@
+fast_heat_solv.io_utils.io_base
+===============================
+
+.. py:module:: fast_heat_solv.io_utils.io_base
+
+.. autoapi-nested-parse::
+
+   Abstract interface for IO Managers.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   fast_heat_solv.io_utils.io_base.IOManager
+
+
+Module Contents
+---------------
+
+.. py:class:: IOManager
+
+   Bases: :py:obj:`abc.ABC`
+
+
+   Abstract interface for simulation I/O (data persistence and retrieval).
+
+   Handles saving results and checkpointing across backends (filesystem, HDF5, cloud, etc).
+
+   Contract: ``initialize`` is called once before stepping (set up output dirs),
+   ``save_step`` at intervals (persist state), ``process_step`` after each step,
+   and ``finalize`` at end (flush/close resources).
+
+
+   .. py:method:: initialize(context)
+      :abstractmethod:
+
+
+      Setup the output environment based on the simulation context.
+      Must determine the unique 'run_id' and create necessary directory structures.
+
+      :param context: The SimulationContext object containing configuration (context.io is now a flexible dictionary from YAML, not IOParams).
+
+
+
+   .. py:method:: save_step(time, step, state, **kwargs)
+      :abstractmethod:
+
+
+      Save simulation state for the current time step.
+      Implementation decides what to extract and persist from the simulation state object.
+
+      :param time: Current simulation time (s).
+      :param step: Current time step index.
+      :param state: The simulation state object (e.g., spectral coefficients, temperature field, etc).
+      :param \*\*kwargs: Additional data to save (e.g., laser_state, derived metrics).
+
+
+
+   .. py:method:: get_output_path(filename, subdir = None)
+      :abstractmethod:
+
+
+      Helper to construct a full path for a given filename within the current run directory.
+
+      :param filename: Name of the file.
+      :param subdir: Optional subdirectory (e.g., 'fields', 'profiles').
+
+      :returns: Full absolute path str.
+
+
+
+   .. py:method:: load_step(step = 'latest')
+      :abstractmethod:
+
+
+      Retrieve simulation state for a specific step. Used for checkpointing or post-processing.
+
+      :param step: Step index to load, or 'latest' to find the most recent.
+
+      :returns: Dictionary containing loaded state (scalars, arrays, time), or None if not found.
+
+
+
+   .. py:method:: process_step(t, step, state, laser_path)
+      :abstractmethod:
+
+
+      Called every time step. Internally decides whether to write to disk
+      based on the configured interval and output types.
+
+      :param t: Current simulation time (s).
+      :param step: Current time step index.
+      :param state: The simulation state object.
+      :param laser_path: The laser path object (or None).
+
+
+
+   .. py:method:: process_end(t, step, state, laser_path)
+      :abstractmethod:
+
+
+      Called once at the end of the simulation to save 'at_end' outputs.
+
+      :param t: Final simulation time (s).
+      :param step: Final time step index.
+      :param state: The simulation state object.
+      :param laser_path: The laser path object (or None).
+
+
+
+   .. py:method:: finalize()
+      :abstractmethod:
+
+
+      Clean up resources, close open file handles, flush buffers, and write final logs.
+
+
+

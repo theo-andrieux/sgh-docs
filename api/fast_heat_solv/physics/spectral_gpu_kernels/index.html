@@ -1,0 +1,265 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fast_heat_solv.physics.spectral_gpu_kernels &mdash; fastHeatSolv 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="fast_heat_solv.runner" href="../../runner/index.html" />
+    <link rel="prev" title="fast_heat_solv.physics.spectral_cpu_kernels" href="../spectral_cpu_kernels/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            fastHeatSolv
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../theory.html">Theory &amp; Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../validation.html">Validation &amp; Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../outputs.html">Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../status.html">Status &amp; Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../citing.html">Citing &amp; Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../ARCHITECTURE.html">Architecture &amp; Design</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">fast_heat_solv</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../core/index.html">fast_heat_solv.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../factories/index.html">fast_heat_solv.factories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../io_utils/index.html">fast_heat_solv.io_utils</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">fast_heat_solv.physics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../runner/index.html">fast_heat_solv.runner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../solvers/index.html">fast_heat_solv.solvers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">fastHeatSolv</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">fast_heat_solv</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">fast_heat_solv.physics</a></li>
+      <li class="breadcrumb-item active">fast_heat_solv.physics.spectral_gpu_kernels</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/api/fast_heat_solv/physics/spectral_gpu_kernels/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-fast_heat_solv.physics.spectral_gpu_kernels">
+<span id="fast-heat-solv-physics-spectral-gpu-kernels"></span><h1>fast_heat_solv.physics.spectral_gpu_kernels<a class="headerlink" href="#module-fast_heat_solv.physics.spectral_gpu_kernels" title="Link to this heading"></a></h1>
+<p>GPU-based spectral method kernels for the heat equation (requires CuPy).</p>
+<p>Public functions in this module mirror CPU kernels and are called by SpectralSolverGPU.</p>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fast_heat_solv.physics.spectral_gpu_kernels.SpectralGrid" title="fast_heat_solv.physics.spectral_gpu_kernels.SpectralGrid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectralGrid</span></code></a></p></td>
+<td><p>Immutable grid definitions and reconstruction bases.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fast_heat_solv.physics.spectral_gpu_kernels.FineMeshState" title="fast_heat_solv.physics.spectral_gpu_kernels.FineMeshState"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FineMeshState</span></code></a></p></td>
+<td><p>Handles the moving fine mesh for latent heat/nonlinearities.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fast_heat_solv.physics.spectral_gpu_kernels.SpectralSolverState" title="fast_heat_solv.physics.spectral_gpu_kernels.SpectralSolverState"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectralSolverState</span></code></a></p></td>
+<td><p>Coordinator class for the spectral method state.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fast_heat_solv.physics.spectral_gpu_kernels.update_modes_etd1" title="fast_heat_solv.physics.spectral_gpu_kernels.update_modes_etd1"><code class="xref py py-obj docutils literal notranslate"><span class="pre">update_modes_etd1</span></code></a>(aK, KK, Cp_broadcast, B_scaled, ...)</p></td>
+<td><p>Wrapper for ETD1 kernel.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fast_heat_solv.physics.spectral_gpu_kernels.add_source_term_modes" title="fast_heat_solv.physics.spectral_gpu_kernels.add_source_term_modes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_source_term_modes</span></code></a>(a_temp, KK, Q_modes)</p></td>
+<td><p>Wrapper for Source Term Accumulation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fast_heat_solv.physics.spectral_gpu_kernels.add_bottom_surface_source" title="fast_heat_solv.physics.spectral_gpu_kernels.add_bottom_surface_source"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_bottom_surface_source</span></code></a>(a_temp, KK, ...)</p></td>
+<td><p>Wrapper for bottom surface source accumulation (GPU).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fast_heat_solv.physics.spectral_gpu_kernels.compute_latent_heat_source" title="fast_heat_solv.physics.spectral_gpu_kernels.compute_latent_heat_source"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_latent_heat_source</span></code></a>(Q_buffer, phys, num, SsState)</p></td>
+<td><p>Compute volumetric latent heat source Q (W/m^3) on the fine mesh.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fast_heat_solv.physics.spectral_gpu_kernels.reconstruct_surface_temperature" title="fast_heat_solv.physics.spectral_gpu_kernels.reconstruct_surface_temperature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reconstruct_surface_temperature</span></code></a>(a, SsState)</p></td>
+<td><p>Reconstruct 2D temperature field at z=0 (GPU).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fast_heat_solv.physics.spectral_gpu_kernels.reconstruct_bottom_temperature" title="fast_heat_solv.physics.spectral_gpu_kernels.reconstruct_bottom_temperature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reconstruct_bottom_temperature</span></code></a>(a, SsState)</p></td>
+<td><p>Reconstruct 2D temperature field at z=0 (bottom surface, GPU).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="fast_heat_solv.physics.spectral_gpu_kernels.SpectralGrid">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fast_heat_solv.physics.spectral_gpu_kernels.</span></span><span class="sig-name descname"><span class="pre">SpectralGrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">geom</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fast_heat_solv.physics.spectral_gpu_kernels.SpectralGrid" title="Link to this definition"></a></dt>
+<dd><p>Immutable grid definitions and reconstruction bases.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fast_heat_solv.physics.spectral_gpu_kernels.SpectralGrid.prepare_full_reconstruction">
+<span class="sig-name descname"><span class="pre">prepare_full_reconstruction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">geom</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fast_heat_solv.physics.spectral_gpu_kernels.SpectralGrid.prepare_full_reconstruction" title="Link to this definition"></a></dt>
+<dd><p>Compute node-centered grids and full-domain reconstruction bases on demand.
+Kept on CPU since only used for final output and avoids GPU memory usage if not needed.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fast_heat_solv.physics.spectral_gpu_kernels.FineMeshState">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fast_heat_solv.physics.spectral_gpu_kernels.</span></span><span class="sig-name descname"><span class="pre">FineMeshState</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">geom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fast_heat_solv.physics.spectral_gpu_kernels.FineMeshState" title="Link to this definition"></a></dt>
+<dd><p>Handles the moving fine mesh for latent heat/nonlinearities.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>grid</strong> (<a class="reference internal" href="#fast_heat_solv.physics.spectral_gpu_kernels.SpectralGrid" title="fast_heat_solv.physics.spectral_gpu_kernels.SpectralGrid"><em>SpectralGrid</em></a>)</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="fast_heat_solv.physics.spectral_gpu_kernels.FineMeshState.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">laser_state</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fast_heat_solv.physics.spectral_gpu_kernels.FineMeshState.update" title="Link to this definition"></a></dt>
+<dd><p>Update fine mesh box coordinates and basis subsets.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fast_heat_solv.physics.spectral_gpu_kernels.SpectralSolverState">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fast_heat_solv.physics.spectral_gpu_kernels.</span></span><span class="sig-name descname"><span class="pre">SpectralSolverState</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fast_heat_solv.physics.spectral_gpu_kernels.SpectralSolverState" title="Link to this definition"></a></dt>
+<dd><p>Coordinator class for the spectral method state.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fast_heat_solv.physics.spectral_gpu_kernels.update_modes_etd1">
+<span class="sig-prename descclassname"><span class="pre">fast_heat_solv.physics.spectral_gpu_kernels.</span></span><span class="sig-name descname"><span class="pre">update_modes_etd1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aK</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">KK</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Cp_broadcast</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B_scaled</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_temp_out</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fast_heat_solv.physics.spectral_gpu_kernels.update_modes_etd1" title="Link to this definition"></a></dt>
+<dd><p>Wrapper for ETD1 kernel.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fast_heat_solv.physics.spectral_gpu_kernels.add_source_term_modes">
+<span class="sig-prename descclassname"><span class="pre">fast_heat_solv.physics.spectral_gpu_kernels.</span></span><span class="sig-name descname"><span class="pre">add_source_term_modes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a_temp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">KK</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q_modes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fast_heat_solv.physics.spectral_gpu_kernels.add_source_term_modes" title="Link to this definition"></a></dt>
+<dd><p>Wrapper for Source Term Accumulation.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fast_heat_solv.physics.spectral_gpu_kernels.add_bottom_surface_source">
+<span class="sig-prename descclassname"><span class="pre">fast_heat_solv.physics.spectral_gpu_kernels.</span></span><span class="sig-name descname"><span class="pre">add_bottom_surface_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a_temp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">KK</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Cp_broadcast_bottom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B_scaled</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fast_heat_solv.physics.spectral_gpu_kernels.add_bottom_surface_source" title="Link to this definition"></a></dt>
+<dd><p>Wrapper for bottom surface source accumulation (GPU).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fast_heat_solv.physics.spectral_gpu_kernels.compute_latent_heat_source">
+<span class="sig-prename descclassname"><span class="pre">fast_heat_solv.physics.spectral_gpu_kernels.</span></span><span class="sig-name descname"><span class="pre">compute_latent_heat_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Q_buffer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SsState</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fast_heat_solv.physics.spectral_gpu_kernels.compute_latent_heat_source" title="Link to this definition"></a></dt>
+<dd><p>Compute volumetric latent heat source Q (W/m^3) on the fine mesh.</p>
+<p>Uses the current trial modes (buffers.a_temp) and the stored T_prev.
+Does not update T_prev; call update_latent_heat_history after convergence.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fast_heat_solv.physics.spectral_gpu_kernels.reconstruct_surface_temperature">
+<span class="sig-prename descclassname"><span class="pre">fast_heat_solv.physics.spectral_gpu_kernels.</span></span><span class="sig-name descname"><span class="pre">reconstruct_surface_temperature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SsState</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fast_heat_solv.physics.spectral_gpu_kernels.reconstruct_surface_temperature" title="Link to this definition"></a></dt>
+<dd><p>Reconstruct 2D temperature field at z=0 (GPU).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fast_heat_solv.physics.spectral_gpu_kernels.reconstruct_bottom_temperature">
+<span class="sig-prename descclassname"><span class="pre">fast_heat_solv.physics.spectral_gpu_kernels.</span></span><span class="sig-name descname"><span class="pre">reconstruct_bottom_temperature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SsState</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fast_heat_solv.physics.spectral_gpu_kernels.reconstruct_bottom_temperature" title="Link to this definition"></a></dt>
+<dd><p>Reconstruct 2D temperature field at z=0 (bottom surface, GPU).</p>
+<p>At z=0, cos(p*pi*0/Lz) = 1, so the weighting is just Cp (no sign alternation).</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../spectral_cpu_kernels/index.html" class="btn btn-neutral float-left" title="fast_heat_solv.physics.spectral_cpu_kernels" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../runner/index.html" class="btn btn-neutral float-right" title="fast_heat_solv.runner" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Laboratoire de Mécanique des Solides (LMS), École Polytechnique.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

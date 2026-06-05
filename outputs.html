@@ -1,0 +1,193 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Output Types &mdash; fastHeatSolv 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Examples" href="examples.html" />
+    <link rel="prev" title="Configuration Guide" href="configuration.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            fastHeatSolv
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory &amp; Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation &amp; Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="status.html">Status &amp; Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing &amp; Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ARCHITECTURE.html">Architecture &amp; Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">fastHeatSolv</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Output Types</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/outputs.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="output-types">
+<span id="id1"></span><h1>Output Types<a class="headerlink" href="#output-types" title="Link to this heading"></a></h1>
+<p>Output types are triggered either periodically (every <code class="docutils literal notranslate"><span class="pre">output_interval</span></code> steps, via <code class="docutils literal notranslate"><span class="pre">outputs</span></code>) or once at the end of the simulation (via <code class="docutils literal notranslate"><span class="pre">at_end</span></code>). Both keys accept any combination of the types listed below.</p>
+<p>All outputs are written under <code class="docutils literal notranslate"><span class="pre">out/&lt;run_id&gt;/</span></code>, where <code class="docutils literal notranslate"><span class="pre">&lt;run_id&gt;</span></code> is a timestamp combined with the simulation <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p>
+<section id="full-volume">
+<h2><code class="docutils literal notranslate"><span class="pre">full_volume</span></code><a class="headerlink" href="#full-volume" title="Link to this heading"></a></h2>
+<p>Reconstructs the full 3D temperature field from spectral coefficients and writes it to disk as HDF5 + XDMF.</p>
+<p><strong>Files produced</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fields/field_step{N:06d}.h5</span></code> — temperature array</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fields/field_step{N:06d}.xmf</span></code> — XDMF metadata</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fields/temperature_series.xmf</span></code> — time-series index, updated after each save; open this in <a class="reference external" href="https://www.paraview.org/">ParaView</a> to browse all steps</p></li>
+</ul>
+<p><strong>Extra config keys</strong>: none.</p>
+</section>
+<hr class="docutils" />
+<section id="profiles">
+<h2><code class="docutils literal notranslate"><span class="pre">profiles</span></code><a class="headerlink" href="#profiles" title="Link to this heading"></a></h2>
+<p>Extracts 1D temperature profiles along each axis (x, y, z) through a chosen centre point. Lighter than <code class="docutils literal notranslate"><span class="pre">full_volume</span></code> when only cross-sections are needed.</p>
+<p><strong>Files produced</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">profiles/x_spectral_latent_heat.txt</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">profiles/y_spectral_latent_heat.txt</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">profiles/z_spectral_latent_heat.txt</span></code></p></li>
+</ul>
+<p>Each file contains two columns: coordinate (m) and temperature (K).</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">profiles_locations</span></code></strong> (required) — controls the centre point:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>Behaviour</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'laser'</span></code></p></td>
+<td><p>laser position at the saved step</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'hotspot'</span></code></p></td>
+<td><p>hottest surface point (automatic)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[[x,</span> <span class="pre">y]]</span></code></p></td>
+<td><p>fixed coordinate in metres</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="cut-views">
+<h2><code class="docutils literal notranslate"><span class="pre">cut_views</span></code><a class="headerlink" href="#cut-views" title="Link to this heading"></a></h2>
+<p>Renders 2D PNG slices of the temperature field on chosen cross-section planes. The full field is reconstructed internally if no XDMF file exists for that step.</p>
+<p><strong>Files produced</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cut_views/cut_{plane}_step{N:06d}.png</span></code> for each plane in <code class="docutils literal notranslate"><span class="pre">cut_views_planes</span></code></p></li>
+</ul>
+<p><strong><code class="docutils literal notranslate"><span class="pre">cut_views_planes</span></code></strong> (required) — any subset of <code class="docutils literal notranslate"><span class="pre">xy</span></code>, <code class="docutils literal notranslate"><span class="pre">yz</span></code>, <code class="docutils literal notranslate"><span class="pre">xz</span></code>.</p>
+<p>The slice center is always the laser position at the saved step (x, y) at a fixed depth near the top surface. Width and height of the slice are currently hardcoded (0.6 mm × 0.2 mm) and not configurable from the YAML.</p>
+</section>
+<hr class="docutils" />
+<section id="modes">
+<h2><code class="docutils literal notranslate"><span class="pre">modes</span></code><a class="headerlink" href="#modes" title="Link to this heading"></a></h2>
+<p>Saves the raw DCT spectral coefficients instead of the reconstructed field. All steps are appended to a single resizable HDF5 file.</p>
+<p><strong>Files produced</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fields/modes.h5</span></code> — datasets: <code class="docutils literal notranslate"><span class="pre">modes</span></code> (shape <code class="docutils literal notranslate"><span class="pre">[n_saves,</span> <span class="pre">nz,</span> <span class="pre">ny,</span> <span class="pre">nx]</span></code>), <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">step</span></code></p></li>
+</ul>
+<p>More compact and faster to write than <code class="docutils literal notranslate"><span class="pre">full_volume</span></code>. Useful for restarts, post-processing, or inspecting the spectral content of the solution.</p>
+<p><strong>Extra config keys</strong>: none.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="configuration.html" class="btn btn-neutral float-left" title="Configuration Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="examples.html" class="btn btn-neutral float-right" title="Examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Laboratoire de Mécanique des Solides (LMS), École Polytechnique.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

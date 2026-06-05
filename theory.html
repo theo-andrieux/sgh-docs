@@ -1,0 +1,389 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theory &amp; Physics &mdash; fastHeatSolv 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Validation &amp; Results" href="validation.html" />
+    <link rel="prev" title="fastHeatSolv Documentation" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            fastHeatSolv
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Theory &amp; Physics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#problem-governing-equation">Problem &amp; governing equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#model-reduction">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#spectral-galerkin-discretisation">Spectral (Galerkin) discretisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#time-integration">Time integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dimensional-reduction-why-it-s-fast">Dimensional reduction — why it’s fast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#notation-units">Notation &amp; units</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation &amp; Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="outputs.html">Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="status.html">Status &amp; Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing &amp; Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ARCHITECTURE.html">Architecture &amp; Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">fastHeatSolv</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Theory &amp; Physics</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/theory.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="theory-physics">
+<h1>Theory &amp; Physics<a class="headerlink" href="#theory-physics" title="Link to this heading"></a></h1>
+<p>fastHeatSolv solves the <strong>non-linear transient heat equation</strong> with a <em>spectral Galerkin</em>
+(SG) method. The idea is to represent the temperature field as a sum of global modes that
+satisfy the boundary conditions exactly, so that linear heat diffusion becomes a set of
+<em>decoupled</em> ordinary differential equations that can be integrated <strong>exactly and
+unconditionally stably</strong>. The non-linear sources, laser heating, evaporative cooling,
+convection and latent heat, are then handled by a fast, dimensionally-reduced projection.</p>
+<p>This page summarises the method. For runnable examples see <a class="reference internal" href="examples.html"><span class="doc">Examples</span></a>; for the full
+derivation and validation see the accompanying article (preprint forthcoming).</p>
+<section id="problem-governing-equation">
+<h2>Problem &amp; governing equation<a class="headerlink" href="#problem-governing-equation" title="Link to this heading"></a></h2>
+<p>On a fixed cuboid domain <span class="math notranslate nohighlight">\(\Omega = [0, L_x] \times [0, L_y] \times [0, L_z]\)</span>, the heat
+equation reads</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial (\rho \, c_{\text{eff}} \, T)}{\partial t} = \nabla \cdot (k \nabla T),
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(T\)</span> is temperature, <span class="math notranslate nohighlight">\(\rho = \rho(T)\)</span> the temperature-dependent mass density, and
+<span class="math notranslate nohighlight">\(k = k(T)\)</span> the temperature-dependent thermal conductivity. Phase change enters through an
+<strong>apparent heat capacity</strong> <span class="math notranslate nohighlight">\(c_{\text{eff}}\)</span> that bundles the sensible heat of each phase with
+the latent heat <span class="math notranslate nohighlight">\(L_j\)</span> released across each transition:</p>
+<div class="math notranslate nohighlight">
+\[
+c_{\text{eff}}(T) = \frac{\partial h}{\partial T}
+  = \sum_i c_i \, \chi_i(T) + \sum_j L_j \frac{\partial f_j}{\partial T},
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(\chi_i\)</span> the mass fraction of phase <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(f_j(T)\)</span> the transformed fraction of the
+<span class="math notranslate nohighlight">\(j\)</span>-th transition (0 below the solidus <span class="math notranslate nohighlight">\(T_{s,j}\)</span>, 1 above the liquidus <span class="math notranslate nohighlight">\(T_{e,j}\)</span>, smoothly
+varying in between).</p>
+<p>The applied heat fluxes are prescribed as <strong>non-linear Neumann boundary conditions</strong> — the
+sum of all surface contributions (laser, evaporation, convection):</p>
+<div class="math notranslate nohighlight">
+\[
+-k \, \frac{\partial T}{\partial n} = \sum_{m=1}^{N} q_m(\mathbf{x}, t, T) \quad \text{on } \Gamma .
+\]</div>
+</section>
+<section id="model-reduction">
+<h2>Model reduction<a class="headerlink" href="#model-reduction" title="Link to this heading"></a></h2>
+<p>Two simplifications make the spectral treatment possible while preserving the physics that
+matter for melt-pool prediction:</p>
+<ul class="simple">
+<li><p><strong>Constant thermophysical properties.</strong> <span class="math notranslate nohighlight">\(\rho\)</span>, <span class="math notranslate nohighlight">\(k\)</span> and the sensible <span class="math notranslate nohighlight">\(c\)</span> are taken as
+temperature-independent. This deliberately isolates the dominant non-linearity — the
+<em>latent-heat stiffness</em> — which prior work identifies as the main source of error in
+melt-pool geometry and cooling rates.</p></li>
+<li><p><strong>Zeroth-order (volume-averaged) properties.</strong> Each spatially varying coefficient is
+replaced by its <em>zeroth-order term</em> — its volume average — discarding the fluctuation about
+it. This gives the constants <span class="math notranslate nohighlight">\(\bar{c}\)</span>, <span class="math notranslate nohighlight">\(\bar{k}\)</span>, <span class="math notranslate nohighlight">\(\bar{\rho}\)</span> for the sensible capacity,
+conductivity and density, valid because the phase-changing melt pool occupies a small
+fraction of the domain: the fluctuations are confined to that small region, so away from it
+each property is dominated by its (effectively constant) solid-phase value. The latent heat
+is <em>not</em> averaged away — it is retained as a localized volumetric source.</p></li>
+</ul>
+<p>The simplified equation is then</p>
+<div class="math notranslate nohighlight">
+\[
+\bar{\rho} \, c_{\text{eff}}(T) \, \frac{\partial T}{\partial t} = \bar{k} \, \Delta T .
+\]</div>
+</section>
+<section id="spectral-galerkin-discretisation">
+<h2>Spectral (Galerkin) discretisation<a class="headerlink" href="#spectral-galerkin-discretisation" title="Link to this heading"></a></h2>
+<p>For the cuboid with insulating (homogeneous Neumann) boundaries, the Laplacian eigenproblem
+<span class="math notranslate nohighlight">\(-\Delta \Phi = \lambda \Phi\)</span> separates into three 1-D Sturm–Liouville problems whose
+solutions are <strong>cosines</strong>. The orthonormal 3-D eigenbasis is</p>
+<div class="math notranslate nohighlight">
+\[
+\Phi_{mnp}(\mathbf{x}) = C_m C_n C_p
+  \cos\!\left(\tfrac{m\pi x}{L_x}\right)
+  \cos\!\left(\tfrac{n\pi y}{L_y}\right)
+  \cos\!\left(\tfrac{p\pi z}{L_z}\right),
+\qquad
+C_m = \sqrt{\tfrac{2 - \delta_{m0}}{L_x}},
+\]</div>
+<p>with eigenvalues <span class="math notranslate nohighlight">\(\lambda_{mnp} = (\tfrac{m\pi}{L_x})^2 + (\tfrac{n\pi}{L_y})^2 + (\tfrac{p\pi}{L_z})^2\)</span>.
+The temperature is expanded over these modes,</p>
+<div class="math notranslate nohighlight">
+\[
+T(\mathbf{x}, t) \approx \sum_{m,n,p} \Theta_{mnp}(t)\, \Phi_{mnp}(\mathbf{x}),
+\]</div>
+<p>and the governing equation is projected onto each <span class="math notranslate nohighlight">\(\Phi_{mnp}\)</span> (the Galerkin step). Using
+orthonormality and Green’s identity, diffusion reduces to <span class="math notranslate nohighlight">\(-\bar{k}\lambda_{mnp}\Theta_{mnp}\)</span> and
+every source — boundary fluxes and the latent-heat volumetric term — collapses into a single
+<strong>modal forcing</strong> <span class="math notranslate nohighlight">\(F_{mnp}(t)\)</span>. The PDE becomes a <em>decoupled</em> ODE per mode:</p>
+<div class="math notranslate nohighlight">
+\[
+\bar{\rho} \bar{c} \, \dot{\Theta}_{mnp}(t) + \bar{k} \lambda_{mnp}\, \Theta_{mnp}(t) = F_{mnp}(t).
+\]</div>
+<p>Because the non-linear fluxes must be evaluated in physical space and projected back, the
+solver alternates between physical and spectral space — a <strong>pseudo-spectral</strong> strategy.</p>
+</section>
+<section id="time-integration">
+<h2>Time integration<a class="headerlink" href="#time-integration" title="Link to this heading"></a></h2>
+<p>The modal system is stiff (through diffusion) but linear in <span class="math notranslate nohighlight">\(\Theta_{mnp}\)</span>. Defining the
+decay rate <span class="math notranslate nohighlight">\(\gamma_{mnp} = \bar{k}\lambda_{mnp}/(\bar{\rho}\bar{c})\)</span> and freezing the forcing over a step
+<span class="math notranslate nohighlight">\(\Delta t\)</span>, the linear part is integrated <strong>exactly</strong> with a first-order exponential
+time-differencing (ETD1) update:</p>
+<div class="math notranslate nohighlight">
+\[
+\Theta_{mnp}(t + \Delta t) = E_{mnp}\, \Theta_{mnp}(t) + Q_{mnp}\, F_{mnp}(t),
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+E_{mnp} = e^{-\gamma_{mnp}\Delta t},
+\qquad
+Q_{mnp} = \frac{1 - e^{-\gamma_{mnp}\Delta t}}{\gamma_{mnp}\, \bar{\rho} \bar{c}} .
+\]</div>
+<p>The propagators <span class="math notranslate nohighlight">\(E_{mnp}\)</span> and <span class="math notranslate nohighlight">\(Q_{mnp}\)</span> are <strong>precomputed once</strong>, so the time step reduces to
+an element-wise array multiply in spectral space — and is unconditionally stable regardless
+of <span class="math notranslate nohighlight">\(\Delta t\)</span>. The scheme extends to higher order (ETD2, ETD-RK4) at no structural cost. The
+non-linear fluxes within each step are resolved by a relaxed fixed-point iteration to a
+tolerance <span class="math notranslate nohighlight">\(\epsilon\)</span>.</p>
+</section>
+<section id="dimensional-reduction-why-it-s-fast">
+<h2>Dimensional reduction — why it’s fast<a class="headerlink" href="#dimensional-reduction-why-it-s-fast" title="Link to this heading"></a></h2>
+<p>Naively, evaluating the non-linear sources would need a full 3-D transform every iteration,
+costing <span class="math notranslate nohighlight">\(\mathcal{O}(N_{\text{vol}}\log N_{\text{vol}})\)</span> with <span class="math notranslate nohighlight">\(N_{\text{vol}} = N_x N_y N_z\)</span>.
+fastHeatSolv avoids this by exploiting the separability of the basis and the <em>locality</em> of
+the physics:</p>
+<ul class="simple">
+<li><p><strong>Surface fluxes → 2-D transform.</strong> The vertical factor of <span class="math notranslate nohighlight">\(\Phi_{mnp}\)</span> evaluates to a
+scalar at the boundary, so a surface-flux projection factorizes into a <strong>2-D DCT</strong> over the
+boundary plus a multiply by the out-of-plane mode. Cost drops to
+<span class="math notranslate nohighlight">\(\mathcal{O}(N_{\text{surf}}\log N_{\text{surf}})\)</span> with <span class="math notranslate nohighlight">\(N_{\text{surf}} = N_x N_y\)</span>.</p></li>
+<li><p><strong>Latent heat → localized tensor contraction.</strong> The latent-heat source is non-zero only in
+the small melt-pool region <span class="math notranslate nohighlight">\(\Omega_{\text{active}}\)</span>. Its projection is computed by a direct
+contraction over those <span class="math notranslate nohighlight">\(M \ll N_{\text{vol}}\)</span> points against precomputed 1-D eigenfunction
+values, costing <span class="math notranslate nohighlight">\(\mathcal{O}(M \cdot N_{\text{modes}})\)</span>.</p></li>
+</ul>
+<p>By confining the dominant work to a surface and a small active sub-volume, the solver reaches
+finite-element accuracy at a fraction of the cost — the bridge to the measured speedups
+reported on the Validation page.</p>
+<div class="warning admonition">
+<p class="admonition-title">Assumptions &amp; limitations</p>
+<ul class="simple">
+<li><p><strong>Domain:</strong> cuboid only — the cosine eigenbasis requires boundaries aligned with the
+Cartesian axes. (Other boundary types, e.g. Dirichlet → sine basis, are supported by the
+framework but not used here.)</p></li>
+<li><p><strong>Properties:</strong> density, conductivity and sensible heat are reduced to constants — their
+volume-averaged (zeroth-order) values <span class="math notranslate nohighlight">\(\bar{\rho}\)</span>, <span class="math notranslate nohighlight">\(\bar{k}\)</span>, <span class="math notranslate nohighlight">\(\bar{c}\)</span> — which keeps their
+bulk effect but discards the temperature and spatial variation about the average. This holds
+while the melt pool stays a small fraction of the domain. Only the latent heat is kept as a
+non-linear source.</p></li>
+<li><p><strong>Captures:</strong> transient conduction, latent heat of fusion, non-linear surface fluxes
+(laser, evaporation, convection), finite-domain boundary effects.</p></li>
+<li><p><strong>Does not capture:</strong> fluid flow / Marangoni convection, vapour recoil mechanics, or the
+in-domain variation of <span class="math notranslate nohighlight">\(k\)</span> and <span class="math notranslate nohighlight">\(\rho\)</span> about their averaged values.</p></li>
+</ul>
+</div>
+</section>
+<section id="notation-units">
+<h2>Notation &amp; units<a class="headerlink" href="#notation-units" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Units</p></th>
+<th class="head"><p>Config key</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(T\)</span></p></td>
+<td><p>Temperature</p></td>
+<td><p>K</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\bar{\rho}\)</span></p></td>
+<td><p>(Volume-averaged) density</p></td>
+<td><p>kg·m⁻³</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">material.rho</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\bar{k}\)</span></p></td>
+<td><p>(Volume-averaged) thermal conductivity</p></td>
+<td><p>W·m⁻¹·K⁻¹</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">material.k</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\bar{c}\)</span></p></td>
+<td><p>(Volume-averaged) sensible heat capacity</p></td>
+<td><p>J·kg⁻¹·K⁻¹</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">material.Cp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(L_j\)</span></p></td>
+<td><p>Latent heat of fusion</p></td>
+<td><p>J·kg⁻¹</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">material.L_f</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(T_{s,j},\,T_{e,j}\)</span></p></td>
+<td><p>Solidus / liquidus temperatures</p></td>
+<td><p>K</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">material.T_solidus</span></code>, <code class="docutils literal notranslate"><span class="pre">material.T_liquidus</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(h\)</span></p></td>
+<td><p>Specific enthalpy</p></td>
+<td><p>J·kg⁻¹</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(c_{\text{eff}}\)</span></p></td>
+<td><p>Apparent (effective) heat capacity</p></td>
+<td><p>J·kg⁻¹·K⁻¹</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(q_m\)</span></p></td>
+<td><p>Boundary heat flux (<span class="math notranslate nohighlight">\(m\)</span>-th contribution)</p></td>
+<td><p>W·m⁻²</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(L_x,L_y,L_z\)</span></p></td>
+<td><p>Domain dimensions</p></td>
+<td><p>m</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">domain.size</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(N_x,N_y,N_z\)</span></p></td>
+<td><p>Grid resolution / number of modes per axis</p></td>
+<td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">domain.mesh</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\Phi_{mnp}\)</span></p></td>
+<td><p>Spatial eigenmode</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\lambda_{mnp}\)</span></p></td>
+<td><p>Laplacian eigenvalue</p></td>
+<td><p>m⁻²</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\Theta_{mnp}\)</span></p></td>
+<td><p>Modal temperature coefficient</p></td>
+<td><p>K·m³ᐟ²</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(F_{mnp}\)</span></p></td>
+<td><p>Modal forcing (projected sources)</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\Delta t\)</span></p></td>
+<td><p>Time step</p></td>
+<td><p>s</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simulation.dt</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\gamma_{mnp}\)</span></p></td>
+<td><p>Modal decay rate</p></td>
+<td><p>s⁻¹</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\epsilon\)</span></p></td>
+<td><p>Fixed-point tolerance</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="fastHeatSolv Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="validation.html" class="btn btn-neutral float-right" title="Validation &amp; Results" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Laboratoire de Mécanique des Solides (LMS), École Polytechnique.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

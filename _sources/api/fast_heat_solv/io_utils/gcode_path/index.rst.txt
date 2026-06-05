@@ -1,0 +1,100 @@
+fast_heat_solv.io_utils.gcode_path
+==================================
+
+.. py:module:: fast_heat_solv.io_utils.gcode_path
+
+.. autoapi-nested-parse::
+
+   G-code parser for laser path extraction.
+
+   This module implements a lightweight G-code interpreter that extracts linear
+   segments, timing, and laser power commands and exposes them via the
+   `GCodeLaserPath` implementation of `LaserPath`.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   fast_heat_solv.io_utils.gcode_path.GCodeLaserPath
+
+
+Module Contents
+---------------
+
+.. py:class:: GCodeLaserPath(gcode_file, initial_position=(0.0, 0.0))
+
+   Bases: :py:obj:`fast_heat_solv.core.laser.LaserPath`
+
+
+   Abstract interface for defining laser movement and power evolution.
+
+   **Contract and Assumptions**
+
+   - :meth:`get_state` is called once per simulation time step, at every grid point
+     when computing heat sources. Avoid heavy I/O or expensive computations.
+   - Returned :class:`LaserState` must have consistent units: coordinates in meters,
+     power in watts, velocity in m/s.
+   - If the laser travels beyond the domain, set ``is_on=False`` or return power=0.0
+     to prevent numerical instability.
+   - Time is monotonically increasing; you may cache trajectory data for fast lookups.
+
+   **Examples**
+
+   Implement a simple linear laser path at constant power:
+
+   >>> from fast_heat_solv.core.laser import LaserPath, LaserState
+   >>> class ConstantVelocityLaser(LaserPath):
+   ...     def __init__(self, x0: float, y0: float, vx: float, power: float):
+   ...         self.x0 = x0
+   ...         self.y0 = y0
+   ...         self.vx = vx
+   ...         self.power = power
+   ...
+   ...     def get_state(self, time: float, dt: float) -> LaserState:
+   ...         x = self.x0 + self.vx * time
+   ...         return LaserState(x=x, y=self.y0, power=self.power, is_on=True, v=(self.vx, 0.0))
+
+   For pulsed or modulated laser:
+
+   >>> import math
+   >>> class PulsedLaser(LaserPath):
+   ...     def __init__(self, x: float, y: float, base_power: float, frequency: float = 1.0):
+   ...         self.x = x
+   ...         self.y = y
+   ...         self.base_power = base_power
+   ...         self.frequency = frequency
+   ...
+   ...     def get_state(self, time: float, dt: float) -> LaserState:
+   ...         cycle = math.sin(2.0 * math.pi * self.frequency * time)
+   ...         power = max(0.0, self.base_power * (0.5 + 0.5 * cycle))
+   ...         is_on = power > 10.0
+   ...         return LaserState(x=self.x, y=self.y, power=power, is_on=is_on, v=(0.0, 0.0))
+
+
+   .. py:method:: get_state(time, dt)
+
+      Returns laser position, power, and velocity at a given simulation time.
+
+      **Performance Note:**
+      This method may be called millions of times across all grid points and time steps.
+      Cache computations where possible. Avoid I/O, external API calls, or heavy
+      array allocations.
+
+      :param time: Current simulation time in seconds. Monotonically increasing across the
+                   simulation.
+      :type time: float
+      :param dt: Current simulation time step length in seconds. Useful for adaptive
+                 sampling but not required for the state calculation.
+      :type dt: float
+
+      :returns: An object describing the laser's momentary physical attributes.
+                All fields must be finite (no NaN or inf).
+      :rtype: LaserState
+
+      :raises ValueError: If time < 0 or if parameters are out of physically valid ranges.
+
+
+

@@ -1,0 +1,27 @@
+fast_heat_solv.io_utils.cut_views
+=================================
+
+.. py:module:: fast_heat_solv.io_utils.cut_views
+
+.. autoapi-nested-parse::
+
+   2D cut view plotting utilities for evaluating simulation exports.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   fast_heat_solv.io_utils.cut_views.generate_plots
+
+
+Module Contents
+---------------
+
+.. py:function:: generate_plots(xdmf_path, output_dir=None, show_ui=True, save_images=False, normal='y', center=(0.0, 0.0, 0.0), width=0.002, height=0.001, reverse=(), liquidus=1800, solidus=1700, interp='linear', specific_output_filename=None)
+
+   Main function to generate plots from an XDMF file.
+
+
