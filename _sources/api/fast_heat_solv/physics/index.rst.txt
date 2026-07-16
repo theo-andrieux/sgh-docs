@@ -18,7 +18,7 @@ fast_heat_solv.physics
 
    **Internal helpers in spectral_helpers:**
    - ``_C_coef``: Normalization coefficients (private)
-   - ``_cp``: CuPy import (private)
+   - ``_calculate_subgrid_indices``: Fine-mesh box centering (private)
 
 
 
@@ -30,5 +30,7 @@ Submodules
 
    /api/fast_heat_solv/physics/spectral_cpu_kernels/index
    /api/fast_heat_solv/physics/spectral_gpu_kernels/index
+   /api/fast_heat_solv/physics/spectral_ops/index
+   /api/fast_heat_solv/physics/spectral_state/index
 
 

@@ -22,7 +22,7 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fast_heat_solv.factories" href="../../factories/index.html" />
+    <link rel="next" title="fast_heat_solv.core.vector" href="../vector/index.html" />
     <link rel="prev" title="fast_heat_solv.core.laser" href="../laser/index.html" /> 
 </head>
 
@@ -65,8 +65,8 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">API Reference</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../../index.html">fast_heat_solv</a><ul class="current">
 <li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../backends/index.html">fast_heat_solv.backends</a></li>
 <li class="toctree-l4 current"><a class="reference internal" href="../index.html">fast_heat_solv.core</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../factories/index.html">fast_heat_solv.factories</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../io_utils/index.html">fast_heat_solv.io_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../physics/index.html">fast_heat_solv.physics</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../runner/index.html">fast_heat_solv.runner</a></li>
@@ -120,12 +120,15 @@
 <td><p>Material properties for the simulation.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fast_heat_solv.core.parameters.GeomParams" title="fast_heat_solv.core.parameters.GeomParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GeomParams</span></code></a></p></td>
-<td><p>Rectangular domain [0, Lx] × [0, Ly] × [0, Lz] with uniform spectral grid.</p></td>
+<td><p>Rectangular domain <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">Lx]</span> <span class="pre">×</span> <span class="pre">[0,</span> <span class="pre">Ly]</span> <span class="pre">×</span> <span class="pre">[0,</span> <span class="pre">Lz]</span></code> with a uniform spectral grid.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fast_heat_solv.core.parameters.LaserParams" title="fast_heat_solv.core.parameters.LaserParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LaserParams</span></code></a></p></td>
 <td><p>Laser source parameters.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fast_heat_solv.core.parameters.SimulationContext" title="fast_heat_solv.core.parameters.SimulationContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SimulationContext</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fast_heat_solv.core.parameters.FineMeshParams" title="fast_heat_solv.core.parameters.FineMeshParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FineMeshParams</span></code></a></p></td>
+<td><p>Moving fine-mesh parameters — a refined, laser-following sub-box of the domain — for latent-heat / nonlinear terms.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fast_heat_solv.core.parameters.SimulationContext" title="fast_heat_solv.core.parameters.SimulationContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SimulationContext</span></code></a></p></td>
 <td><p>Complete simulation configuration: numerics, material, domain, laser, and I/O.</p></td>
 </tr>
 </tbody>
@@ -151,6 +154,16 @@ The solver runs from t=0 to t=t_end with time step dt.</p></li>
 <li><p><strong>update_interval</strong> (<em>float</em><em>, </em><em>optional</em>) – Wall-clock or simulation-time interval between logging/output updates in seconds,
 by default 1e-3.</p></li>
 <li><p><strong>save_all</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, save the full temperature field at every time step;  default False.</p></li>
+<li><p><strong>dtype</strong> (<em>type</em><em>, </em><em>optional</em>) – Floating-point precision for the solver arrays (<code class="docutils literal notranslate"><span class="pre">numpy.float32</span></code> or
+<code class="docutils literal notranslate"><span class="pre">numpy.float64</span></code>), by default <code class="docutils literal notranslate"><span class="pre">numpy.float32</span></code>. Set via the
+<code class="docutils literal notranslate"><span class="pre">simulation.dtype</span></code> config key.</p></li>
+<li><p><strong>max_picard_iter</strong> (<em>int</em><em>, </em><em>optional</em>) – Cap on the spectral solver’s fixed-point (Picard) iterations per step.
+<code class="docutils literal notranslate"><span class="pre">None</span></code> (default) lets the solver use its built-in default. Set via the
+<code class="docutils literal notranslate"><span class="pre">simulation.max_picard_iter</span></code> config key.</p></li>
+<li><p><strong>picard_tol</strong> (<em>float</em><em>, </em><em>optional</em>) – Relative convergence tolerance for the Picard loop. <code class="docutils literal notranslate"><span class="pre">None</span></code> (default)
+uses the solver default. Set via <code class="docutils literal notranslate"><span class="pre">simulation.picard_tol</span></code>.</p></li>
+<li><p><strong>picard_omega</strong> (<em>float</em><em>, </em><em>optional</em>) – Under-relaxation (mixing) factor for the Picard loop. <code class="docutils literal notranslate"><span class="pre">None</span></code> (default)
+uses the solver default. Set via <code class="docutils literal notranslate"><span class="pre">simulation.picard_omega</span></code>.</p></li>
 </ul>
 </dd>
 </dl>
@@ -220,23 +233,16 @@ characteristic time scale for thermal evolution independent of domain size.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="fast_heat_solv.core.parameters.GeomParams">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fast_heat_solv.core.parameters.</span></span><span class="sig-name descname"><span class="pre">GeomParams</span></span><a class="headerlink" href="#fast_heat_solv.core.parameters.GeomParams" title="Link to this definition"></a></dt>
-<dd><p>Rectangular domain [0, Lx] × [0, Ly] × [0, Lz] with uniform spectral grid.
-Derived fields (x, y, z, dx, dy, dz) computed in __post_init__.</p>
+<dd><p>Rectangular domain <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">Lx]</span> <span class="pre">×</span> <span class="pre">[0,</span> <span class="pre">Ly]</span> <span class="pre">×</span> <span class="pre">[0,</span> <span class="pre">Lz]</span></code> with a uniform spectral grid.</p>
+<p>The geometry is stored as grouped <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">z)</span></code> triples (<code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code>)
+rather than loose scalars, so e.g. the spacing is <code class="docutils literal notranslate"><span class="pre">geom.d.x</span></code> /
+<code class="docutils literal notranslate"><span class="pre">geom.d</span></code> (the whole triple) instead of <code class="docutils literal notranslate"><span class="pre">geom.dx</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>Lx</strong> (<em>float</em>) – Domain size in x direction (meters).</p></li>
-<li><p><strong>Ly</strong> (<em>float</em>) – Domain size in y direction (meters).</p></li>
-<li><p><strong>Lz</strong> (<em>float</em>) – Domain size in z direction (meters).</p></li>
-<li><p><strong>nx</strong> (<em>int</em>) – Number of grid points in x.</p></li>
-<li><p><strong>ny</strong> (<em>int</em>) – Number of grid points in y.</p></li>
-<li><p><strong>nz</strong> (<em>int</em>) – Number of grid points in z.</p></li>
-<li><p><strong>x</strong> (<em>np.ndarray</em>) – 1D x coordinates (computed, cell-centered).</p></li>
-<li><p><strong>y</strong> (<em>np.ndarray</em>) – 1D y coordinates (computed, cell-centered).</p></li>
-<li><p><strong>z</strong> (<em>np.ndarray</em>) – 1D z coordinates (computed, node-centered).</p></li>
-<li><p><strong>dx</strong> (<em>float</em>) – Grid spacing in x = Lx / nx.</p></li>
-<li><p><strong>dy</strong> (<em>float</em>) – Grid spacing in y = Ly / ny.</p></li>
-<li><p><strong>dz</strong> (<em>float</em>) – Grid spacing in z = Lz / nz.</p></li>
+<li><p><strong>size</strong> (<a class="reference internal" href="../vector/index.html#fast_heat_solv.core.vector.Vec3" title="fast_heat_solv.core.vector.Vec3"><em>Vec3</em></a>) – Domain extent <code class="docutils literal notranslate"><span class="pre">(Lx,</span> <span class="pre">Ly,</span> <span class="pre">Lz)</span></code> in metres.</p></li>
+<li><p><strong>n</strong> (<a class="reference internal" href="../vector/index.html#fast_heat_solv.core.vector.Vec3" title="fast_heat_solv.core.vector.Vec3"><em>Vec3</em></a>) – Mesh counts <code class="docutils literal notranslate"><span class="pre">(nx,</span> <span class="pre">ny,</span> <span class="pre">nz)</span></code>.</p></li>
+<li><p><strong>d</strong> (<a class="reference internal" href="../vector/index.html#fast_heat_solv.core.vector.Vec3" title="fast_heat_solv.core.vector.Vec3"><em>Vec3</em></a>) – Grid spacing <code class="docutils literal notranslate"><span class="pre">(dx,</span> <span class="pre">dy,</span> <span class="pre">dz)</span> <span class="pre">=</span> <span class="pre">size</span> <span class="pre">/</span> <span class="pre">n</span></code> (computed in <code class="docutils literal notranslate"><span class="pre">__post_init__</span></code>).</p></li>
 </ul>
 </dd>
 </dl>
@@ -254,6 +260,46 @@ Derived fields (x, y, z, dx, dy, dz) computed in __post_init__.</p>
 absorbed by material; rest is reflected.</p></li>
 <li><p><strong>power</strong> (<em>float</em><em>, </em><em>optional</em>) – Nominal/maximum laser power (watts), by default 0.0. Actual power may vary
 via <code class="xref py py-class docutils literal notranslate"><span class="pre">LaserPath.get_state</span></code>.</p></li>
+<li><p><strong>profile</strong> (<em>str</em><em>, </em><em>optional</em>) – Beam-profile name (<code class="docutils literal notranslate"><span class="pre">&quot;gaussian&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;flat_top&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;super_gaussian&quot;</span></code>)
+resolved to a <a class="reference internal" href="../laser/index.html#fast_heat_solv.core.laser.LaserProfile" title="fast_heat_solv.core.laser.LaserProfile"><code class="xref py py-class docutils literal notranslate"><span class="pre">fast_heat_solv.core.laser.LaserProfile</span></code></a>, by default
+<code class="docutils literal notranslate"><span class="pre">&quot;gaussian&quot;</span></code>. Set via the <code class="docutils literal notranslate"><span class="pre">laser.profile</span></code> config key.</p></li>
+<li><p><strong>r_y</strong> (<em>r_x</em><em>,</em>) – Beam radii along x and y (metres). Default to <code class="docutils literal notranslate"><span class="pre">radius</span></code> (circular beam);
+set both for an elliptical beam. Set via <code class="docutils literal notranslate"><span class="pre">laser.r_x</span></code> / <code class="docutils literal notranslate"><span class="pre">laser.r_y</span></code>.</p></li>
+<li><p><strong>super_gaussian_order</strong> (<em>float</em><em>, </em><em>optional</em>) – Super-Gaussian order <code class="docutils literal notranslate"><span class="pre">n</span></code> used when <code class="docutils literal notranslate"><span class="pre">profile</span> <span class="pre">==</span> <span class="pre">&quot;super_gaussian&quot;</span></code>
+(<code class="docutils literal notranslate"><span class="pre">2</span></code> = Gaussian, large = flat-top), by default 2.0. Set via
+<code class="docutils literal notranslate"><span class="pre">laser.super_gaussian_order</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="fast_heat_solv.core.parameters.LaserParams.ref_area">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ref_area</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#fast_heat_solv.core.parameters.LaserParams.ref_area" title="Link to this definition"></a></dt>
+<dd><p>Reference area <code class="docutils literal notranslate"><span class="pre">r_x</span> <span class="pre">·</span> <span class="pre">r_y</span></code> (<code class="docutils literal notranslate"><span class="pre">r_b²</span></code> for a circular beam).</p>
+<p>Used by <code class="xref py py-meth docutils literal notranslate"><span class="pre">LaserProfile.peak_intensity()</span></code> to enforce
+<code class="docutils literal notranslate"><span class="pre">∬</span> <span class="pre">q</span> <span class="pre">dA</span> <span class="pre">=</span> <span class="pre">A·P</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fast_heat_solv.core.parameters.FineMeshParams">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fast_heat_solv.core.parameters.</span></span><span class="sig-name descname"><span class="pre">FineMeshParams</span></span><a class="headerlink" href="#fast_heat_solv.core.parameters.FineMeshParams" title="Link to this definition"></a></dt>
+<dd><p>Moving fine-mesh parameters — a refined, laser-following sub-box of the domain — for latent-heat / nonlinear terms.</p>
+<p>The solver reconstructs temperature on a refined box that tracks the laser,
+to resolve the sharp mushy-zone gradients the coarse spectral grid cannot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>refinement</strong> (<em>int</em>) – Per-axis cell-refinement factor of the fine mesh relative to the global
+spectral grid (fine spacing <code class="docutils literal notranslate"><span class="pre">=</span> <span class="pre">geom.d</span> <span class="pre">/</span> <span class="pre">refinement</span></code>), by default 4.</p></li>
+<li><p><strong>box_size</strong> (<a class="reference internal" href="../vector/index.html#fast_heat_solv.core.vector.Vec3" title="fast_heat_solv.core.vector.Vec3"><em>Vec3</em></a>) – Extent of the refined, laser-following sub-box in metres <code class="docutils literal notranslate"><span class="pre">(Lx_box,</span> <span class="pre">Ly_box,</span> <span class="pre">Lz_box)</span></code>: the
+x/y extents span the laser footprint, the z extent is the near-surface
+depth. By default <code class="docutils literal notranslate"><span class="pre">Vec3(0.9e-3,</span> <span class="pre">0.9e-3,</span> <span class="pre">0.04e-3)</span></code>.</p></li>
 </ul>
 </dd>
 </dl>
@@ -274,6 +320,9 @@ via <code class="xref py py-class docutils literal notranslate"><span class="pre
 <li><p><strong>io</strong> (<em>dict</em>) – I/O configuration (output intervals, visualization planes, etc.).</p></li>
 <li><p><strong>method</strong> (<em>str</em><em>, </em><em>optional</em>) – Solver method (‘spectral’ or ‘fem’), by default ‘spectral’.</p></li>
 <li><p><strong>backend</strong> (<em>str</em><em>, </em><em>optional</em>) – Compute backend (‘cpu’ or ‘gpu’), by default ‘cpu’.</p></li>
+<li><p><strong>fine</strong> (<a class="reference internal" href="#fast_heat_solv.core.parameters.FineMeshParams" title="fast_heat_solv.core.parameters.FineMeshParams"><em>FineMeshParams</em></a><em>, </em><em>optional</em>) – Moving fine-mesh parameters — the refined, laser-following sub-box
+(refinement, box extents). Defaults to
+<a class="reference internal" href="#fast_heat_solv.core.parameters.FineMeshParams" title="fast_heat_solv.core.parameters.FineMeshParams"><code class="xref py py-class docutils literal notranslate"><span class="pre">FineMeshParams</span></code></a> defaults.</p></li>
 </ul>
 </dd>
 </dl>
@@ -293,7 +342,7 @@ by default None.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>A populated simulation context ready to initialize solver factories.</p>
+<dd class="field-even"><p>A populated simulation context ready to build and initialize a solver.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#fast_heat_solv.core.parameters.SimulationContext" title="fast_heat_solv.core.parameters.SimulationContext">SimulationContext</a></p>
@@ -311,7 +360,7 @@ by default None.</p></li>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../laser/index.html" class="btn btn-neutral float-left" title="fast_heat_solv.core.laser" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../factories/index.html" class="btn btn-neutral float-right" title="fast_heat_solv.factories" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../vector/index.html" class="btn btn-neutral float-right" title="fast_heat_solv.core.vector" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

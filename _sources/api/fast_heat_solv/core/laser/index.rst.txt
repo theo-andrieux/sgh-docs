@@ -14,44 +14,84 @@ Classes
 
 .. autoapisummary::
 
+   fast_heat_solv.core.laser.LaserProfile
    fast_heat_solv.core.laser.LaserState
    fast_heat_solv.core.laser.LaserPath
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   fast_heat_solv.core.laser.super_gaussian_area_factor
+   fast_heat_solv.core.laser.super_gaussian_flux
+   fast_heat_solv.core.laser.build_laser_profile
 
 
 Module Contents
 ---------------
 
+.. py:function:: super_gaussian_area_factor(order)
+
+   Dimensionless ``f`` such that ``∬ s dA = f · r_x · r_y`` for the
+   super-Gaussian ``s = exp(-2 ρⁿ)``: ``f(n) = π · 2^(1-2/n) · Γ(2/n) / n``
+   (``f(2) = π/2`` Gaussian, ``f(n→∞) → π`` flat-top).
+
+
+.. py:function:: super_gaussian_flux(xp, x, y, x0, y0, r_x, r_y, order, peak_intensity)
+
+   Super-Gaussian flux ``I₀ · exp(-2 ρⁿ)``, ``ρ² = ((x-x0)/r_x)² + ((y-y0)/r_y)²``.
+
+   Backend-agnostic via ``xp`` (numpy/cupy); ``order = 2`` is the Gaussian.
+
+
+.. py:class:: LaserProfile
+
+   A beam profile: spatial shape and its energy-conserving normalization.
+
+   ``order`` is the single source of truth — both the area factor ``f`` and the
+   spatial shape derive from it.
+
+
+   .. py:property:: area_factor
+      :type: float
+
+
+      Dimensionless ``f`` such that ``∬ s dA = f · r_x · r_y``.
+
+
+   .. py:method:: peak_intensity(power, absorptivity, ref_area)
+
+      Energy-conserving peak ``I₀ = A·P / (f · ref_area)`` (``ref_area = r_x·r_y``).
+
+
+
+   .. py:method:: flux(xp, x, y, x0, y0, r_x, r_y, peak_intensity)
+
+      Spatial flux field ``I₀ · s(x, y)`` for this profile.
+
+
+
+.. py:function:: build_laser_profile(name, order = 2.0)
+
+   Resolve a profile name to a :class:`LaserProfile`. ``order`` is used only
+   for ``"super_gaussian"``; raises ``ValueError`` on an unknown name.
+
+
 .. py:class:: LaserState
 
-   Data class representing the state of the laser at a given time point.
+   Immutable snapshot of the laser at one time point.
 
-   This immutable snapshot captures all laser parameters needed by the solver
-   to compute heat source terms.
-
-   :ivar x: X coordinate of the laser position in meters. Must be within domain bounds
-            [0, Lx], where Lx is the domain size.
-   :vartype x: float
-   :ivar y: Y coordinate of the laser position in meters. Must be within domain bounds
-            [0, Ly], where Ly is the domain size.
-   :vartype y: float
-   :ivar power: Laser power in watts. Typically 100–500 W for additive manufacturing.
-                Negative or NaN values will cause numerical failures; ensure validation
-                in your :class:`LaserPath` subclass.
+   :ivar x, y: Laser position in metres (within the domain ``[0, L]``).
+   :vartype x, y: float
+   :ivar power: Laser power in watts.
    :vartype power: float
-   :ivar is_on: True if the laser is currently emitting, False otherwise.
-                When False, power should still be specified (often 0.0).
+   :ivar is_on: True while the laser is emitting.
    :vartype is_on: bool
-   :ivar v: Velocity of the laser in the x and y directions in m/s, by default (0.0, 0.0).
-            Used for Doppler correction and trajectory tracking. Set to (0.0, 0.0) for
-            quasi-static heating.
+   :ivar v: Velocity ``(vx, vy)`` in m/s, by default ``(0.0, 0.0)``.
 
    :vartype v: tuple[float, float], optional
-
-   .. rubric:: Examples
-
-   Create a stationary laser at (0.001, 0.0005) with 200 W power:
-
-   >>> state = LaserState(x=0.001, y=0.0005, power=200.0, is_on=True, v=(0.0, 0.0))
 
 
 .. py:class:: LaserPath
@@ -59,74 +99,32 @@ Module Contents
    Bases: :py:obj:`abc.ABC`
 
 
-   Abstract interface for defining laser movement and power evolution.
+   Abstract laser trajectory: position and power as a function of time.
 
-   **Contract and Assumptions**
+   Implementations return a :class:`LaserState` per time step (consistent units:
+   metres, watts, m/s). Set ``is_on=False`` (or power 0) once the laser leaves
+   the domain.
 
-   - :meth:`get_state` is called once per simulation time step, at every grid point
-     when computing heat sources. Avoid heavy I/O or expensive computations.
-   - Returned :class:`LaserState` must have consistent units: coordinates in meters,
-     power in watts, velocity in m/s.
-   - If the laser travels beyond the domain, set ``is_on=False`` or return power=0.0
-     to prevent numerical instability.
-   - Time is monotonically increasing; you may cache trajectory data for fast lookups.
+   .. rubric:: Example
 
-   **Examples**
-
-   Implement a simple linear laser path at constant power:
-
-   >>> from fast_heat_solv.core.laser import LaserPath, LaserState
    >>> class ConstantVelocityLaser(LaserPath):
-   ...     def __init__(self, x0: float, y0: float, vx: float, power: float):
-   ...         self.x0 = x0
-   ...         self.y0 = y0
-   ...         self.vx = vx
-   ...         self.power = power
-   ...
-   ...     def get_state(self, time: float, dt: float) -> LaserState:
-   ...         x = self.x0 + self.vx * time
-   ...         return LaserState(x=x, y=self.y0, power=self.power, is_on=True, v=(self.vx, 0.0))
-
-   For pulsed or modulated laser:
-
-   >>> import math
-   >>> class PulsedLaser(LaserPath):
-   ...     def __init__(self, x: float, y: float, base_power: float, frequency: float = 1.0):
-   ...         self.x = x
-   ...         self.y = y
-   ...         self.base_power = base_power
-   ...         self.frequency = frequency
-   ...
-   ...     def get_state(self, time: float, dt: float) -> LaserState:
-   ...         cycle = math.sin(2.0 * math.pi * self.frequency * time)
-   ...         power = max(0.0, self.base_power * (0.5 + 0.5 * cycle))
-   ...         is_on = power > 10.0
-   ...         return LaserState(x=self.x, y=self.y, power=power, is_on=is_on, v=(0.0, 0.0))
+   ...     def __init__(self, x0, y0, vx, power):
+   ...         self.x0, self.y0, self.vx, self.power = x0, y0, vx, power
+   ...     def get_state(self, time, dt):
+   ...         return LaserState(self.x0 + self.vx * time, self.y0,
+   ...                           self.power, is_on=True, v=(self.vx, 0.0))
 
 
    .. py:method:: get_state(time, dt)
       :abstractmethod:
 
 
-      Returns laser position, power, and velocity at a given simulation time.
+      Return the :class:`LaserState` at *time* (called once per time step).
 
-      **Performance Note:**
-      This method may be called millions of times across all grid points and time steps.
-      Cache computations where possible. Avoid I/O, external API calls, or heavy
-      array allocations.
-
-      :param time: Current simulation time in seconds. Monotonically increasing across the
-                   simulation.
+      :param time: Current simulation time in seconds (monotonically increasing).
       :type time: float
-      :param dt: Current simulation time step length in seconds. Useful for adaptive
-                 sampling but not required for the state calculation.
+      :param dt: Current time-step length in seconds.
       :type dt: float
-
-      :returns: An object describing the laser's momentary physical attributes.
-                All fields must be finite (no NaN or inf).
-      :rtype: LaserState
-
-      :raises ValueError: If time < 0 or if parameters are out of physically valid ranges.
 
 
 

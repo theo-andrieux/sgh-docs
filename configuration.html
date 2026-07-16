@@ -182,20 +182,25 @@ disable periodic outputs.</p></li>
 <section id="global-dataclass-simulationcontext">
 <h3>Global Dataclass <code class="docutils literal notranslate"><span class="pre">SimulationContext</span></code><a class="headerlink" href="#global-dataclass-simulationcontext" title="Link to this heading"></a></h3>
 <p>All configuration sections are deserialized into a unified <code class="docutils literal notranslate"><span class="pre">SimulationContext</span></code> object passed to
-the Abstract Factory.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fast_heat_solv.core.parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumParams</span><span class="p">,</span> <span class="n">GeomParams</span><span class="p">,</span> <span class="n">MaterialParams</span><span class="p">,</span> <span class="n">IOParams</span>
+<code class="docutils literal notranslate"><span class="pre">build_solver()</span></code> and the <code class="docutils literal notranslate"><span class="pre">StandaloneHeatRunner</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fast_heat_solv.core.parameters</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">NumParams</span><span class="p">,</span> <span class="n">GeomParams</span><span class="p">,</span> <span class="n">MaterialParams</span><span class="p">,</span> <span class="n">LaserParams</span><span class="p">,</span> <span class="n">FineMeshParams</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fast_heat_solv.core.laser</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaserPath</span>
 
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">SimulationContext</span><span class="p">:</span>
     <span class="n">num</span><span class="p">:</span> <span class="n">NumParams</span>
-    <span class="n">geom</span><span class="p">:</span> <span class="n">GeomParams</span>
     <span class="n">mat</span><span class="p">:</span> <span class="n">MaterialParams</span>
+    <span class="n">geom</span><span class="p">:</span> <span class="n">GeomParams</span>
+    <span class="n">laser</span><span class="p">:</span> <span class="n">LaserParams</span>
     <span class="n">laser_path</span><span class="p">:</span> <span class="n">LaserPath</span>
-    <span class="n">io</span><span class="p">:</span> <span class="n">IOParams</span>
-    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;spectral&quot;</span>
-    <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;cpu&quot;</span>
+    <span class="n">io</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>                 <span class="c1"># flat I/O config dict from YAML</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;spectral&quot;</span>           <span class="c1"># &quot;spectral&quot; or &quot;fem&quot;</span>
+    <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;cpu&quot;</span>               <span class="c1"># &quot;cpu&quot;, &quot;gpu&quot;, or &quot;cpu_linear&quot;</span>
+    <span class="n">fine</span><span class="p">:</span> <span class="n">FineMeshParams</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">FineMeshParams</span><span class="p">)</span>
 </pre></div>
 </div>
 </content>

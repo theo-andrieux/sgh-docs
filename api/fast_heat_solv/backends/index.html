@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>fast_heat_solv.factories &mdash; fastHeatSolv 0.1.0 documentation</title>
+  <title>fast_heat_solv.backends &mdash; fastHeatSolv 0.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
@@ -22,8 +22,8 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="fast_heat_solv.factories.base" href="base/index.html" />
-    <link rel="prev" title="fast_heat_solv.core.parameters" href="../core/parameters/index.html" /> 
+    <link rel="next" title="fast_heat_solv.backends.base" href="base/index.html" />
+    <link rel="prev" title="fast_heat_solv" href="../index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -65,8 +65,8 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">API Reference</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">fast_heat_solv</a><ul class="current">
 <li class="toctree-l3 current"><a class="reference internal" href="../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">fast_heat_solv.backends</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../core/index.html">fast_heat_solv.core</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">fast_heat_solv.factories</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../io_utils/index.html">fast_heat_solv.io_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../physics/index.html">fast_heat_solv.physics</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../runner/index.html">fast_heat_solv.runner</a></li>
@@ -95,9 +95,9 @@
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../index.html">API Reference</a></li>
           <li class="breadcrumb-item"><a href="../index.html">fast_heat_solv</a></li>
-      <li class="breadcrumb-item active">fast_heat_solv.factories</li>
+      <li class="breadcrumb-item active">fast_heat_solv.backends</li>
       <li class="wy-breadcrumbs-aside">
-            <a href="../../../_sources/api/fast_heat_solv/factories/index.rst.txt" rel="nofollow"> View page source</a>
+            <a href="../../../_sources/api/fast_heat_solv/backends/index.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul>
   <hr/>
@@ -105,17 +105,29 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="module-fast_heat_solv.factories">
-<span id="fast-heat-solv-factories"></span><h1>fast_heat_solv.factories<a class="headerlink" href="#module-fast_heat_solv.factories" title="Link to this heading"></a></h1>
-<p>Factory implementations for CPU and GPU simulation backends.</p>
-<p><strong>Internal Implementation Detail</strong></p>
-<p>Preferably use the high-level runner (StandaloneHeatRunner) or create solvers
-directly via the solver classes instead of using factory patterns.</p>
+  <section id="module-fast_heat_solv.backends">
+<span id="fast-heat-solv-backends"></span><h1>fast_heat_solv.backends<a class="headerlink" href="#module-fast_heat_solv.backends" title="Link to this heading"></a></h1>
+<p>Math backends — dispatch array operations and kernels to CPU or GPU.</p>
+<p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">MathBackend</span></code> bundles an array module (NumPy or CuPy) with its
+matching physics-kernel module. Inject one into
+<a class="reference internal" href="../solvers/spectral/index.html#fast_heat_solv.solvers.spectral.SpectralSolver" title="fast_heat_solv.solvers.spectral.SpectralSolver"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectralSolver</span></code></a> to run on CPU or GPU
+from the same solver code.</p>
+<p>Want to run on a different array library (PyTorch, JAX, …)? See “Adding a
+backend” in <code class="docutils literal notranslate"><span class="pre">docs/ARCHITECTURE.md</span></code></p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fast_heat_solv.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_backend</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">backend</span> <span class="o">=</span> <span class="n">get_backend</span><span class="p">(</span><span class="s2">&quot;numpy&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">backend</span><span class="o">.</span><span class="n">name</span>
+<span class="go">&#39;numpy&#39;</span>
+</pre></div>
+</div>
 <section id="submodules">
 <h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="base/index.html">fast_heat_solv.factories.base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="base/index.html">fast_heat_solv.backends.base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cupy_backend/index.html">fast_heat_solv.backends.cupy_backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy_backend/index.html">fast_heat_solv.backends.numpy_backend</a></li>
 </ul>
 </div>
 </section>
@@ -125,8 +137,8 @@ directly via the solver classes instead of using factory patterns.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../core/parameters/index.html" class="btn btn-neutral float-left" title="fast_heat_solv.core.parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="base/index.html" class="btn btn-neutral float-right" title="fast_heat_solv.factories.base" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../index.html" class="btn btn-neutral float-left" title="fast_heat_solv" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="base/index.html" class="btn btn-neutral float-right" title="fast_heat_solv.backends.base" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

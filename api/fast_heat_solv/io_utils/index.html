@@ -23,7 +23,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="fast_heat_solv.io_utils.compute_L2_error" href="compute_L2_error/index.html" />
-    <link rel="prev" title="fast_heat_solv.factories.base" href="../factories/base/index.html" /> 
+    <link rel="prev" title="fast_heat_solv.core.vector" href="../core/vector/index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -65,8 +65,8 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">API Reference</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">fast_heat_solv</a><ul class="current">
 <li class="toctree-l3 current"><a class="reference internal" href="../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../backends/index.html">fast_heat_solv.backends</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../core/index.html">fast_heat_solv.core</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../factories/index.html">fast_heat_solv.factories</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">fast_heat_solv.io_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../physics/index.html">fast_heat_solv.physics</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../runner/index.html">fast_heat_solv.runner</a></li>
@@ -110,7 +110,7 @@
 <p>File I/O and post-processing utilities for simulations.</p>
 <p><strong>Public API:</strong>
 - <strong>Data structures</strong>: <code class="xref py py-class docutils literal notranslate"><span class="pre">StructuredField</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">UnstructuredField</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">FieldData</span></code>
-- <strong>I/O managers</strong>: <code class="xref py py-class docutils literal notranslate"><span class="pre">IOManager</span></code> (ABC), <code class="xref py py-class docutils literal notranslate"><span class="pre">LocalFSIOManager</span></code> (file-system implementation)
+- <strong>I/O manager</strong>: <code class="xref py py-class docutils literal notranslate"><span class="pre">LocalFSIOManager</span></code> (file-system implementation)
 - <strong>XDMF I/O</strong>: <code class="xref py py-func docutils literal notranslate"><span class="pre">load_xdmf()</span></code>, <code class="xref py py-func docutils literal notranslate"><span class="pre">write_structured_fields()</span></code>, <code class="xref py py-func docutils literal notranslate"><span class="pre">write_unstructured_fields()</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">XdmfBuilder</span></code>
 - <strong>Laser paths</strong>: <code class="xref py py-class docutils literal notranslate"><span class="pre">GCodeLaserPath</span></code> (for G-code based laser motion)
 - <strong>Simulation loading</strong>: <code class="xref py py-func docutils literal notranslate"><span class="pre">list_runs()</span></code>, <code class="xref py py-func docutils literal notranslate"><span class="pre">load_run()</span></code>
@@ -123,7 +123,6 @@
 <li class="toctree-l1"><a class="reference internal" href="compute_L2_error/index.html">fast_heat_solv.io_utils.compute_L2_error</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cut_views/index.html">fast_heat_solv.io_utils.cut_views</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gcode_path/index.html">fast_heat_solv.io_utils.gcode_path</a></li>
-<li class="toctree-l1"><a class="reference internal" href="io_base/index.html">fast_heat_solv.io_utils.io_base</a></li>
 <li class="toctree-l1"><a class="reference internal" href="xdmf_io/index.html">fast_heat_solv.io_utils.xdmf_io</a></li>
 </ul>
 </div>
@@ -134,7 +133,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../factories/base/index.html" class="btn btn-neutral float-left" title="fast_heat_solv.factories.base" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../core/vector/index.html" class="btn btn-neutral float-left" title="fast_heat_solv.core.vector" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="compute_L2_error/index.html" class="btn btn-neutral float-right" title="fast_heat_solv.io_utils.compute_L2_error" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

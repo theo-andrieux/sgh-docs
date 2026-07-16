@@ -1,0 +1,95 @@
+fast_heat_solv.physics.spectral_ops
+===================================
+
+.. py:module:: fast_heat_solv.physics.spectral_ops
+
+.. autoapi-nested-parse::
+
+   Backend-agnostic spectral free functions (shared by CPU and GPU kernels).
+
+   These operate on a :class:`~fast_heat_solv.physics.spectral_state.SpectralSolverState`
+   and are pure ``einsum`` / array-copy logic: they take the array module from
+   ``SsState.xp``, so both kernel modules import them from here.
+
+   Operations that differ between backends — FFT (``DCT_II`` / ``IDCT_II``),
+   ``scipy``/``cupyx`` ndimage shifts, and the ``@njit`` vs ``@cuda.jit``
+   source-term kernel — stay in the per-backend kernel modules.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   fast_heat_solv.physics.spectral_ops.project_box_to_modes
+   fast_heat_solv.physics.spectral_ops.reconstruct_temperature_box
+   fast_heat_solv.physics.spectral_ops.initialize_latent_heat_if_needed
+   fast_heat_solv.physics.spectral_ops.update_latent_heat_history
+   fast_heat_solv.physics.spectral_ops.reconstruct_surface_temperature
+   fast_heat_solv.physics.spectral_ops.reconstruct_bottom_temperature
+   fast_heat_solv.physics.spectral_ops.compute_latent_heat_source
+   fast_heat_solv.physics.spectral_ops.shift_latent_heat_history
+
+
+Module Contents
+---------------
+
+.. py:function:: project_box_to_modes(field_box, SsState)
+
+   Project fine box field to global spectral modes.
+
+
+.. py:function:: reconstruct_temperature_box(a, SsState)
+
+   Reconstructs temperature in the refined, laser-following sub-box of the domain.
+
+
+.. py:function:: initialize_latent_heat_if_needed(SsState)
+
+   Initialize fine-mesh T_prev from current trial modes on the first time step.
+
+   Must be called after ``buffers.a_temp`` has been set to a reasonable
+   estimate (e.g. the decayed modes).
+
+
+.. py:function:: update_latent_heat_history(SsState)
+
+   Store the converged fine-mesh temperature as T_prev for the next step.
+
+   Call once per time step, after the fixed-point iteration has converged
+   and ``buffers.a_temp`` holds the final spectral modes.
+
+
+.. py:function:: reconstruct_surface_temperature(a, SsState)
+
+   Reconstruct the 2D temperature field at the top surface (z = Lz).
+
+   Sums the z-modes weighted by the top-surface Cp coefficients, then applies
+   the inverse DCT (via the backend ``idct`` hook).
+
+
+.. py:function:: reconstruct_bottom_temperature(a, SsState)
+
+   Reconstruct the 2D temperature field at the bottom surface (z = 0).
+
+   At z=0, ``cos(p*pi*0/Lz) = 1`` so the weighting is plain Cp (no sign
+   alternation).
+
+
+.. py:function:: compute_latent_heat_source(Q_buffer, phys, num, SsState)
+
+   Compute volumetric latent heat source Q (W/m^3) on the fine mesh.
+
+   Uses the current trial modes (``buffers.a_temp``) and the stored
+   ``T_prev``.  Does not update ``T_prev``; call
+   :func:`update_latent_heat_history` after the iteration has converged.
+
+
+.. py:function:: shift_latent_heat_history(SsState, laser_state, num)
+
+   Shift T_prev and Q_prev to align with the current laser position.
+
+   Call once per time step, before the fixed-point iteration begins.
+
+

@@ -16,8 +16,27 @@ Submodules
    :maxdepth: 1
 
    /api/fast_heat_solv/solvers/base/index
-   /api/fast_heat_solv/solvers/spectral_cpu/index
+   /api/fast_heat_solv/solvers/spectral/index
    /api/fast_heat_solv/solvers/spectral_cpu_linear/index
-   /api/fast_heat_solv/solvers/spectral_gpu/index
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   fast_heat_solv.solvers.build_solver
+
+
+Package Contents
+----------------
+
+.. py:function:: build_solver(context)
+
+   Select and construct the heat solver for *context* from its
+   ``(method, backend)``.
+
+   Backends are imported lazily to keep CuPy/Numba off the import path until
+   needed.
 
 

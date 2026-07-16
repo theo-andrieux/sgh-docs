@@ -1,0 +1,71 @@
+fast_heat_solv.backends.base
+============================
+
+.. py:module:: fast_heat_solv.backends.base
+
+.. autoapi-nested-parse::
+
+   Math backend container — bundles an array module with its physics kernels.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   fast_heat_solv.backends.base.MathBackend
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   fast_heat_solv.backends.base.to_host
+
+
+Module Contents
+---------------
+
+.. py:function:: to_host(arr)
+
+   Return a host :class:`numpy.ndarray` for *arr* (NumPy or CuPy).
+
+   No-op (a plain ``numpy.asarray``) when *arr* is already a host array;
+   calls ``arr.get()`` when *arr* is a CuPy device array.
+
+
+.. py:class:: MathBackend(name, xp, kernels)
+
+   Bundles the array module and physics kernels for one execution target.
+
+   NumPy and CuPy expose the same API, so a backend is a thin container: the
+   solver does ``xp = backend.xp`` and then calls ``xp.zeros(...)``,
+   ``xp.multiply(...)``, etc. directly. Host-transfer is the only operation
+   that differs between targets, so :meth:`to_numpy` is the single method.
+
+   :param name: Short identifier of the backend, ``"numpy"`` or ``"cupy"``.
+   :type name: str
+   :param xp: The array module — :mod:`numpy` or :mod:`cupy`.
+   :type xp: module
+   :param kernels: The physics kernel module matching *xp*
+                   (``spectral_cpu_kernels`` or ``spectral_gpu_kernels``).
+   :type kernels: module
+
+
+   .. py:method:: to_numpy(arr)
+
+      Return a host :class:`numpy.ndarray` for *arr*.
+
+      No-op (a plain ``numpy.asarray``) when *arr* is already a host array;
+      calls ``arr.get()`` when *arr* is a CuPy device array.
+
+      :param arr: A NumPy or CuPy array.
+      :type arr: ndarray
+
+      :returns: The array on the host.
+      :rtype: numpy.ndarray
+
+
+

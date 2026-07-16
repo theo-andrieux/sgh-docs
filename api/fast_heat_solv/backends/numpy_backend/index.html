@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>fast_heat_solv.factories.base &mdash; fastHeatSolv 0.1.0 documentation</title>
+  <title>fast_heat_solv.backends.numpy_backend &mdash; fastHeatSolv 0.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
@@ -22,8 +22,8 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fast_heat_solv.io_utils" href="../../io_utils/index.html" />
-    <link rel="prev" title="fast_heat_solv.factories" href="../index.html" /> 
+    <link rel="next" title="fast_heat_solv.core" href="../../core/index.html" />
+    <link rel="prev" title="fast_heat_solv.backends.cupy_backend" href="../cupy_backend/index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -65,8 +65,8 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">API Reference</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../../index.html">fast_heat_solv</a><ul class="current">
 <li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">fast_heat_solv.backends</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../core/index.html">fast_heat_solv.core</a></li>
-<li class="toctree-l4 current"><a class="reference internal" href="../index.html">fast_heat_solv.factories</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../io_utils/index.html">fast_heat_solv.io_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../physics/index.html">fast_heat_solv.physics</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../runner/index.html">fast_heat_solv.runner</a></li>
@@ -95,10 +95,10 @@
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../../index.html">API Reference</a></li>
           <li class="breadcrumb-item"><a href="../../index.html">fast_heat_solv</a></li>
-          <li class="breadcrumb-item"><a href="../index.html">fast_heat_solv.factories</a></li>
-      <li class="breadcrumb-item active">fast_heat_solv.factories.base</li>
+          <li class="breadcrumb-item"><a href="../index.html">fast_heat_solv.backends</a></li>
+      <li class="breadcrumb-item active">fast_heat_solv.backends.numpy_backend</li>
       <li class="wy-breadcrumbs-aside">
-            <a href="../../../../_sources/api/fast_heat_solv/factories/base/index.rst.txt" rel="nofollow"> View page source</a>
+            <a href="../../../../_sources/api/fast_heat_solv/backends/numpy_backend/index.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul>
   <hr/>
@@ -106,15 +106,15 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="module-fast_heat_solv.factories.base">
-<span id="fast-heat-solv-factories-base"></span><h1>fast_heat_solv.factories.base<a class="headerlink" href="#module-fast_heat_solv.factories.base" title="Link to this heading"></a></h1>
-<p>Abstract interface for Simulation Factories.</p>
+  <section id="module-fast_heat_solv.backends.numpy_backend">
+<span id="fast-heat-solv-backends-numpy-backend"></span><h1>fast_heat_solv.backends.numpy_backend<a class="headerlink" href="#module-fast_heat_solv.backends.numpy_backend" title="Link to this heading"></a></h1>
+<p>CPU math backend — NumPy arrays with Numba CPU kernels.</p>
 <section id="classes">
 <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fast_heat_solv.factories.base.SimulationFactory" title="fast_heat_solv.factories.base.SimulationFactory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SimulationFactory</span></code></a></p></td>
-<td><p>Abstract Factory for creating simulation components.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fast_heat_solv.backends.numpy_backend.NumpyBackend" title="fast_heat_solv.backends.numpy_backend.NumpyBackend"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NumpyBackend</span></code></a></p></td>
+<td><p>CPU backend: NumPy arrays and Numba CPU kernels.</p></td>
 </tr>
 </tbody>
 </table>
@@ -122,39 +122,10 @@
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
 <dl class="py class">
-<dt class="sig sig-object py" id="fast_heat_solv.factories.base.SimulationFactory">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fast_heat_solv.factories.base.</span></span><span class="sig-name descname"><span class="pre">SimulationFactory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fast_heat_solv.factories.base.SimulationFactory" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">abc.ABC</span></code></p>
-<p>Abstract Factory for creating simulation components.
-Allows switching between different implementations (CPU/GPU, Spectral/FEM)
-without changing the main workflow logic.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>context</strong> (<em>Any</em>)</p>
-</dd>
-</dl>
-<dl class="py method">
-<dt class="sig sig-object py" id="fast_heat_solv.factories.base.SimulationFactory.create_heat_solver">
-<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create_heat_solver</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fast_heat_solv.factories.base.SimulationFactory.create_heat_solver" title="Link to this definition"></a></dt>
-<dd><p>Create and return a configured HeatSolver instance.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../solvers/base/index.html#fast_heat_solv.solvers.base.HeatSolver" title="fast_heat_solv.solvers.base.HeatSolver">fast_heat_solv.solvers.base.HeatSolver</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fast_heat_solv.factories.base.SimulationFactory.create_io_manager">
-<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create_io_manager</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fast_heat_solv.factories.base.SimulationFactory.create_io_manager" title="Link to this definition"></a></dt>
-<dd><p>Create and return a configured IOManager instance.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../io_utils/io_base/index.html#fast_heat_solv.io_utils.io_base.IOManager" title="fast_heat_solv.io_utils.io_base.IOManager">fast_heat_solv.io_utils.io_base.IOManager</a></p>
-</dd>
-</dl>
-</dd></dl>
-
+<dt class="sig sig-object py" id="fast_heat_solv.backends.numpy_backend.NumpyBackend">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fast_heat_solv.backends.numpy_backend.</span></span><span class="sig-name descname"><span class="pre">NumpyBackend</span></span><a class="headerlink" href="#fast_heat_solv.backends.numpy_backend.NumpyBackend" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../base/index.html#fast_heat_solv.backends.base.MathBackend" title="fast_heat_solv.backends.base.MathBackend"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fast_heat_solv.backends.base.MathBackend</span></code></a></p>
+<p>CPU backend: NumPy arrays and Numba CPU kernels.</p>
 </dd></dl>
 
 </section>
@@ -164,8 +135,8 @@ without changing the main workflow logic.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../index.html" class="btn btn-neutral float-left" title="fast_heat_solv.factories" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../io_utils/index.html" class="btn btn-neutral float-right" title="fast_heat_solv.io_utils" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../cupy_backend/index.html" class="btn btn-neutral float-left" title="fast_heat_solv.backends.cupy_backend" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../core/index.html" class="btn btn-neutral float-right" title="fast_heat_solv.core" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -65,8 +65,8 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">API Reference</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">fast_heat_solv</a><ul class="current">
 <li class="toctree-l3 current"><a class="reference internal" href="../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../backends/index.html">fast_heat_solv.backends</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../core/index.html">fast_heat_solv.core</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../factories/index.html">fast_heat_solv.factories</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../io_utils/index.html">fast_heat_solv.io_utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../physics/index.html">fast_heat_solv.physics</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../runner/index.html">fast_heat_solv.runner</a></li>
@@ -113,11 +113,37 @@
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="base/index.html">fast_heat_solv.solvers.base</a></li>
-<li class="toctree-l1"><a class="reference internal" href="spectral_cpu/index.html">fast_heat_solv.solvers.spectral_cpu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spectral/index.html">fast_heat_solv.solvers.spectral</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spectral_cpu_linear/index.html">fast_heat_solv.solvers.spectral_cpu_linear</a></li>
-<li class="toctree-l1"><a class="reference internal" href="spectral_gpu/index.html">fast_heat_solv.solvers.spectral_gpu</a></li>
 </ul>
 </div>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fast_heat_solv.solvers.build_solver" title="fast_heat_solv.solvers.build_solver"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_solver</span></code></a>(context)</p></td>
+<td><p>Select and construct the heat solver for <em>context</em> from its</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="package-contents">
+<h2>Package Contents<a class="headerlink" href="#package-contents" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="fast_heat_solv.solvers.build_solver">
+<span class="sig-prename descclassname"><span class="pre">fast_heat_solv.solvers.</span></span><span class="sig-name descname"><span class="pre">build_solver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fast_heat_solv.solvers.build_solver" title="Link to this definition"></a></dt>
+<dd><p>Select and construct the heat solver for <em>context</em> from its
+<code class="docutils literal notranslate"><span class="pre">(method,</span> <span class="pre">backend)</span></code>.</p>
+<p>Backends are imported lazily to keep CuPy/Numba off the import path until
+needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="base/index.html#fast_heat_solv.solvers.base.HeatSolver" title="fast_heat_solv.solvers.base.HeatSolver">base.HeatSolver</a></p>
+</dd>
+</dl>
+</dd></dl>
+
 </section>
 </section>
 

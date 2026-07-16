@@ -500,6 +500,7 @@ window.runMermaid = runMermaid;</script>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Architecture &amp; Design</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#directory-structure">Directory Structure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#component-descriptions">Component Descriptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#adding-a-backend-pytorch-jax">Adding a backend (PyTorch, JAX, …)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#architecture-diagram">Architecture Diagram</a></li>
 </ul>
 </li>
@@ -532,8 +533,10 @@ window.runMermaid = runMermaid;</script>
              
   <section class="tex2jax_ignore mathjax_ignore" id="architecture-design">
 <h1>Architecture &amp; Design<a class="headerlink" href="#architecture-design" title="Link to this heading"></a></h1>
-<p>Each submodule owns its own abstract base class (<code class="docutils literal notranslate"><span class="pre">base.py</span></code>) co-located with its concrete
-implementations.</p>
+<p>A single unified solver runs on CPU or GPU by injecting a <code class="docutils literal notranslate"><span class="pre">MathBackend</span></code>. Where an
+abstraction earns its keep it lives in a co-located <code class="docutils literal notranslate"><span class="pre">base.py</span></code> (<code class="docutils literal notranslate"><span class="pre">HeatSolver</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MathBackend</span></code>, <code class="docutils literal notranslate"><span class="pre">LaserPath</span></code>); single-implementation interfaces are deliberately
+avoided.</p>
 <section id="directory-structure">
 <h2>Directory Structure<a class="headerlink" href="#directory-structure" title="Link to this heading"></a></h2>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>fastHeatSolv/
@@ -541,31 +544,35 @@ implementations.</p>
 ├── README.md
 ├── src/
 │   └── fast_heat_solv/
-│       ├── __init__.py             # Package version
+│       ├── __init__.py             # Package version + public API
 │       ├── runner.py               # StandaloneHeatRunner: simulation loop orchestrator
 │       ├── core/
 │       │   ├── parameters.py       # Data classes: SimulationContext, NumParams, MaterialParams, …
-│       │   └── laser.py            # LaserState dataclass + LaserPath ABC
+│       │   ├── laser.py            # LaserState dataclass + LaserPath ABC
+│       │   └── vector.py           # Vec3: immutable (x, y, z) value type
+│       ├── backends/
+│       │   ├── base.py             # MathBackend: bundles array module (xp) + kernels
+│       │   ├── numpy_backend.py    # NumpyBackend (CPU)
+│       │   ├── cupy_backend.py     # CupyBackend (GPU)
+│       │   ├── _registry.py        # backend registry: register_backend + get_backend
+│       │   └── __init__.py         # get_backend(name); registers built-in backends
 │       ├── solvers/
 │       │   ├── base.py             # HeatSolver ABC
-│       │   ├── spectral_cpu.py     # SpectralSolverCPU  (NumPy / Numba)
-│       │   ├── spectral_gpu.py     # SpectralSolverGPU  (CuPy)
-│       │   └── spectral_cpu_linear.py
-│       ├── factories/
-│       │   ├── base.py             # SimulationFactory ABC
-│       │   ├── cpu_factory.py      # CPUSimulationFactory
-│       │   ├── gpu_factory.py      # GPUSimulationFactory
-│       │   └── cpu_linear_factory.py
+│       │   ├── spectral.py         # SpectralSolver (unified CPU/GPU, backend-injected)
+│       │   ├── spectral_cpu_linear.py
+│       │   └── __init__.py         # build_solver(context): solver selector
 │       ├── physics/
-│       │   ├── spectral_cpu_kernels.py   # Low-level CPU spectral kernels
-│       │   ├── spectral_gpu_kernels.py   # Low-level GPU spectral kernels
-│       │   └── spectral_helpers.py       # DCT reconstruction utilities
+│       │   ├── spectral_state.py        # Backend-agnostic state (SpectralGrid, FineMeshState, …)
+│       │   ├── spectral_ops.py          # Backend-agnostic free functions
+│       │   ├── spectral_cpu_kernels.py  # Low-level CPU spectral kernels (NumPy / Numba)
+│       │   ├── spectral_gpu_kernels.py  # Low-level GPU spectral kernels (CuPy / CUDA)
+│       │   └── spectral_helpers.py      # DCT reconstruction utilities
 │       └── io_utils/
-│           ├── io_base.py          # IOManager ABC
 │           ├── spectral_fs_io.py   # LocalFSIOManager  (HDF5 + XDMF)
+│           ├── xdmf_io.py          # XdmfBuilder + structured/unstructured readers
 |           ...
 ├── simulations/
-│   ├── main.py                     # CLI entry point: parses YAML, dispatches factory, runs simulation
+│   ├── main.py                     # CLI entry point: parses YAML, builds solver, runs simulation
 │   ├── example_orchestrator.py     # Library usage example (no I/O, frame-by-frame)
 │   └── config/                     # YAML configuration files + G-code paths
 └── docs/
@@ -576,21 +583,65 @@ implementations.</p>
 <section id="component-descriptions">
 <h2>Component Descriptions<a class="headerlink" href="#component-descriptions" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><strong>CLI (<code class="docutils literal notranslate"><span class="pre">simulations/main.py</span></code>)</strong>: Parses a YAML config, selects the appropriate factory, and
-delegates execution to <code class="docutils literal notranslate"><span class="pre">StandaloneHeatRunner</span></code>.</p></li>
+<li><p><strong>CLI (<code class="docutils literal notranslate"><span class="pre">simulations/main.py</span></code>)</strong>: Parses a YAML config, builds the solver via
+<code class="docutils literal notranslate"><span class="pre">build_solver(context)</span></code>, and delegates execution to <code class="docutils literal notranslate"><span class="pre">StandaloneHeatRunner</span></code>.</p></li>
 <li><p><strong>Runner (<code class="docutils literal notranslate"><span class="pre">runner.py</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">StandaloneHeatRunner</span></code> — the simulation loop orchestrator.
-Owns the <code class="docutils literal notranslate"><span class="pre">while</span> <span class="pre">t</span> <span class="pre">&lt;</span> <span class="pre">t_end</span></code> loop, delegates all physics to <code class="docutils literal notranslate"><span class="pre">HeatSolver</span></code> and all I/O to
-<code class="docutils literal notranslate"><span class="pre">IOManager</span></code>.</p></li>
-<li><p><strong>Factory base (<code class="docutils literal notranslate"><span class="pre">factories/base.py</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">SimulationFactory</span></code> ABC — declares <code class="docutils literal notranslate"><span class="pre">create_heat_solver()</span></code>
-and <code class="docutils literal notranslate"><span class="pre">create_io_manager()</span></code>. Concrete factories wire together solver + I/O for a specific backend.</p></li>
-<li><p><strong>Solver base (<code class="docutils literal notranslate"><span class="pre">solvers/base.py</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">HeatSolver</span></code> ABC — declares <code class="docutils literal notranslate"><span class="pre">initialize()</span></code>, <code class="docutils literal notranslate"><span class="pre">step()</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">finalize()</span></code>. Concrete solvers contain all physics.</p></li>
-<li><p><strong>IO base (<code class="docutils literal notranslate"><span class="pre">io_utils/io_base.py</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">IOManager</span></code> ABC — declares the full I/O contract
-(<code class="docutils literal notranslate"><span class="pre">initialize</span></code>, <code class="docutils literal notranslate"><span class="pre">process_step</span></code>, <code class="docutils literal notranslate"><span class="pre">process_end</span></code>, <code class="docutils literal notranslate"><span class="pre">finalize</span></code>, <code class="docutils literal notranslate"><span class="pre">save_step</span></code>, …).</p></li>
-<li><p><strong>Laser (<code class="docutils literal notranslate"><span class="pre">core/laser.py</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">LaserState</span></code> dataclass and <code class="docutils literal notranslate"><span class="pre">LaserPath</span></code> ABC.  Used by both solvers
-(to query laser position/power) and <code class="docutils literal notranslate"><span class="pre">io_utils/gcode_path.py</span></code>.</p></li>
-<li><p><strong>Physics (<code class="docutils literal notranslate"><span class="pre">physics/</span></code>)</strong>: Pure numerical kernels (Numba/CuPy).</p></li>
+Owns the <code class="docutils literal notranslate"><span class="pre">while</span> <span class="pre">t</span> <span class="pre">&lt;</span> <span class="pre">t_end</span></code> loop; receives a <code class="docutils literal notranslate"><span class="pre">HeatSolver</span></code> and a <code class="docutils literal notranslate"><span class="pre">LocalFSIOManager</span></code>
+by injection (the I/O manager defaults to a fresh <code class="docutils literal notranslate"><span class="pre">LocalFSIOManager</span></code>), delegating
+all physics to the former and all I/O to the latter.</p></li>
+<li><p><strong>Solver selector (<code class="docutils literal notranslate"><span class="pre">solvers/__init__.py</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">build_solver(context)</span></code> — a single
+dispatch on <code class="docutils literal notranslate"><span class="pre">(method,</span> <span class="pre">backend)</span></code> that returns the configured <code class="docutils literal notranslate"><span class="pre">HeatSolver</span></code>. It
+replaces the former <code class="docutils literal notranslate"><span class="pre">SimulationFactory</span></code> hierarchy, which only ever differed in
+this one choice.</p></li>
+<li><p><strong>Solver base (<code class="docutils literal notranslate"><span class="pre">solvers/base.py</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">HeatSolver</span></code> ABC — declares <code class="docutils literal notranslate"><span class="pre">initialize()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">step()</span></code>, and <code class="docutils literal notranslate"><span class="pre">finalize()</span></code>. The unified <code class="docutils literal notranslate"><span class="pre">SpectralSolver</span></code> runs on CPU or GPU
+purely through its injected <code class="docutils literal notranslate"><span class="pre">MathBackend</span></code>; <code class="docutils literal notranslate"><span class="pre">SpectralSolverCPULinear</span></code> is a
+separate linear variant.</p></li>
+<li><p><strong>Backends (<code class="docutils literal notranslate"><span class="pre">backends/</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">MathBackend</span></code> bundles an array module (<code class="docutils literal notranslate"><span class="pre">xp</span></code>, NumPy or
+CuPy) with its matching physics-kernel module. A name→factory registry
+(<code class="docutils literal notranslate"><span class="pre">_registry.py</span></code>) resolves backends: <code class="docutils literal notranslate"><span class="pre">get_backend(name)</span></code> returns <code class="docutils literal notranslate"><span class="pre">NumpyBackend</span></code>
+or <code class="docutils literal notranslate"><span class="pre">CupyBackend</span></code>, so the same solver code targets either device. Extra backends
+register themselves with the <code class="docutils literal notranslate"><span class="pre">&#64;register_backend(&quot;name&quot;)</span></code> decorator, so adding
+one never requires editing <code class="docutils literal notranslate"><span class="pre">get_backend</span></code>.</p></li>
+<li><p><strong>I/O (<code class="docutils literal notranslate"><span class="pre">io_utils/spectral_fs_io.py</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">LocalFSIOManager</span></code> — the concrete
+filesystem I/O handler (HDF5 + XDMF). It owns the full I/O contract
+(<code class="docutils literal notranslate"><span class="pre">initialize</span></code>, <code class="docutils literal notranslate"><span class="pre">process_step</span></code>, <code class="docutils literal notranslate"><span class="pre">process_end</span></code>, <code class="docutils literal notranslate"><span class="pre">finalize</span></code>, <code class="docutils literal notranslate"><span class="pre">save_step</span></code>, …);
+<code class="docutils literal notranslate"><span class="pre">save_step</span></code> dispatches per output type to small <code class="docutils literal notranslate"><span class="pre">_save_*</span></code> helpers.</p></li>
+<li><p><strong>Laser (<code class="docutils literal notranslate"><span class="pre">core/laser.py</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">LaserState</span></code> dataclass and <code class="docutils literal notranslate"><span class="pre">LaserPath</span></code> ABC.  Used by
+the solver (to query laser position/power) and <code class="docutils literal notranslate"><span class="pre">io_utils/gcode_path.py</span></code>.</p></li>
+<li><p><strong>Physics (<code class="docutils literal notranslate"><span class="pre">physics/</span></code>)</strong>: Backend-agnostic state and free functions
+(<code class="docutils literal notranslate"><span class="pre">spectral_state</span></code>, <code class="docutils literal notranslate"><span class="pre">spectral_ops</span></code>) plus the pure numerical kernels
+(<code class="docutils literal notranslate"><span class="pre">spectral_cpu_kernels</span></code> Numba / <code class="docutils literal notranslate"><span class="pre">spectral_gpu_kernels</span></code> CuPy).</p></li>
 </ul>
+</section>
+<section id="adding-a-backend-pytorch-jax">
+<h2>Adding a backend (PyTorch, JAX, …)<a class="headerlink" href="#adding-a-backend-pytorch-jax" title="Link to this heading"></a></h2>
+<p>The solver doesn’t need a specific array library to run on. It only uses
+<code class="docutils literal notranslate"><span class="pre">backend.xp</span></code> (the array module) and <code class="docutils literal notranslate"><span class="pre">backend.kernels</span></code> (the math functions), and
+almost all the physics code already works with any NumPy-like <code class="docutils literal notranslate"><span class="pre">xp</span></code>. So a new
+backend is mostly plumbing — if needed an different backend, you need to supply four things:</p>
+<p><strong>1. An array module <code class="docutils literal notranslate"><span class="pre">xp</span></code>.</strong> It needs to behave like NumPy: <code class="docutils literal notranslate"><span class="pre">zeros</span></code>, <code class="docutils literal notranslate"><span class="pre">arange</span></code>,
+<code class="docutils literal notranslate"><span class="pre">exp</span></code>, <code class="docutils literal notranslate"><span class="pre">sum</span></code>, in-place writes (<code class="docutils literal notranslate"><span class="pre">multiply(...,</span> <span class="pre">out=)</span></code>, <code class="docutils literal notranslate"><span class="pre">a[0,0,0]</span> <span class="pre">=</span> <span class="pre">v</span></code>),
+<code class="docutils literal notranslate"><span class="pre">.astype</span></code>, etc. NumPy and CuPy work out of the box. PyTorch and JAX could be used by writing wrappers that rename a few things (and JAX arrays
+can’t be modified in place, so those writes need adapting).</p>
+<p><strong>2. A kernels module.</strong> Most functions are reused as-is from <code class="docutils literal notranslate"><span class="pre">spectral_ops</span></code> and
+<code class="docutils literal notranslate"><span class="pre">spectral_state</span></code> — don’t rewrite them. You only need to provide the ones that
+truly depend on the library:</p>
+<ul>
+<li><p>the cosine transform (<code class="docutils literal notranslate"><span class="pre">DCT_II</span></code> / <code class="docutils literal notranslate"><span class="pre">IDCT_II</span></code>);</p></li>
+<li><p>the sub-pixel shift (<code class="docutils literal notranslate"><span class="pre">_ndshift</span></code>);</p></li>
+<li><p>a couple of simple per-cell formulas (the evaporation and latent-heat source
+terms, and the Gaussian flux <code class="docutils literal notranslate"><span class="pre">core.laser.super_gaussian_flux</span></code>).</p>
+<p>Then subclass <code class="docutils literal notranslate"><span class="pre">SpectralSolverState</span></code>, bind your own <code class="docutils literal notranslate"><span class="pre">xp</span></code>, and give those primitives to <code class="docutils literal notranslate"><span class="pre">BackendHooks</span></code>. Copy <code class="docutils literal notranslate"><span class="pre">spectral_cpu_kernels.py</span></code> as a template.</p>
+</li>
+</ul>
+<p><strong>3. A <code class="docutils literal notranslate"><span class="pre">MathBackend</span></code> and registration.</strong> Subclass <code class="docutils literal notranslate"><span class="pre">MathBackend</span></code> with your name,
+<code class="docutils literal notranslate"><span class="pre">xp</span></code>, and kernels, and add <code class="docutils literal notranslate"><span class="pre">&#64;register_backend(&quot;mybackend&quot;)</span></code>.</p>
+<p><strong>4. A config name.</strong> Hook the <code class="docutils literal notranslate"><span class="pre">simulation.backend</span></code> string up to your backend in
+<code class="docutils literal notranslate"><span class="pre">solvers/__init__.py</span></code> (<code class="docutils literal notranslate"><span class="pre">build_solver</span></code>).</p>
+<p>Keep the kernels working for both float32 and float64, and check your backend
+against the CPU one with <code class="docutils literal notranslate"><span class="pre">test_cpu_gpu_equivalence_e2e</span></code> in
+<code class="docutils literal notranslate"><span class="pre">tests/test_integration.py</span></code>.</p>
 </section>
 <section id="architecture-diagram">
 <h2>Architecture Diagram<a class="headerlink" href="#architecture-diagram" title="Link to this heading"></a></h2>
@@ -609,38 +660,29 @@ and <code class="docutils literal notranslate"><span class="pre">create_io_manag
     Context[&quot;core/parameters.py\nSimulationContext&quot;]:::core
     Laser[&quot;core/laser.py\nLaserState · LaserPath&quot;]:::core
 
-    IFact[&quot;factories/base.py\n≪abstract≫ SimulationFactory&quot;]:::abstract
+    Build[&quot;solvers/__init__.py\nbuild_solver()&quot;]:::client
     ISolv[&quot;solvers/base.py\n≪abstract≫ HeatSolver&quot;]:::abstract
-    IIO[&quot;io_utils/io_base.py\n≪abstract≫ IOManager&quot;]:::abstract
+    IBack[&quot;backends/base.py\n≪abstract≫ MathBackend&quot;]:::abstract
 
-    CPUFact[&quot;factories/cpu_factory.py\nCPUSimulationFactory&quot;]:::concrete
-    GPUFact[&quot;factories/gpu_factory.py\nGPUSimulationFactory&quot;]:::concrete
-
-    CPUSolv[&quot;solvers/spectral_cpu.py\nSpectralSolverCPU&quot;]:::product
-    GPUSolv[&quot;solvers/spectral_gpu.py\nSpectralSolverGPU&quot;]:::product
+    Solver[&quot;solvers/spectral.py\nSpectralSolver&quot;]:::product
+    CPUBack[&quot;backends/numpy_backend.py\nNumpyBackend&quot;]:::concrete
+    GPUBack[&quot;backends/cupy_backend.py\nCupyBackend&quot;]:::concrete
     FSIO[&quot;io_utils/spectral_fs_io.py\nLocalFSIOManager&quot;]:::product
 
     %% --- Relationships ---
-    CLI --&gt;|&quot;creates context + factory&quot;| Context
-    CLI --&gt;|&quot;instantiates&quot;| Runner
-    Runner --&gt;|&quot;uses&quot;| IFact
+    CLI --&gt;|&quot;creates context&quot;| Context
+    CLI --&gt;|&quot;build_solver(context)&quot;| Build
+    CLI --&gt;|&quot;instantiates with solver + io&quot;| Runner
+    Build --&gt;|&quot;returns&quot;| Solver
     Runner --&gt;|&quot;calls&quot;| ISolv
-    Runner --&gt;|&quot;calls&quot;| IIO
+    Runner --&gt;|&quot;calls&quot;| FSIO
 
-    IFact -.-&gt;|&quot;implemented by&quot;| CPUFact
-    IFact -.-&gt;|&quot;implemented by&quot;| GPUFact
+    Solver -.-&gt;|&quot;implements&quot;| ISolv
+    Solver --&gt;|&quot;injected with&quot;| IBack
+    IBack  -.-&gt;|&quot;implemented by&quot;| CPUBack
+    IBack  -.-&gt;|&quot;implemented by&quot;| GPUBack
 
-    CPUFact --&gt;|&quot;creates&quot;| CPUSolv
-    CPUFact --&gt;|&quot;creates&quot;| FSIO
-    GPUFact --&gt;|&quot;creates&quot;| GPUSolv
-    GPUFact --&gt;|&quot;creates&quot;| FSIO
-
-    CPUSolv -.-&gt;|&quot;implements&quot;| ISolv
-    GPUSolv -.-&gt;|&quot;implements&quot;| ISolv
-    FSIO    -.-&gt;|&quot;implements&quot;| IIO
-
-    CPUSolv --&gt;|&quot;queries&quot;| Laser
-    GPUSolv --&gt;|&quot;queries&quot;| Laser
+    Solver --&gt;|&quot;queries&quot;| Laser
     </pre></section>
 </section>
 

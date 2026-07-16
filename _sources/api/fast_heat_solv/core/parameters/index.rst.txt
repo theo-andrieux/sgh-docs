@@ -18,6 +18,7 @@ Classes
    fast_heat_solv.core.parameters.MaterialParams
    fast_heat_solv.core.parameters.GeomParams
    fast_heat_solv.core.parameters.LaserParams
+   fast_heat_solv.core.parameters.FineMeshParams
    fast_heat_solv.core.parameters.SimulationContext
 
 
@@ -46,8 +47,22 @@ Module Contents
                           by default 1e-3.
    :vartype update_interval: float, optional
    :ivar save_all: If True, save the full temperature field at every time step;  default False.
-
    :vartype save_all: bool, optional
+   :ivar dtype: Floating-point precision for the solver arrays (``numpy.float32`` or
+                ``numpy.float64``), by default ``numpy.float32``. Set via the
+                ``simulation.dtype`` config key.
+   :vartype dtype: type, optional
+   :ivar max_picard_iter: Cap on the spectral solver's fixed-point (Picard) iterations per step.
+                          ``None`` (default) lets the solver use its built-in default. Set via the
+                          ``simulation.max_picard_iter`` config key.
+   :vartype max_picard_iter: int, optional
+   :ivar picard_tol: Relative convergence tolerance for the Picard loop. ``None`` (default)
+                     uses the solver default. Set via ``simulation.picard_tol``.
+   :vartype picard_tol: float, optional
+   :ivar picard_omega: Under-relaxation (mixing) factor for the Picard loop. ``None`` (default)
+                       uses the solver default. Set via ``simulation.picard_omega``.
+
+   :vartype picard_omega: float, optional
 
 
 .. py:class:: MaterialParams
@@ -119,34 +134,19 @@ Module Contents
 
 .. py:class:: GeomParams
 
-   Rectangular domain [0, Lx] × [0, Ly] × [0, Lz] with uniform spectral grid.
-   Derived fields (x, y, z, dx, dy, dz) computed in __post_init__.
+   Rectangular domain ``[0, Lx] × [0, Ly] × [0, Lz]`` with a uniform spectral grid.
 
-   :ivar Lx: Domain size in x direction (meters).
-   :vartype Lx: float
-   :ivar Ly: Domain size in y direction (meters).
-   :vartype Ly: float
-   :ivar Lz: Domain size in z direction (meters).
-   :vartype Lz: float
-   :ivar nx: Number of grid points in x.
-   :vartype nx: int
-   :ivar ny: Number of grid points in y.
-   :vartype ny: int
-   :ivar nz: Number of grid points in z.
-   :vartype nz: int
-   :ivar x: 1D x coordinates (computed, cell-centered).
-   :vartype x: np.ndarray
-   :ivar y: 1D y coordinates (computed, cell-centered).
-   :vartype y: np.ndarray
-   :ivar z: 1D z coordinates (computed, node-centered).
-   :vartype z: np.ndarray
-   :ivar dx: Grid spacing in x = Lx / nx.
-   :vartype dx: float
-   :ivar dy: Grid spacing in y = Ly / ny.
-   :vartype dy: float
-   :ivar dz: Grid spacing in z = Lz / nz.
+   The geometry is stored as grouped ``(x, y, z)`` triples (:class:`Vec3`)
+   rather than loose scalars, so e.g. the spacing is ``geom.d.x`` /
+   ``geom.d`` (the whole triple) instead of ``geom.dx``.
 
-   :vartype dz: float
+   :ivar size: Domain extent ``(Lx, Ly, Lz)`` in metres.
+   :vartype size: Vec3
+   :ivar n: Mesh counts ``(nx, ny, nz)``.
+   :vartype n: Vec3
+   :ivar d: Grid spacing ``(dx, dy, dz) = size / n`` (computed in ``__post_init__``).
+
+   :vartype d: Vec3
 
 
 .. py:class:: LaserParams
@@ -160,8 +160,46 @@ Module Contents
    :vartype absorptivity: float
    :ivar power: Nominal/maximum laser power (watts), by default 0.0. Actual power may vary
                 via :class:`LaserPath.get_state`.
-
    :vartype power: float, optional
+   :ivar profile: Beam-profile name (``"gaussian"`` / ``"flat_top"`` / ``"super_gaussian"``)
+                  resolved to a :class:`fast_heat_solv.core.laser.LaserProfile`, by default
+                  ``"gaussian"``. Set via the ``laser.profile`` config key.
+   :vartype profile: str, optional
+   :ivar r_x, r_y: Beam radii along x and y (metres). Default to ``radius`` (circular beam);
+                   set both for an elliptical beam. Set via ``laser.r_x`` / ``laser.r_y``.
+   :vartype r_x, r_y: float, optional
+   :ivar super_gaussian_order: Super-Gaussian order ``n`` used when ``profile == "super_gaussian"``
+                               (``2`` = Gaussian, large = flat-top), by default 2.0. Set via
+                               ``laser.super_gaussian_order``.
+
+   :vartype super_gaussian_order: float, optional
+
+
+   .. py:property:: ref_area
+      :type: float
+
+
+      Reference area ``r_x · r_y`` (``r_b²`` for a circular beam).
+
+      Used by :meth:`LaserProfile.peak_intensity` to enforce
+      ``∬ q dA = A·P``.
+
+
+.. py:class:: FineMeshParams
+
+   Moving fine-mesh parameters — a refined, laser-following sub-box of the domain — for latent-heat / nonlinear terms.
+
+   The solver reconstructs temperature on a refined box that tracks the laser,
+   to resolve the sharp mushy-zone gradients the coarse spectral grid cannot.
+
+   :ivar refinement: Per-axis cell-refinement factor of the fine mesh relative to the global
+                     spectral grid (fine spacing ``= geom.d / refinement``), by default 4.
+   :vartype refinement: int
+   :ivar box_size: Extent of the refined, laser-following sub-box in metres ``(Lx_box, Ly_box, Lz_box)``: the
+                   x/y extents span the laser footprint, the z extent is the near-surface
+                   depth. By default ``Vec3(0.9e-3, 0.9e-3, 0.04e-3)``.
+
+   :vartype box_size: Vec3
 
 
 .. py:class:: SimulationContext
@@ -183,8 +221,12 @@ Module Contents
    :ivar method: Solver method ('spectral' or 'fem'), by default 'spectral'.
    :vartype method: str, optional
    :ivar backend: Compute backend ('cpu' or 'gpu'), by default 'cpu'.
-
    :vartype backend: str, optional
+   :ivar fine: Moving fine-mesh parameters — the refined, laser-following sub-box
+               (refinement, box extents). Defaults to
+               :class:`FineMeshParams` defaults.
+
+   :vartype fine: FineMeshParams, optional
 
 
    .. py:method:: from_dict(cfg, config_dir = None)
@@ -202,7 +244,7 @@ Module Contents
                          by default None.
       :type config_dir: str, optional
 
-      :returns: A populated simulation context ready to initialize solver factories.
+      :returns: A populated simulation context ready to build and initialize a solver.
       :rtype: SimulationContext
 
 

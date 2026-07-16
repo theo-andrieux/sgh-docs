@@ -1,0 +1,34 @@
+fast_heat_solv.backends.cupy_backend
+====================================
+
+.. py:module:: fast_heat_solv.backends.cupy_backend
+
+.. autoapi-nested-parse::
+
+   GPU math backend — CuPy arrays with Numba CUDA kernels.
+
+   This module imports :mod:`cupy`, so it is imported lazily (only from
+   :func:`fast_heat_solv.backends.get_backend`) to keep CuPy an optional
+   dependency.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   fast_heat_solv.backends.cupy_backend.CupyBackend
+
+
+Module Contents
+---------------
+
+.. py:class:: CupyBackend
+
+   Bases: :py:obj:`fast_heat_solv.backends.base.MathBackend`
+
+
+   GPU backend: CuPy arrays and Numba CUDA kernels.
+
+

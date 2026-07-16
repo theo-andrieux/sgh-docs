@@ -9,7 +9,7 @@ fast_heat_solv.io_utils
 
    **Public API:**
    - **Data structures**: :class:`StructuredField`, :class:`UnstructuredField`, :class:`FieldData`
-   - **I/O managers**: :class:`IOManager` (ABC), :class:`LocalFSIOManager` (file-system implementation)
+   - **I/O manager**: :class:`LocalFSIOManager` (file-system implementation)
    - **XDMF I/O**: :func:`load_xdmf`, :func:`write_structured_fields`, :func:`write_unstructured_fields`, :class:`XdmfBuilder`
    - **Laser paths**: :class:`GCodeLaserPath` (for G-code based laser motion)
    - **Simulation loading**: :func:`list_runs`, :func:`load_run`
@@ -27,7 +27,6 @@ Submodules
    /api/fast_heat_solv/io_utils/compute_L2_error/index
    /api/fast_heat_solv/io_utils/cut_views/index
    /api/fast_heat_solv/io_utils/gcode_path/index
-   /api/fast_heat_solv/io_utils/io_base/index
    /api/fast_heat_solv/io_utils/xdmf_io/index
 
 

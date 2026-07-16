@@ -17,5 +17,6 @@ Submodules
 
    /api/fast_heat_solv/core/laser/index
    /api/fast_heat_solv/core/parameters/index
+   /api/fast_heat_solv/core/vector/index
 
 

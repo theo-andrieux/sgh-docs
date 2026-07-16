@@ -7,7 +7,7 @@ fast_heat_solv.physics.spectral_cpu_kernels
 
    CPU-based spectral method kernels for the heat equation.
 
-   Public functions in this module are called by SpectralSolverCPU:
+   Public functions in this module are called by SpectralSolver (NumpyBackend):
    - ``update_modes_etd1``: Time integration step
    - ``compute_latent_heat_source``: Latent heat and evaporation effects
    - ``reconstruct_surface_temperature``: Extract solution on top surface
@@ -19,8 +19,6 @@ Classes
 
 .. autoapisummary::
 
-   fast_heat_solv.physics.spectral_cpu_kernels.SpectralGrid
-   fast_heat_solv.physics.spectral_cpu_kernels.FineMeshState
    fast_heat_solv.physics.spectral_cpu_kernels.SpectralSolverState
 
 
@@ -32,39 +30,17 @@ Functions
    fast_heat_solv.physics.spectral_cpu_kernels.update_modes_etd1
    fast_heat_solv.physics.spectral_cpu_kernels.add_source_term_modes
    fast_heat_solv.physics.spectral_cpu_kernels.add_bottom_surface_source
-   fast_heat_solv.physics.spectral_cpu_kernels.compute_latent_heat_source
-   fast_heat_solv.physics.spectral_cpu_kernels.reconstruct_surface_temperature
-   fast_heat_solv.physics.spectral_cpu_kernels.reconstruct_bottom_temperature
 
 
 Module Contents
 ---------------
 
-.. py:class:: SpectralGrid(geom)
+.. py:class:: SpectralSolverState(phys, geom, num, fine)
 
-   Immutable grid definitions and reconstruction bases.
-
-
-   .. py:method:: prepare_full_reconstruction(geom)
-
-      Compute node-centered grids and full-domain reconstruction bases on demand.
+   Bases: :py:obj:`fast_heat_solv.physics.spectral_state.SpectralSolverState`
 
 
-
-.. py:class:: FineMeshState(geom, grid)
-
-   Handles the moving fine mesh for latent heat/nonlinearities.
-
-
-   .. py:method:: update(laser_state)
-
-      Update fine mesh box coordinates and basis subsets.
-
-
-
-.. py:class:: SpectralSolverState(phys, geom, num)
-
-   Coordinator class for the spectral method state.
+   CPU spectral state: :class:`spectral_state.SpectralSolverState` bound to NumPy.
 
 
 .. py:function:: update_modes_etd1(aK, KK, Cp_broadcast, B_scaled, a_temp_out)
@@ -83,26 +59,5 @@ Module Contents
 
    Accumulate a surface source at z=0 into temperature modes.
    a_temp[p,:,:] += KK[p,:,:] * Cp_bottom[p] * B_scaled[:,:]
-
-
-.. py:function:: compute_latent_heat_source(Q_buffer, phys, num, SsState)
-
-   Compute volumetric latent heat source Q (W/m^3) on the fine mesh.
-
-   Uses the current trial modes (``buffers.a_temp``) and the stored
-   ``T_prev``.  Does not update ``T_prev``; call
-   :func:`update_latent_heat_history` after the iteration has converged.
-
-
-.. py:function:: reconstruct_surface_temperature(a, SsState)
-
-   Reconstruct 2D temperature field at z=0.
-
-
-.. py:function:: reconstruct_bottom_temperature(a, SsState)
-
-   Reconstruct 2D temperature field at z=0 (bottom surface).
-
-   At z=0, cos(p*pi*0/Lz) = 1, so the weighting is just Cp (no sign alternation).
 
 

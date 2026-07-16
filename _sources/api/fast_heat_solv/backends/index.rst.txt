@@ -1,0 +1,37 @@
+fast_heat_solv.backends
+=======================
+
+.. py:module:: fast_heat_solv.backends
+
+.. autoapi-nested-parse::
+
+   Math backends — dispatch array operations and kernels to CPU or GPU.
+
+   A :class:`MathBackend` bundles an array module (NumPy or CuPy) with its
+   matching physics-kernel module. Inject one into
+   :class:`~fast_heat_solv.solvers.spectral.SpectralSolver` to run on CPU or GPU
+   from the same solver code.
+
+   Want to run on a different array library (PyTorch, JAX, …)? See "Adding a
+   backend" in ``docs/ARCHITECTURE.md``
+
+   .. rubric:: Examples
+
+   >>> from fast_heat_solv.backends import get_backend
+   >>> backend = get_backend("numpy")
+   >>> backend.name
+   'numpy'
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/fast_heat_solv/backends/base/index
+   /api/fast_heat_solv/backends/cupy_backend/index
+   /api/fast_heat_solv/backends/numpy_backend/index
+
+
