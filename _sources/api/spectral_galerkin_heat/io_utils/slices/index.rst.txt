@@ -1,0 +1,27 @@
+spectral_galerkin_heat.io_utils.slices
+======================================
+
+.. py:module:: spectral_galerkin_heat.io_utils.slices
+
+.. autoapi-nested-parse::
+
+   2D slice plotting utilities for evaluating simulation exports.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   spectral_galerkin_heat.io_utils.slices.generate_plots
+
+
+Module Contents
+---------------
+
+.. py:function:: generate_plots(xdmf_path, output_dir=None, show_ui=True, save_images=False, normal='y', center=(0.0, 0.0, 0.0), width=0.002, height=0.001, reverse=(), isotherms=None, interp='linear', specific_output_filename=None)
+
+   Main function to generate plots from an XDMF file.
+
+

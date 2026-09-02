@@ -1,0 +1,208 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>spectral_galerkin_heat.core.vector &mdash; spectral_galerkin_heat 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="spectral_galerkin_heat.io_utils" href="../../io_utils/index.html" />
+    <link rel="prev" title="spectral_galerkin_heat.core.property_expr" href="../property_expr/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            spectral_galerkin_heat
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../theory.html">Theory &amp; Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../validation.html">Validation &amp; Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../outputs.html">Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../status.html">Status &amp; Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../citing.html">Citing &amp; Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../ARCHITECTURE.html">Architecture &amp; Design</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">spectral_galerkin_heat</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../backends/index.html">spectral_galerkin_heat.backends</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">spectral_galerkin_heat.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../io_utils/index.html">spectral_galerkin_heat.io_utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../physics/index.html">spectral_galerkin_heat.physics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../runner/index.html">spectral_galerkin_heat.runner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../solvers/index.html">spectral_galerkin_heat.solvers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">spectral_galerkin_heat</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">spectral_galerkin_heat</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">spectral_galerkin_heat.core</a></li>
+      <li class="breadcrumb-item active">spectral_galerkin_heat.core.vector</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/api/spectral_galerkin_heat/core/vector/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-spectral_galerkin_heat.core.vector">
+<span id="spectral-galerkin-heat-core-vector"></span><h1>spectral_galerkin_heat.core.vector<a class="headerlink" href="#module-spectral_galerkin_heat.core.vector" title="Link to this heading"></a></h1>
+<p>Immutable 3-component value type for coordinate triples.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Vec3</span></code> groups the <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">z)</span></code> scalar triples used throughout the
+geometry and state-construction code (domain size, mesh counts, grid spacing).</p>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spectral_galerkin_heat.core.vector.Vec3" title="spectral_galerkin_heat.core.vector.Vec3"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Vec3</span></code></a></p></td>
+<td><p>An immutable <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">z)</span></code> triple of scalars.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.vector.Vec3">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.core.vector.</span></span><span class="sig-name descname"><span class="pre">Vec3</span></span><a class="headerlink" href="#spectral_galerkin_heat.core.vector.Vec3" title="Link to this definition"></a></dt>
+<dd><p>An immutable <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">z)</span></code> triple of scalars.</p>
+<p>Iterable (so <code class="docutils literal notranslate"><span class="pre">a,</span> <span class="pre">b,</span> <span class="pre">c</span> <span class="pre">=</span> <span class="pre">v</span></code> and <code class="docutils literal notranslate"><span class="pre">zip(v,</span> <span class="pre">w)</span></code> work) and supports
+element-wise division for the common <code class="docutils literal notranslate"><span class="pre">size</span> <span class="pre">/</span> <span class="pre">n</span> <span class="pre">-&gt;</span> <span class="pre">spacing</span></code> idiom.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>z</strong> (<em>x</em><em>, </em><em>y</em><em>,</em>) – The three components, in natural (x, y, z) order.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">size</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">n</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">tuple</span><span class="p">(</span><span class="n">size</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span>
+<span class="go">(0.5, 0.5, 0.5)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">tuple</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">zyx</span><span class="p">())</span>
+<span class="go">(2, 4, 8)</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.vector.Vec3.zyx">
+<span class="sig-name descname"><span class="pre">zyx</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.vector.Vec3.zyx" title="Link to this definition"></a></dt>
+<dd><p>Return the triple reversed to <code class="docutils literal notranslate"><span class="pre">(z,</span> <span class="pre">y,</span> <span class="pre">x)</span></code>, the array-index order.</p>
+<p>Arrays in the solver are indexed <code class="docutils literal notranslate"><span class="pre">[z,</span> <span class="pre">y,</span> <span class="pre">x]</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#spectral_galerkin_heat.core.vector.Vec3" title="spectral_galerkin_heat.core.vector.Vec3">Vec3</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.vector.Vec3.map">
+<span class="sig-name descname"><span class="pre">map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.vector.Vec3.map" title="Link to this definition"></a></dt>
+<dd><p>Return a new <code class="docutils literal notranslate"><span class="pre">Vec3</span></code> with <em>f</em> applied to each component.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>f</strong> (<em>collections.abc.Callable</em><em>[</em><em>[</em><em>Number</em><em>]</em><em>, </em><em>Number</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#spectral_galerkin_heat.core.vector.Vec3" title="spectral_galerkin_heat.core.vector.Vec3">Vec3</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../property_expr/index.html" class="btn btn-neutral float-left" title="spectral_galerkin_heat.core.property_expr" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../io_utils/index.html" class="btn btn-neutral float-right" title="spectral_galerkin_heat.io_utils" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026 Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris, Route de Saclay, Palaiseau, 91128, France.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

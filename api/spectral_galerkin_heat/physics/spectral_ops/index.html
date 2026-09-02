@@ -1,0 +1,310 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>spectral_galerkin_heat.physics.spectral_ops &mdash; spectral_galerkin_heat 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="spectral_galerkin_heat.physics.spectral_state" href="../spectral_state/index.html" />
+    <link rel="prev" title="spectral_galerkin_heat.physics.spectral_gpu_kernels" href="../spectral_gpu_kernels/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            spectral_galerkin_heat
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../theory.html">Theory &amp; Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../validation.html">Validation &amp; Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../outputs.html">Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../status.html">Status &amp; Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../citing.html">Citing &amp; Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../ARCHITECTURE.html">Architecture &amp; Design</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">spectral_galerkin_heat</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../backends/index.html">spectral_galerkin_heat.backends</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/index.html">spectral_galerkin_heat.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../io_utils/index.html">spectral_galerkin_heat.io_utils</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">spectral_galerkin_heat.physics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../runner/index.html">spectral_galerkin_heat.runner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../solvers/index.html">spectral_galerkin_heat.solvers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">spectral_galerkin_heat</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">spectral_galerkin_heat</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">spectral_galerkin_heat.physics</a></li>
+      <li class="breadcrumb-item active">spectral_galerkin_heat.physics.spectral_ops</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/api/spectral_galerkin_heat/physics/spectral_ops/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-spectral_galerkin_heat.physics.spectral_ops">
+<span id="spectral-galerkin-heat-physics-spectral-ops"></span><h1>spectral_galerkin_heat.physics.spectral_ops<a class="headerlink" href="#module-spectral_galerkin_heat.physics.spectral_ops" title="Link to this heading"></a></h1>
+<p>Backend-agnostic spectral free functions (shared by CPU and GPU kernels).</p>
+<p>These operate on a <a class="reference internal" href="../spectral_state/index.html#spectral_galerkin_heat.physics.spectral_state.SpectralSolverState" title="spectral_galerkin_heat.physics.spectral_state.SpectralSolverState"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectralSolverState</span></code></a>
+and are pure <code class="docutils literal notranslate"><span class="pre">einsum</span></code> / array-copy logic: they take the array module from
+<code class="docutils literal notranslate"><span class="pre">SsState.xp</span></code>, so both kernel modules import them from here.</p>
+<p>Operations that differ between backends stay in the per-backend kernel
+modules: the FFT (<code class="docutils literal notranslate"><span class="pre">DCT_II</span></code> / <code class="docutils literal notranslate"><span class="pre">IDCT_II</span></code>), the <code class="docutils literal notranslate"><span class="pre">scipy</span></code>/<code class="docutils literal notranslate"><span class="pre">cupyx</span></code> ndimage
+shifts, and the <code class="docutils literal notranslate"><span class="pre">&#64;njit</span></code> vs <code class="docutils literal notranslate"><span class="pre">&#64;cuda.jit</span></code> source-term kernel.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spectral_galerkin_heat.physics.spectral_ops.project_box_to_modes" title="spectral_galerkin_heat.physics.spectral_ops.project_box_to_modes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">project_box_to_modes</span></code></a>(field_box, SsState)</p></td>
+<td><p>Project fine box field to global spectral modes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#spectral_galerkin_heat.physics.spectral_ops.reconstruct_volume" title="spectral_galerkin_heat.physics.spectral_ops.reconstruct_volume"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reconstruct_volume</span></code></a>(a, SsState)</p></td>
+<td><p>Reconstruct the full cell-centred temperature field over Ω from modes <em>a</em>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spectral_galerkin_heat.physics.spectral_ops.project_volume" title="spectral_galerkin_heat.physics.spectral_ops.project_volume"><code class="xref py py-obj docutils literal notranslate"><span class="pre">project_volume</span></code></a>(field, SsState)</p></td>
+<td><p>Project a full cell-centred volume field onto the modal basis.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#spectral_galerkin_heat.physics.spectral_ops.assemble_property_correction" title="spectral_galerkin_heat.physics.spectral_ops.assemble_property_correction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">assemble_property_correction</span></code></a>(SsState, a_trial, ...)</p></td>
+<td><p>Assemble the temperature-dependent property correction modes <code class="docutils literal notranslate"><span class="pre">C_mnp</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spectral_galerkin_heat.physics.spectral_ops.reconstruct_temperature_box" title="spectral_galerkin_heat.physics.spectral_ops.reconstruct_temperature_box"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reconstruct_temperature_box</span></code></a>(a, SsState)</p></td>
+<td><p>Reconstructs temperature in the refined, laser-following sub-box of the domain.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#spectral_galerkin_heat.physics.spectral_ops.initialize_latent_heat_if_needed" title="spectral_galerkin_heat.physics.spectral_ops.initialize_latent_heat_if_needed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initialize_latent_heat_if_needed</span></code></a>(SsState)</p></td>
+<td><p>Initialize fine-mesh T_prev from current trial modes on the first time step.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spectral_galerkin_heat.physics.spectral_ops.update_latent_heat_history" title="spectral_galerkin_heat.physics.spectral_ops.update_latent_heat_history"><code class="xref py py-obj docutils literal notranslate"><span class="pre">update_latent_heat_history</span></code></a>(SsState)</p></td>
+<td><p>Store the converged fine-mesh temperature as T_prev for the next step.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#spectral_galerkin_heat.physics.spectral_ops.reconstruct_surface_temperature" title="spectral_galerkin_heat.physics.spectral_ops.reconstruct_surface_temperature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reconstruct_surface_temperature</span></code></a>(a, SsState)</p></td>
+<td><p>Reconstruct the 2D temperature field at the top surface (z = Lz).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spectral_galerkin_heat.physics.spectral_ops.reconstruct_bottom_temperature" title="spectral_galerkin_heat.physics.spectral_ops.reconstruct_bottom_temperature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reconstruct_bottom_temperature</span></code></a>(a, SsState)</p></td>
+<td><p>Reconstruct the 2D temperature field at the bottom surface (z = 0).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#spectral_galerkin_heat.physics.spectral_ops.compute_latent_heat_source" title="spectral_galerkin_heat.physics.spectral_ops.compute_latent_heat_source"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_latent_heat_source</span></code></a>(Q_buffer, phys, num, SsState)</p></td>
+<td><p>Compute volumetric latent heat source Q (W/m^3) on the fine mesh.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spectral_galerkin_heat.physics.spectral_ops.shift_latent_heat_history" title="spectral_galerkin_heat.physics.spectral_ops.shift_latent_heat_history"><code class="xref py py-obj docutils literal notranslate"><span class="pre">shift_latent_heat_history</span></code></a>(SsState, laser_state, num)</p></td>
+<td><p>Shift T_prev and Q_prev to align with the current laser position.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.physics.spectral_ops.project_box_to_modes">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.physics.spectral_ops.</span></span><span class="sig-name descname"><span class="pre">project_box_to_modes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_box</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SsState</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.physics.spectral_ops.project_box_to_modes" title="Link to this definition"></a></dt>
+<dd><p>Project fine box field to global spectral modes.</p>
+<p>The two branches give bit-identical results. einsum returns an
+F-contiguous view, which makes the <code class="docutils literal notranslate"><span class="pre">*</span> <span class="pre">dV_fine</span></code> scaling read uncoalesced
+on GPU, so the GPU path spells the same contraction out as tensordots to
+keep every intermediate C-contiguous. Strided access is cheap on CPU, where
+einsum is the faster of the two.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.physics.spectral_ops.reconstruct_volume">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.physics.spectral_ops.</span></span><span class="sig-name descname"><span class="pre">reconstruct_volume</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SsState</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.physics.spectral_ops.reconstruct_volume" title="Link to this definition"></a></dt>
+<dd><p>Reconstruct the full cell-centred temperature field over Ω from modes <em>a</em>.</p>
+<p>Inverse of <a class="reference internal" href="#spectral_galerkin_heat.physics.spectral_ops.project_volume" title="spectral_galerkin_heat.physics.spectral_ops.project_volume"><code class="xref py py-func docutils literal notranslate"><span class="pre">project_volume()</span></code></a>: <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">=</span> <span class="pre">IDCT_II(a)</span> <span class="pre">/</span> <span class="pre">sqrt(dV)</span></code>. Returns a
+<code class="docutils literal notranslate"><span class="pre">(nz,</span> <span class="pre">ny,</span> <span class="pre">nx)</span></code> array on the same grid the modes live on.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.physics.spectral_ops.project_volume">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.physics.spectral_ops.</span></span><span class="sig-name descname"><span class="pre">project_volume</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SsState</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.physics.spectral_ops.project_volume" title="Link to this definition"></a></dt>
+<dd><p>Project a full cell-centred volume field onto the modal basis.</p>
+<p>Forward of <a class="reference internal" href="#spectral_galerkin_heat.physics.spectral_ops.reconstruct_volume" title="spectral_galerkin_heat.physics.spectral_ops.reconstruct_volume"><code class="xref py py-func docutils literal notranslate"><span class="pre">reconstruct_volume()</span></code></a>: <code class="docutils literal notranslate"><span class="pre">modes</span> <span class="pre">=</span> <span class="pre">sqrt(dV)</span> <span class="pre">*</span> <span class="pre">DCT_II(field)</span></code>.
+Scaled in place, for the reason given in <a class="reference internal" href="#spectral_galerkin_heat.physics.spectral_ops.reconstruct_volume" title="spectral_galerkin_heat.physics.spectral_ops.reconstruct_volume"><code class="xref py py-func docutils literal notranslate"><span class="pre">reconstruct_volume()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.physics.spectral_ops.assemble_property_correction">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.physics.spectral_ops.</span></span><span class="sig-name descname"><span class="pre">assemble_property_correction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">SsState</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_trial</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_prev_full</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k_bar</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_bar</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.physics.spectral_ops.assemble_property_correction" title="Link to this definition"></a></dt>
+<dd><p>Assemble the temperature-dependent property correction modes <code class="docutils literal notranslate"><span class="pre">C_mnp</span></code>.</p>
+<p>Forcing-assembly recipe: reconstruct <code class="docutils literal notranslate"><span class="pre">T</span></code> over Ω from the current trial
+modes, read the property fluctuations <code class="docutils literal notranslate"><span class="pre">k'(T)=k(T)-k̄</span></code> and <code class="docutils literal notranslate"><span class="pre">a'(T)=a(T)-ā</span></code>
+from the tabulated model, form <code class="docutils literal notranslate"><span class="pre">g</span> <span class="pre">=</span> <span class="pre">k'</span> <span class="pre">∇T</span></code> (finite-difference gradient) and
+<code class="docutils literal notranslate"><span class="pre">s_a</span> <span class="pre">=</span> <span class="pre">-a'</span> <span class="pre">∂_t</span> <span class="pre">T</span></code>, then project. The projection returns only the <strong>volume</strong>
+modes; the boundary contribution of the conductivity correction is handled by
+the solver as a rescaling of the prescribed surface flux (see below and
+<code class="docutils literal notranslate"><span class="pre">SpectralSolver.step</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>a_trial</strong> (<em>ndarray</em><em> (</em><em>nz</em><em>, </em><em>ny</em><em>, </em><em>nx</em><em>)</em>) – Current Picard trial modes.</p></li>
+<li><p><strong>T_prev_full</strong> (<em>ndarray</em><em> (</em><em>nz</em><em>, </em><em>ny</em><em>, </em><em>nx</em><em>)</em>) – Previous converged full-volume temperature field (for ∂_t T).</p></li>
+<li><p><strong>dt</strong> (<em>float</em>) – Time step.</p></li>
+<li><p><strong>model</strong> (<a class="reference internal" href="../../core/properties/index.html#spectral_galerkin_heat.core.properties.MaterialModel" title="spectral_galerkin_heat.core.properties.MaterialModel"><em>MaterialModel</em></a>) – Temperature-dependent property model.</p></li>
+<li><p><strong>k_bar</strong> (<em>float</em>) – The ETD1 propagators’ reference constants (k̄, ā).</p></li>
+<li><p><strong>a_bar</strong> (<em>float</em>) – The ETD1 propagators’ reference constants (k̄, ā).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>C</strong> – Correction forcing modes, to be injected as <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">+=</span> <span class="pre">KK</span> <span class="pre">·</span> <span class="pre">C</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray (nz, ny, nx)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.physics.spectral_ops.reconstruct_temperature_box">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.physics.spectral_ops.</span></span><span class="sig-name descname"><span class="pre">reconstruct_temperature_box</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SsState</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.physics.spectral_ops.reconstruct_temperature_box" title="Link to this definition"></a></dt>
+<dd><p>Reconstructs temperature in the refined, laser-following sub-box of the domain.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.physics.spectral_ops.initialize_latent_heat_if_needed">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.physics.spectral_ops.</span></span><span class="sig-name descname"><span class="pre">initialize_latent_heat_if_needed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">SsState</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.physics.spectral_ops.initialize_latent_heat_if_needed" title="Link to this definition"></a></dt>
+<dd><p>Initialize fine-mesh T_prev from current trial modes on the first time step.</p>
+<p>Must be called after <code class="docutils literal notranslate"><span class="pre">buffers.a_temp</span></code> has been set to a reasonable
+estimate (e.g. the decayed modes).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.physics.spectral_ops.update_latent_heat_history">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.physics.spectral_ops.</span></span><span class="sig-name descname"><span class="pre">update_latent_heat_history</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">SsState</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.physics.spectral_ops.update_latent_heat_history" title="Link to this definition"></a></dt>
+<dd><p>Store the converged fine-mesh temperature as T_prev for the next step.</p>
+<p>Call once per time step, after the fixed-point iteration has converged
+and <code class="docutils literal notranslate"><span class="pre">buffers.a_temp</span></code> holds the final spectral modes.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.physics.spectral_ops.reconstruct_surface_temperature">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.physics.spectral_ops.</span></span><span class="sig-name descname"><span class="pre">reconstruct_surface_temperature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SsState</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.physics.spectral_ops.reconstruct_surface_temperature" title="Link to this definition"></a></dt>
+<dd><p>Reconstruct the 2D temperature field at the top surface (z = Lz).</p>
+<p>Sums the z-modes weighted by the top-surface Cp coefficients, then applies
+the inverse DCT (via the backend <code class="docutils literal notranslate"><span class="pre">idct</span></code> hook).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.physics.spectral_ops.reconstruct_bottom_temperature">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.physics.spectral_ops.</span></span><span class="sig-name descname"><span class="pre">reconstruct_bottom_temperature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SsState</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.physics.spectral_ops.reconstruct_bottom_temperature" title="Link to this definition"></a></dt>
+<dd><p>Reconstruct the 2D temperature field at the bottom surface (z = 0).</p>
+<p>At z=0, <code class="docutils literal notranslate"><span class="pre">cos(p*pi*0/Lz)</span> <span class="pre">=</span> <span class="pre">1</span></code> so the weighting is plain Cp (no sign
+alternation).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.physics.spectral_ops.compute_latent_heat_source">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.physics.spectral_ops.</span></span><span class="sig-name descname"><span class="pre">compute_latent_heat_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Q_buffer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SsState</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.physics.spectral_ops.compute_latent_heat_source" title="Link to this definition"></a></dt>
+<dd><p>Compute volumetric latent heat source Q (W/m^3) on the fine mesh.</p>
+<p>Uses the current trial modes (<code class="docutils literal notranslate"><span class="pre">buffers.a_temp</span></code>) and the stored
+<code class="docutils literal notranslate"><span class="pre">T_prev</span></code>.  Does not update <code class="docutils literal notranslate"><span class="pre">T_prev</span></code>; call
+<a class="reference internal" href="#spectral_galerkin_heat.physics.spectral_ops.update_latent_heat_history" title="spectral_galerkin_heat.physics.spectral_ops.update_latent_heat_history"><code class="xref py py-func docutils literal notranslate"><span class="pre">update_latent_heat_history()</span></code></a> after the iteration has converged.</p>
+<p>The latent source is <code class="docutils literal notranslate"><span class="pre">Q</span> <span class="pre">=</span> <span class="pre">-rho(T)</span> <span class="pre">*</span> <span class="pre">L_f</span> <span class="pre">*</span> <span class="pre">(f_l(T)</span> <span class="pre">-</span> <span class="pre">f_l(T_prev))</span> <span class="pre">/</span> <span class="pre">dt</span></code> with
+<code class="docutils literal notranslate"><span class="pre">f_l</span></code> clamped to <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.  For a temperature-dependent
+material the density is the <strong>blended</strong> <code class="docutils literal notranslate"><span class="pre">rho(T)</span> <span class="pre">=</span> <span class="pre">(1-f_l)rho_s(T)+f_l</span>
+<span class="pre">rho_l(T)</span></code> evaluated per cell.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.physics.spectral_ops.shift_latent_heat_history">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.physics.spectral_ops.</span></span><span class="sig-name descname"><span class="pre">shift_latent_heat_history</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">SsState</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">laser_state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.physics.spectral_ops.shift_latent_heat_history" title="Link to this definition"></a></dt>
+<dd><p>Shift T_prev and Q_prev to align with the current laser position.</p>
+<p>Call once per time step, before the fixed-point iteration begins.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../spectral_gpu_kernels/index.html" class="btn btn-neutral float-left" title="spectral_galerkin_heat.physics.spectral_gpu_kernels" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../spectral_state/index.html" class="btn btn-neutral float-right" title="spectral_galerkin_heat.physics.spectral_state" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026 Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris, Route de Saclay, Palaiseau, 91128, France.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

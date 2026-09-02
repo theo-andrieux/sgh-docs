@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Examples &mdash; fastHeatSolv 0.1.0 documentation</title>
+  <title>Examples &mdash; spectral_galerkin_heat 0.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -19,6 +19,8 @@
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -35,7 +37,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            fastHeatSolv
+            spectral_galerkin_heat
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -53,11 +55,16 @@
 <li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="outputs.html">Output Types</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Examples</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#a-standard-test">A Standard Test</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#configuration-structure">Configuration Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#key-concepts">Key concepts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#the-configuration-file">The configuration file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-laser-path-g-code">The laser path (G-code)</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#library-integration">Library Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#quickstart">1. Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#single-track-with-latent-heat">2. Single track with latent heat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#temperature-dependent-properties">3. Temperature-dependent properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#library-mode">4. Library mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#further-reading">Further reading</a></li>
 </ul>
 </li>
 </ul>
@@ -78,7 +85,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">fastHeatSolv</a>
+          <a href="index.html">spectral_galerkin_heat</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -98,139 +105,222 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="examples">
 <h1>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">fastHeatSolv</span></code> models can be driven entirely by <code class="docutils literal notranslate"><span class="pre">YAML</span></code> configuration files.</p>
-<section id="a-standard-test">
-<h2>A Standard Test<a class="headerlink" href="#a-standard-test" title="Link to this heading"></a></h2>
-<p>The primary example included is <a class="reference download internal" download="" href="_downloads/7e9b03cf6de805c6324e1d72f494ce38/standard_test.yaml"><code class="xref download docutils literal notranslate"><span class="pre">standard_test.yaml</span></code></a>, which sets a gaussian laser heat source hitting the surface of a cuboid domain.</p>
-<p>Run it using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/main.py<span class="w"> </span>simulations/config/standard_test.yaml
+<p>The examples are YAML configurations run through <code class="docutils literal notranslate"><span class="pre">simulations/main.py</span></code>. They are ordered by
+increasing complexity: constant properties, then latent heat, then temperature-dependent
+properties. This page close with library-mode usage. Reading them in order is recommended.</p>
+<p>All commands are issued from the repository root with <a class="reference external" href="https://github.com/astral-sh/uv"><code class="docutils literal notranslate"><span class="pre">uv</span></code></a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync<span class="w">   </span><span class="c1"># one-time environment setup</span>
 </pre></div>
 </div>
-<section id="configuration-structure">
-<h3>Configuration Structure<a class="headerlink" href="#configuration-structure" title="Link to this heading"></a></h3>
-<p>A typical configuration file contains the physical metrics and solver parameters:</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># simulations/config/standard_test.yaml</span>
-<span class="nt">simulation</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;spectral_test_run&quot;</span>
-<span class="w">  </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;spectral&quot;</span><span class="w">          </span><span class="c1"># Options: &quot;spectral&quot;, &quot;fem&quot;</span>
-<span class="w">  </span><span class="nt">backend</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;cpu&quot;</span><span class="w">              </span><span class="c1"># Options: &quot;cpu&quot; (standard), &quot;gpu&quot; (if supported)</span>
-<span class="w">  </span><span class="nt">duration</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.005</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;s&quot;</span>
-<span class="w">  </span><span class="nt">dt</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.5e-6</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;s&quot;</span>
-<span class="w">  </span><span class="nt">update_interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span><span class="w">         </span><span class="c1"># steps (ETA update frequency)</span>
-
-<span class="nt">domain</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.005</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0025</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.00125</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># [Lx, Ly, Lz] in m</span>
-<span class="w">  </span><span class="nt">mesh</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1000</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">500</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1500</span><span class="p p-Indicator">]</span><span class="w">         </span><span class="c1"># [nx, ny, nz]</span>
-
-<span class="nt">material</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;316L&quot;</span>
-<span class="w">  </span><span class="nt">rho</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">7850.0</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;kg/m3&quot;</span>
-<span class="w">  </span><span class="nt">k</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15.0</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;W/(m.K)&quot;</span>
-<span class="w">  </span><span class="nt">Cp</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">500.0</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;J/(kg.K)&quot;</span>
-<span class="w">  </span><span class="nt">L_f</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">267700.0</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;J/kg&quot;</span>
-<span class="w">  </span><span class="nt">T_solidus</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1700</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;K&quot;</span>
-<span class="w">  </span><span class="nt">T_liquidus</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1800.0</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;K&quot;</span>
-<span class="w">  </span><span class="nt">T0</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">293.0</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;K&quot;</span>
-<span class="w">  </span><span class="nt">h_conv</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3000.0</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;W/(m2.K)&quot;</span>
-<span class="w">  </span><span class="nt">DeltaH_LV</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">7.41e6</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;J/kg&quot;</span>
-<span class="w">  </span><span class="nt">R_v</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">150.774</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;J/(kg.K)&quot;</span>
-<span class="w">  </span><span class="nt">Pa</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">101325.0</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Pa&quot;</span>
-<span class="w">  </span><span class="nt">T_boil</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3090.0</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;K&quot;</span>
-
-<span class="nt">laser</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">radius</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60.0e-6</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;m&quot;</span>
-<span class="w">  </span><span class="nt">absorptivity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.30</span>
-<span class="w">  </span><span class="nt">power_nominal</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200.0</span>
-<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;W&quot;</span>
-<span class="w">  </span><span class="nt">path</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;gcode&quot;</span>
-<span class="w">    </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;linear_track.gcode&quot;</span>
-
-<span class="nt">io</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">output_interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">               </span><span class="c1"># (Output frequency, nb of steps)</span>
-<span class="w">  </span><span class="nt">outputs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">full_volume</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">at_end</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">full_volume</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">profiles</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">profiles_locations</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;laser&#39;</span><span class="w">                         </span><span class="c1"># &#39;laser&#39;, &#39;hotspot&#39;, or explicit [x, y] in m</span>
-<span class="w">  </span><span class="nt">cut_views_planes</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xy</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yz</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xz</span>
+<p>The configurations are in <code class="docutils literal notranslate"><span class="pre">simulations/examples/</span></code>.</p>
+<section id="key-concepts">
+<h2>Key concepts<a class="headerlink" href="#key-concepts" title="Link to this heading"></a></h2>
+<section id="the-configuration-file">
+<h3>The configuration file<a class="headerlink" href="#the-configuration-file" title="Link to this heading"></a></h3>
+<p>Each example is one YAML file with five top-level sections:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Section</p></th>
+<th class="head"><p>Describes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simulation</span></code></p></td>
+<td><p>compute backend, time step <code class="docutils literal notranslate"><span class="pre">dt</span></code>, total <code class="docutils literal notranslate"><span class="pre">duration</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">domain</span></code></p></td>
+<td><p>box size <code class="docutils literal notranslate"><span class="pre">[Lx,</span> <span class="pre">Ly,</span> <span class="pre">Lz]</span></code> and grid <code class="docutils literal notranslate"><span class="pre">[nx,</span> <span class="pre">ny,</span> <span class="pre">nz]</span></code> (the grid also sets the number of spectral modes)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">material</span></code></p></td>
+<td><p>density, conductivity, heat capacity, latent heat, and phase-change temperatures</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">laser</span></code></p></td>
+<td><p>beam radius, absorptivity, power, and the path file</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">io</span></code></p></td>
+<td><p>which outputs to write, and where</p></td>
+</tr>
+</tbody>
+</table>
+<p>A value is either a plain number (SI units assumed) or a <code class="docutils literal notranslate"><span class="pre">{value,</span> <span class="pre">unit}</span></code> pair:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">dt</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4.0e-6</span>
+<span class="w">  </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;s&quot;</span>
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">01_quickstart.yaml</span></code> is annotated field by field; <a class="reference internal" href="configuration.html"><span class="doc">Configuration Guide</span></a> lists every key.</p>
+</section>
+<section id="the-laser-path-g-code">
+<h3>The laser path (G-code)<a class="headerlink" href="#the-laser-path-g-code" title="Link to this heading"></a></h3>
+<p>The laser trajectory is a G-code file under <code class="docutils literal notranslate"><span class="pre">simulations/examples/paths/</span></code>, selected by
+<code class="docutils literal notranslate"><span class="pre">laser.path.file</span></code>. The parser reads the subset needed to drive a moving heat source:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">G21</span></code>, <code class="docutils literal notranslate"><span class="pre">G90</span></code></p></td>
+<td><p>millimetre units, absolute coordinates</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">G0</span> <span class="pre">X..</span> <span class="pre">Y..</span></code></p></td>
+<td><p>rapid move, laser off (positioning)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">M3</span> <span class="pre">S&lt;p&gt;</span></code> / <code class="docutils literal notranslate"><span class="pre">M5</span></code></p></td>
+<td><p>laser on at power <code class="docutils literal notranslate"><span class="pre">&lt;p&gt;</span></code> watts / laser off</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">G1</span> <span class="pre">X..</span> <span class="pre">Y..</span> <span class="pre">F&lt;f&gt;</span></code></p></td>
+<td><p>linear move at feedrate <code class="docutils literal notranslate"><span class="pre">&lt;f&gt;</span></code> (mm/min); sets the scan speed</p></td>
+</tr>
+</tbody>
+</table>
+<p>The quickstart path is a single track scanned at 0.8 m/s with a 200 W beam:</p>
+<div class="highlight-gcode notranslate"><div class="highlight"><pre><span></span><span class="nb">G21 </span><span class="c">; mm</span>
+<span class="nb">G90 </span><span class="c">; absolute</span>
+<span class="nb">G0 </span><span class="k">X</span><span class="m">0.0</span><span class="w"> </span><span class="k">Y</span><span class="m">1.25</span><span class="w">        </span><span class="c">; move to start, laser off</span>
+<span class="nb">M3 </span><span class="k">S</span><span class="m">200</span><span class="w">              </span><span class="c">; laser on, 200 W</span>
+<span class="nb">G1 </span><span class="k">X</span><span class="m">9.7</span><span class="w"> </span><span class="k">Y</span><span class="m">1.25</span><span class="w"> </span><span class="k">F</span><span class="m">48000</span><span class="w"> </span><span class="c">; scan +x at 48000 mm/min = 0.8 m/s</span>
+<span class="nb">M5 </span><span class="w">                  </span><span class="c">; laser off</span>
+</pre></div>
+</div>
+<p>The absorbed power is the beam power (<code class="docutils literal notranslate"><span class="pre">S</span></code>) times <code class="docutils literal notranslate"><span class="pre">laser.absorptivity</span></code>. Longer trajectories chain
+several <code class="docutils literal notranslate"><span class="pre">G0</span></code>/<code class="docutils literal notranslate"><span class="pre">G1</span></code> moves.</p>
 </section>
 </section>
-<section id="library-integration">
-<h2>Library Integration<a class="headerlink" href="#library-integration" title="Link to this heading"></a></h2>
-<p>While <code class="docutils literal notranslate"><span class="pre">fastHeatSolv</span></code> provides a standalone CLI, it is also designed to be fully usable as a Python library. This is useful if you want to integrate the solver in a broader codebase where you want to execute the simulation step by step.</p>
-<p>See <a class="reference download internal" download="" href="_downloads/2b8fcc4e93a28ac4e33aba435fec4353/example_orchestrator.py"><code class="xref download docutils literal notranslate"><span class="pre">example_orchestrator.py</span></code></a> for a complete example.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fast_heat_solv.core.parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimulationContext</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fast_heat_solv.solvers.spectral</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpectralSolver</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fast_heat_solv.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumpyBackend</span>
+<section id="quickstart">
+<span id="example-quickstart"></span><h2>1. Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading"></a></h2>
+<p><a class="reference download internal" download="" href="_downloads/fbd0d353835012ae3ff286b38645c7f5/01_quickstart.yaml"><code class="xref download docutils literal notranslate"><span class="pre">01_quickstart.yaml</span></code></a> scans a single laser
+track over a coarse cuboid with constant material properties. Latent heat and surface convection
+are disabled, leaving evaporative cooling as the only non-linear surface flux. The run takes
+about a minute on one CPU core. Its YAML is annotated field by field and serves as the
+configuration reference.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/main.py<span class="w"> </span>simulations/examples/01_quickstart.yaml
+</pre></div>
+</div>
+<p>Results are written to <code class="docutils literal notranslate"><span class="pre">out/&lt;timestamp&gt;_quickstart/</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">profiles/</span></code> — temperature along <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span>, <span class="math notranslate nohighlight">\(z\)</span> through the laser spot (text).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fields/</span></code> — the final volume field, readable in ParaView through the <code class="docutils literal notranslate"><span class="pre">.xmf</span></code> file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">slices/</span></code> — the cross-section image configured by <code class="docutils literal notranslate"><span class="pre">io.slice_planes</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">logs/simulation.log</span></code> — per-step metrics (<code class="docutils literal notranslate"><span class="pre">T_surface_max</span></code>, laser power).</p></li>
+</ul>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="_images/example_01_meltpool.png"><img alt="Longitudinal melt-pool section, example 01" src="_images/example_01_meltpool.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Longitudinal (<span class="math notranslate nohighlight">\(xz\)</span>, normal <span class="math notranslate nohighlight">\(y\)</span>) section through the laser spot at the end of the run. The red
+contour marks the solidus/liquidus.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="single-track-with-latent-heat">
+<span id="example-single-track"></span><h2>2. Single track with latent heat<a class="headerlink" href="#single-track-with-latent-heat" title="Link to this heading"></a></h2>
+<p><a class="reference download internal" download="" href="_downloads/b5f585ecaf13985996efaeeb7bbc68ae/02_single_track.yaml"><code class="xref download docutils literal notranslate"><span class="pre">02_single_track.yaml</span></code></a> adds the two
+effects that example 1 omits: latent heat of fusion (<code class="docutils literal notranslate"><span class="pre">L_f</span></code>) and bottom-face convection
+(<code class="docutils literal notranslate"><span class="pre">h_conv_bottom</span></code>).
+Properties remain constant, obtained by evaluating the temperature-dependent 316L polynomials at
+<span class="math notranslate nohighlight">\(T_0 = 293\)</span> K. The domain is small with a fine <span class="math notranslate nohighlight">\(z\)</span>-grid (<span class="math notranslate nohighlight">\(\Delta z \approx 1.25\ \mu\text{m}\)</span>) so
+the narrow 316L mushy zone is resolved. The run takes a few minutes on one CPU core.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The 316L thermophysical properties used in these examples (<span class="math notranslate nohighlight">\(\rho\)</span>, <span class="math notranslate nohighlight">\(k\)</span>, <span class="math notranslate nohighlight">\(c_p\)</span>, with separate
+solid and liquid branches) are taken from Chadwick et al., <em>Acta Materialia</em> <strong>282</strong> (2025) 120482,
+<a class="reference external" href="https://doi.org/10.1016/j.actamat.2024.120482">doi:10.1016/j.actamat.2024.120482</a>.</p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/main.py<span class="w"> </span>simulations/examples/02_single_track.yaml
+</pre></div>
+</div>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="_images/example_02_meltpool.png"><img alt="Longitudinal melt-pool section, example 02" src="_images/example_02_meltpool.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Melt-pool section for the single track. The two red contours are the solidus and liquidus.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="temperature-dependent-properties">
+<span id="example-nonlinear"></span><h2>3. Temperature-dependent properties<a class="headerlink" href="#temperature-dependent-properties" title="Link to this heading"></a></h2>
+<p><a class="reference download internal" download="" href="_downloads/6224209304ed3c7ead59b4e1da2423da/03_nonlinear_tdep.yaml"><code class="xref download docutils literal notranslate"><span class="pre">03_nonlinear_tdep.yaml</span></code></a> lets the
+conductivity, density and specific heat vary with temperature (solid and liquid expression
+branches blended by the liquid fraction), making the problem non-linear. Each step is solved by a
+Picard iteration that also resolves the property correction (see <a class="reference internal" href="theory.html"><span class="doc">Theory &amp; Physics</span></a>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">max_picard_iter</span></code> — iteration cap per step (<code class="docutils literal notranslate"><span class="pre">80</span></code> here).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">picard_omega</span></code> — relaxation factor; larger values converge faster until the iteration
+destabilises (<code class="docutils literal notranslate"><span class="pre">0.31</span></code> is near the limit for this case).</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/main.py<span class="w"> </span>simulations/examples/03_nonlinear_tdep.yaml
+</pre></div>
+</div>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="_images/example_03_meltpool.png"><img alt="Conduction-mode melt pool, example 03" src="_images/example_03_meltpool.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Melt-pool section for the temperature-dependent run. The red line marks the solidus/liquidus.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>This is a reduced-grid version of the finite-element comparison case.</p>
+</section>
+<section id="library-mode">
+<span id="example-library"></span><h2>4. Library mode<a class="headerlink" href="#library-mode" title="Link to this heading"></a></h2>
+<p>The solver can be driven directly from Python rather than the CLI. An external script builds a
+<code class="docutils literal notranslate"><span class="pre">SimulationContext</span></code> and calls <code class="docutils literal notranslate"><span class="pre">solver.step(...)</span></code> in a loop, which is useful when embedding the
+solver in a larger codebase. Nothing is written to disk.</p>
+<p><strong>Installing as a library.</strong> To import <code class="docutils literal notranslate"><span class="pre">spectral_galerkin_heat</span></code> from a project outside this repository,
+install it as an editable package into your environment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>/path/to/spectral_galerkin_heat<span class="w">    </span><span class="c1"># or: pip install -e /path/to/spectral_galerkin_heat</span>
+</pre></div>
+</div>
+<p>Or declare it as an editable source in another <code class="docutils literal notranslate"><span class="pre">uv</span></code> project’s <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;spectral_galerkin_heat&quot;</span><span class="p">]</span>
 
-<span class="c1"># 1. Define configuration as a plain Python dictionary</span>
+<span class="k">[tool.uv.sources]</span>
+<span class="n">spectral_galerkin_heat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;/path/to/spectral_galerkin_heat&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">editable</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+<p>Either way the import name is <code class="docutils literal notranslate"><span class="pre">spectral_galerkin_heat</span></code>, and edits to the source take effect without
+reinstalling. The full runnable script is
+<a class="reference download internal" download="" href="_downloads/aa86dd10b73055f0065484beb19dcb70/orchestrator.py"><code class="xref download docutils literal notranslate"><span class="pre">orchestrator.py</span></code></a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/examples/orchestrator.py
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">spectral_galerkin_heat.core.parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimulationContext</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">spectral_galerkin_heat.solvers.spectral</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpectralSolver</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">spectral_galerkin_heat.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumpyBackend</span>
+
+<span class="c1"># 1. Configuration as a plain dictionary</span>
 <span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;simulation&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="s2">&quot;method&quot;</span><span class="p">:</span> <span class="s2">&quot;spectral&quot;</span><span class="p">,</span> <span class="s2">&quot;backend&quot;</span><span class="p">:</span> <span class="s2">&quot;cpu&quot;</span><span class="p">,</span> <span class="s2">&quot;dt&quot;</span><span class="p">:</span> <span class="mf">6e-6</span><span class="p">,</span> <span class="s2">&quot;duration&quot;</span><span class="p">:</span> <span class="mf">6e-5</span> <span class="p">},</span>
-    <span class="s2">&quot;domain&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="s2">&quot;size&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.005</span><span class="p">,</span> <span class="mf">0.0025</span><span class="p">],</span> <span class="s2">&quot;mesh&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">64</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">16</span><span class="p">]</span> <span class="p">},</span>
-    <span class="s2">&quot;material&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="s2">&quot;rho&quot;</span><span class="p">:</span> <span class="mf">7850.0</span><span class="p">,</span> <span class="s2">&quot;k&quot;</span><span class="p">:</span> <span class="mf">15.0</span><span class="p">,</span> <span class="s2">&quot;Cp&quot;</span><span class="p">:</span> <span class="mf">500.0</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;316L&quot;</span> <span class="p">},</span>
-    <span class="s2">&quot;laser&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="s2">&quot;radius&quot;</span><span class="p">:</span> <span class="mf">60.0e-6</span><span class="p">,</span> <span class="s2">&quot;absorptivity&quot;</span><span class="p">:</span> <span class="mf">0.30</span><span class="p">,</span> <span class="s2">&quot;power_nominal&quot;</span><span class="p">:</span> <span class="mf">200.0</span><span class="p">,</span> 
-               <span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;gcode&quot;</span><span class="p">,</span> <span class="s2">&quot;file&quot;</span><span class="p">:</span> <span class="s2">&quot;linear_track.gcode&quot;</span> <span class="p">}</span> <span class="p">},</span>
-    <span class="s2">&quot;io&quot;</span><span class="p">:</span> <span class="p">{},</span> <span class="c1"># Empty: No I/O involvement, no files written</span>
+    <span class="s2">&quot;simulation&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;backend&quot;</span><span class="p">:</span> <span class="s2">&quot;cpu&quot;</span><span class="p">,</span> <span class="s2">&quot;dt&quot;</span><span class="p">:</span> <span class="mf">6e-6</span><span class="p">,</span> <span class="s2">&quot;duration&quot;</span><span class="p">:</span> <span class="mf">6e-5</span><span class="p">},</span>
+    <span class="s2">&quot;domain&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;size&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.005</span><span class="p">,</span> <span class="mf">0.0025</span><span class="p">],</span> <span class="s2">&quot;mesh&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">64</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">16</span><span class="p">]},</span>
+    <span class="s2">&quot;material&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;rho&quot;</span><span class="p">:</span> <span class="mf">7957.5</span><span class="p">,</span> <span class="s2">&quot;k&quot;</span><span class="p">:</span> <span class="mf">13.851</span><span class="p">,</span> <span class="s2">&quot;Cp&quot;</span><span class="p">:</span> <span class="mf">497.89</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;316L&quot;</span><span class="p">},</span>  <span class="c1"># reference 316L values</span>
+    <span class="s2">&quot;laser&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;radius&quot;</span><span class="p">:</span> <span class="mf">60.0e-6</span><span class="p">,</span> <span class="s2">&quot;absorptivity&quot;</span><span class="p">:</span> <span class="mf">0.30</span><span class="p">,</span> <span class="s2">&quot;power_nominal&quot;</span><span class="p">:</span> <span class="mf">200.0</span><span class="p">,</span>
+              <span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;gcode&quot;</span><span class="p">,</span> <span class="s2">&quot;file&quot;</span><span class="p">:</span> <span class="s2">&quot;linear_track.gcode&quot;</span><span class="p">}},</span>
+    <span class="s2">&quot;io&quot;</span><span class="p">:</span> <span class="p">{},</span>   <span class="c1"># empty: the IOManager is not used</span>
 <span class="p">}</span>
 
-<span class="c1"># 2. Build SimulationContext</span>
-<span class="n">context</span> <span class="o">=</span> <span class="n">SimulationContext</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+<span class="c1"># 2. Build the context. config_dir must point to the directory holding the</span>
+<span class="c1">#    paths/ subfolder with the G-code (use an absolute path when running elsewhere).</span>
+<span class="n">context</span> <span class="o">=</span> <span class="n">SimulationContext</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">config_dir</span><span class="o">=</span><span class="s2">&quot;simulations/examples&quot;</span><span class="p">)</span>
 
-<span class="c1"># 3. Instantiate and initialize the solver directly</span>
-<span class="n">solver</span> <span class="o">=</span> <span class="n">SpectralSolver</span><span class="p">(</span><span class="n">NumpyBackend</span><span class="p">())</span>  <span class="c1"># use get_backend(&quot;cupy&quot;) for GPU</span>
+<span class="c1"># 3. Instantiate and initialise the solver</span>
+<span class="n">solver</span> <span class="o">=</span> <span class="n">SpectralSolver</span><span class="p">(</span><span class="n">NumpyBackend</span><span class="p">())</span>   <span class="c1"># get_backend(&quot;cupy&quot;) for GPU</span>
 <span class="n">state</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
 
-<span class="c1"># 4. Custom time loop driven by your orchestrator</span>
-<span class="n">t</span> <span class="o">=</span> <span class="mf">0.0</span>
-<span class="n">dt</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">num</span><span class="o">.</span><span class="n">dt</span>
-<span class="n">t_end</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">num</span><span class="o">.</span><span class="n">t_end</span>
-
+<span class="c1"># 4. Time loop</span>
+<span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="n">t_end</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">context</span><span class="o">.</span><span class="n">num</span><span class="o">.</span><span class="n">dt</span><span class="p">,</span> <span class="n">context</span><span class="o">.</span><span class="n">num</span><span class="o">.</span><span class="n">t_end</span>
 <span class="k">while</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">t_end</span><span class="p">:</span>
-    <span class="c1"># Step the physics</span>
     <span class="n">state</span><span class="p">,</span> <span class="n">metrics</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="p">)</span>
     <span class="n">t</span> <span class="o">+=</span> <span class="n">dt</span>
-    
-    <span class="c1"># Extract needed diagnostics from memory</span>
-    <span class="n">T_max</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;T_surface_max&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;t = </span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2"> s | T_max = </span><span class="si">{</span><span class="n">T_max</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> K&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;t = </span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2"> s | T_max = </span><span class="si">{</span><span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;T_surface_max&#39;</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> K&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
+</section>
+<section id="further-reading">
+<h2>Further reading<a class="headerlink" href="#further-reading" title="Link to this heading"></a></h2>
+<p>Every configuration key is documented in <a class="reference internal" href="configuration.html"><span class="doc">Configuration Guide</span></a>, and the output formats in
+<a class="reference internal" href="outputs.html"><span class="doc">Output Types</span></a>.</p>
 </section>
 </section>
 
@@ -245,7 +335,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, Laboratoire de Mécanique des Solides (LMS), École Polytechnique.</p>
+    <p>&#169; Copyright 2026 Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris, Route de Saclay, Palaiseau, 91128, France.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

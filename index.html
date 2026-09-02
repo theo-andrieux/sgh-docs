@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>fastHeatSolv Documentation &mdash; fastHeatSolv 0.1.0 documentation</title>
+  <title>spectral_galerkin_heat Documentation &mdash; spectral_galerkin_heat 0.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -19,6 +19,8 @@
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -34,7 +36,7 @@
           
           
           <a href="#" class="icon icon-home">
-            fastHeatSolv
+            spectral_galerkin_heat
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -70,7 +72,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">fastHeatSolv</a>
+          <a href="#">spectral_galerkin_heat</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -78,7 +80,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">fastHeatSolv Documentation</li>
+      <li class="breadcrumb-item active">spectral_galerkin_heat Documentation</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -88,36 +90,38 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="fastheatsolv-documentation">
-<h1>fastHeatSolv Documentation<a class="headerlink" href="#fastheatsolv-documentation" title="Link to this heading"></a></h1>
-<p><strong>A fast spectral-Galerkin solver for the non-linear heat equation in metal additive manufacturing.</strong></p>
-<p>fastHeatSolv resolves the transient thermal field of a scanning laser — including phase change,
-evaporative cooling, and convection — on cuboid domains, driving the laser directly from G-code.
-By integrating the linear diffusion exactly in a spectral eigenbasis and confining the
-non-linear work to the boundary and the melt pool, it reaches finite-element fidelity while
-running on both CPU and GPU backends.</p>
+  <section id="spectral-galerkin-heat-documentation">
+<h1>spectral_galerkin_heat Documentation<a class="headerlink" href="#spectral-galerkin-heat-documentation" title="Link to this heading"></a></h1>
+<p><strong>A semi-analytical Spectral Galerkin model for efficiently solving the nonlinear heat equation on a fixed cuboid domain.</strong></p>
+<p>spectral_galerkin_heat resolves the transient thermal field of a scanning laser including phase change,
+evaporative cooling, and convection on cuboid domains. It drives the laser heat source directly from G-code.
+Linear diffusion is integrated analytically in a spectral eigenbasis, which removes the global
+algebraic solve of an implicit finite-element step and is implemented for CPU and GPU. On a
+single-pass laser scan it agrees with a high-fidelity finite-element reference
+to within 0.67% in relative <span class="math notranslate nohighlight">\(L^2\)</span> error (see <a class="reference internal" href="validation.html"><span class="doc">Validation &amp; Results</span></a>).</p>
 <figure class="align-center" id="id1">
-<a class="reference internal image-reference" href="_images/fig_lines_2.png"><img alt="Simulation of a laser path with fastHeatSolv" src="_images/fig_lines_2.png" style="width: 500px;" />
+<a class="reference internal image-reference" href="_images/fig_lines_2.png"><img alt="Simulation of a laser path with spectral_galerkin_heat" src="_images/fig_lines_2.png" style="width: 500px;" />
 </a>
 <figcaption>
-<p><span class="caption-text"><em>Simulation of a laser path with fastHeatSolv.</em></span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+<p><span class="caption-text"><em>Simulation of a laser path with spectral_galerkin_heat.</em></span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <div class="tip admonition">
 <p class="admonition-title">How to get started?</p>
 <p>Start with the <a class="reference internal" href="theory.html"><span class="doc">Theory &amp; Physics</span></a> (how the method works) and the <a class="reference internal" href="validation.html"><span class="doc">Validation &amp; Results</span></a>
-(how it compares against analytical, finite-element, and published references). The code is
-not yet public — see <a class="reference internal" href="status.html"><span class="doc">Status &amp; Access</span></a> for access.</p>
+(how it compares against analytical, finite-element, and existing work). The
+<a class="reference internal" href="examples.html"><span class="doc">Examples</span></a> then proceed from a short tutorial to a full non-linear run. See
+<a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> to get the code.</p>
 </div>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="theory.html">Theory &amp; Physics</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="theory.html#problem-governing-equation">Problem &amp; governing equation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory.html#model-reduction">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#reference-medium-decomposition">Reference-medium decomposition</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory.html#spectral-galerkin-discretisation">Spectral (Galerkin) discretisation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory.html#time-integration">Time integration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory.html#dimensional-reduction-why-it-s-fast">Dimensional reduction — why it’s fast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#scope">Scope</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory.html#notation-units">Notation &amp; units</a></li>
 </ul>
 </li>
@@ -141,8 +145,12 @@ not yet public — see <a class="reference internal" href="status.html"><span cl
 </li>
 <li class="toctree-l1"><a class="reference internal" href="outputs.html">Output Types</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="examples.html#a-standard-test">A Standard Test</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples.html#library-integration">Library Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#key-concepts">Key concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#quickstart">1. Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#single-track-with-latent-heat">2. Single track with latent heat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#temperature-dependent-properties">3. Temperature-dependent properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#library-mode">4. Library mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#further-reading">Further reading</a></li>
 </ul>
 </li>
 </ul>
@@ -172,7 +180,7 @@ not yet public — see <a class="reference internal" href="status.html"><span cl
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="api/index.html">API Reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api/fast_heat_solv/index.html">fast_heat_solv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/spectral_galerkin_heat/index.html">spectral_galerkin_heat</a></li>
 </ul>
 </li>
 </ul>
@@ -189,7 +197,7 @@ not yet public — see <a class="reference internal" href="status.html"><span cl
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, Laboratoire de Mécanique des Solides (LMS), École Polytechnique.</p>
+    <p>&#169; Copyright 2026 Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris, Route de Saclay, Palaiseau, 91128, France.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

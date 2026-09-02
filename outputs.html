@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Output Types &mdash; fastHeatSolv 0.1.0 documentation</title>
+  <title>Output Types &mdash; spectral_galerkin_heat 0.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -35,7 +35,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            fastHeatSolv
+            spectral_galerkin_heat
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -71,7 +71,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">fastHeatSolv</a>
+          <a href="index.html">spectral_galerkin_heat</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -110,9 +110,9 @@
 <p>Extracts 1D temperature profiles along each axis (x, y, z) through a chosen centre point. Lighter than <code class="docutils literal notranslate"><span class="pre">full_volume</span></code> when only cross-sections are needed.</p>
 <p><strong>Files produced</strong></p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">profiles/x_spectral_latent_heat.txt</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">profiles/y_spectral_latent_heat.txt</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">profiles/z_spectral_latent_heat.txt</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">profiles/x_step{N:06d}.txt</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">profiles/y_step{N:06d}.txt</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">profiles/z_step{N:06d}.txt</span></code></p></li>
 </ul>
 <p>Each file contains two columns: coordinate (m) and temperature (K).</p>
 <p><strong><code class="docutils literal notranslate"><span class="pre">profiles_locations</span></code></strong> (required) — controls the centre point:</p>
@@ -136,15 +136,15 @@
 </table>
 </section>
 <hr class="docutils" />
-<section id="cut-views">
-<h2><code class="docutils literal notranslate"><span class="pre">cut_views</span></code><a class="headerlink" href="#cut-views" title="Link to this heading"></a></h2>
-<p>Renders 2D PNG slices of the temperature field on chosen cross-section planes. The full field is reconstructed internally if no XDMF file exists for that step.</p>
+<section id="slices">
+<h2><code class="docutils literal notranslate"><span class="pre">slices</span></code><a class="headerlink" href="#slices" title="Link to this heading"></a></h2>
+<p>Renders 2D PNG slices of the temperature field on chosen cross-slice planes. The full field is reconstructed internally if no XDMF file exists for that step.</p>
 <p><strong>Files produced</strong></p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">cut_views/cut_{plane}_step{N:06d}.png</span></code> for each plane in <code class="docutils literal notranslate"><span class="pre">cut_views_planes</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">slices/slice_{plane}_step{N:06d}.png</span></code> for each plane in <code class="docutils literal notranslate"><span class="pre">slice_planes</span></code></p></li>
 </ul>
-<p><strong><code class="docutils literal notranslate"><span class="pre">cut_views_planes</span></code></strong> (required) — any subset of <code class="docutils literal notranslate"><span class="pre">xy</span></code>, <code class="docutils literal notranslate"><span class="pre">yz</span></code>, <code class="docutils literal notranslate"><span class="pre">xz</span></code>.</p>
-<p>The slice center is always the laser position at the saved step (x, y) at a fixed depth near the top surface. Width and height of the slice are currently hardcoded (0.6 mm × 0.2 mm) and not configurable from the YAML.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">slice_planes</span></code></strong> (required) — any subset of <code class="docutils literal notranslate"><span class="pre">xy</span></code>, <code class="docutils literal notranslate"><span class="pre">yz</span></code>, <code class="docutils literal notranslate"><span class="pre">xz</span></code>. A plane names its two in-plane axes; the slice normal is the remaining axis (so <code class="docutils literal notranslate"><span class="pre">xz</span></code> → normal <code class="docutils literal notranslate"><span class="pre">y</span></code>, the longitudinal melt-pool section).</p>
+<p>The slice is centred on the laser position at the saved step, with its top aligned to the surface. Its in-plane extent is set by <code class="docutils literal notranslate"><span class="pre">slice_width</span></code> and <code class="docutils literal notranslate"><span class="pre">slice_height</span></code> (metres), defaulting to 0.6 mm × 0.2 mm. See <a class="reference internal" href="configuration.html"><span class="doc">Configuration Guide</span></a> for these keys.</p>
 </section>
 <hr class="docutils" />
 <section id="modes">
@@ -170,7 +170,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, Laboratoire de Mécanique des Solides (LMS), École Polytechnique.</p>
+    <p>&#169; Copyright 2026 Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris, Route de Saclay, Palaiseau, 91128, France.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

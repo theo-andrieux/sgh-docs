@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Architecture &amp; Design &mdash; fastHeatSolv 0.1.0 documentation</title>
+  <title>Architecture &amp; Design &mdash; spectral_galerkin_heat 0.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -471,7 +471,7 @@ window.runMermaid = runMermaid;</script>
           
           
           <a href="index.html" class="icon icon-home">
-            fastHeatSolv
+            spectral_galerkin_heat
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -513,7 +513,7 @@ window.runMermaid = runMermaid;</script>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">fastHeatSolv</a>
+          <a href="index.html">spectral_galerkin_heat</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -539,11 +539,11 @@ abstraction earns its keep it lives in a co-located <code class="docutils litera
 avoided.</p>
 <section id="directory-structure">
 <h2>Directory Structure<a class="headerlink" href="#directory-structure" title="Link to this heading"></a></h2>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>fastHeatSolv/
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>spectral_galerkin_heat/
 ├── pyproject.toml                  # Package definition and dependencies
 ├── README.md
 ├── src/
-│   └── fast_heat_solv/
+│   └── spectral_galerkin_heat/
 │       ├── __init__.py             # Package version + public API
 │       ├── runner.py               # StandaloneHeatRunner: simulation loop orchestrator
 │       ├── core/
@@ -573,8 +573,8 @@ avoided.</p>
 |           ...
 ├── simulations/
 │   ├── main.py                     # CLI entry point: parses YAML, builds solver, runs simulation
-│   ├── example_orchestrator.py     # Library usage example (no I/O, frame-by-frame)
-│   └── config/                     # YAML configuration files + G-code paths
+│   └── examples/                   # Example YAML configs (increasing complexity) + orchestrator.py
+│       └── paths/                  # G-code laser paths for the examples
 └── docs/
     └── ARCHITECTURE.md
 </pre></div>
@@ -590,7 +590,7 @@ Owns the <code class="docutils literal notranslate"><span class="pre">while</spa
 by injection (the I/O manager defaults to a fresh <code class="docutils literal notranslate"><span class="pre">LocalFSIOManager</span></code>), delegating
 all physics to the former and all I/O to the latter.</p></li>
 <li><p><strong>Solver selector (<code class="docutils literal notranslate"><span class="pre">solvers/__init__.py</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">build_solver(context)</span></code> — a single
-dispatch on <code class="docutils literal notranslate"><span class="pre">(method,</span> <span class="pre">backend)</span></code> that returns the configured <code class="docutils literal notranslate"><span class="pre">HeatSolver</span></code>. It
+dispatch on <code class="docutils literal notranslate"><span class="pre">backend</span></code> that returns the configured <code class="docutils literal notranslate"><span class="pre">HeatSolver</span></code>. It
 replaces the former <code class="docutils literal notranslate"><span class="pre">SimulationFactory</span></code> hierarchy, which only ever differed in
 this one choice.</p></li>
 <li><p><strong>Solver base (<code class="docutils literal notranslate"><span class="pre">solvers/base.py</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">HeatSolver</span></code> ABC — declares <code class="docutils literal notranslate"><span class="pre">initialize()</span></code>,
@@ -619,7 +619,7 @@ the solver (to query laser position/power) and <code class="docutils literal not
 <p>The solver doesn’t need a specific array library to run on. It only uses
 <code class="docutils literal notranslate"><span class="pre">backend.xp</span></code> (the array module) and <code class="docutils literal notranslate"><span class="pre">backend.kernels</span></code> (the math functions), and
 almost all the physics code already works with any NumPy-like <code class="docutils literal notranslate"><span class="pre">xp</span></code>. So a new
-backend is mostly plumbing — if needed an different backend, you need to supply four things:</p>
+backend is mostly plumbing — supplying four things:</p>
 <p><strong>1. An array module <code class="docutils literal notranslate"><span class="pre">xp</span></code>.</strong> It needs to behave like NumPy: <code class="docutils literal notranslate"><span class="pre">zeros</span></code>, <code class="docutils literal notranslate"><span class="pre">arange</span></code>,
 <code class="docutils literal notranslate"><span class="pre">exp</span></code>, <code class="docutils literal notranslate"><span class="pre">sum</span></code>, in-place writes (<code class="docutils literal notranslate"><span class="pre">multiply(...,</span> <span class="pre">out=)</span></code>, <code class="docutils literal notranslate"><span class="pre">a[0,0,0]</span> <span class="pre">=</span> <span class="pre">v</span></code>),
 <code class="docutils literal notranslate"><span class="pre">.astype</span></code>, etc. NumPy and CuPy work out of the box. PyTorch and JAX could be used by writing wrappers that rename a few things (and JAX arrays
@@ -641,7 +641,7 @@ terms, and the Gaussian flux <code class="docutils literal notranslate"><span cl
 <code class="docutils literal notranslate"><span class="pre">solvers/__init__.py</span></code> (<code class="docutils literal notranslate"><span class="pre">build_solver</span></code>).</p>
 <p>Keep the kernels working for both float32 and float64, and check your backend
 against the CPU one with <code class="docutils literal notranslate"><span class="pre">test_cpu_gpu_equivalence_e2e</span></code> in
-<code class="docutils literal notranslate"><span class="pre">tests/test_integration.py</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">tests/integration/test_pipeline.py</span></code>.</p>
 </section>
 <section id="architecture-diagram">
 <h2>Architecture Diagram<a class="headerlink" href="#architecture-diagram" title="Link to this heading"></a></h2>
@@ -697,7 +697,7 @@ against the CPU one with <code class="docutils literal notranslate"><span class=
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, Laboratoire de Mécanique des Solides (LMS), École Polytechnique.</p>
+    <p>&#169; Copyright 2026 Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris, Route de Saclay, Palaiseau, 91128, France.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Installation &mdash; fastHeatSolv 0.1.0 documentation</title>
+  <title>Installation &mdash; spectral_galerkin_heat 0.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -35,7 +35,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            fastHeatSolv
+            spectral_galerkin_heat
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -77,7 +77,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">fastHeatSolv</a>
+          <a href="index.html">spectral_galerkin_heat</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -97,11 +97,7 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
-<div class="important admonition">
-<p class="admonition-title">The code is not yet public</p>
-<p>A public release is coming soon — see <a class="reference internal" href="status.html"><span class="doc">Status &amp; Access</span></a>. The steps below apply once you have access.</p>
-</div>
-<p>fastHeatSolv uses <a class="reference external" href="https://github.com/astral-sh/uv">uv</a> to manage its environment.</p>
+<p>spectral_galerkin_heat uses <a class="reference external" href="https://github.com/astral-sh/uv">uv</a> to manage its environment.</p>
 <section id="prerequisites">
 <h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -116,15 +112,13 @@
 </section>
 <section id="installing-the-project">
 <h2>Installing the Project<a class="headerlink" href="#installing-the-project" title="Link to this heading"></a></h2>
-<!-- TODO: restore the clone step once the repository is public.
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Andrieux-LMS/spectral-galerkin-AM.git
-   cd spectral-galerkin-AM
-   ```
--->
 <ol class="arabic">
-<li><p><strong>Enter the project directory.</strong></p></li>
+<li><p><strong>Clone the repository:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/theo-andrieux/spectral_galerkin_heat.git
+<span class="nb">cd</span><span class="w"> </span>spectral_galerkin_heat
+</pre></div>
+</div>
+</li>
 <li><p><strong>Sync the environment (CPU):</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync
 </pre></div>
@@ -145,10 +139,11 @@ For a compatible NVIDIA GPU:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># General invocation</span>
 uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/main.py<span class="w"> </span>&lt;path_to_config.yaml&gt;
 
-<span class="c1"># Run the standard test simulation</span>
-uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/main.py<span class="w"> </span>simulations/config/standard_test.yaml
+<span class="c1"># Run the quickstart example (finishes in seconds)</span>
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/main.py<span class="w"> </span>simulations/examples/01_quickstart.yaml
 </pre></div>
 </div>
+<p>See <a class="reference internal" href="examples.html"><span class="doc">Examples</span></a> for the full walkthrough of the examples.</p>
 </section>
 <section id="building-the-documentation">
 <h2>Building the Documentation<a class="headerlink" href="#building-the-documentation" title="Link to this heading"></a></h2>
@@ -171,7 +166,7 @@ uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </sp
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, Laboratoire de Mécanique des Solides (LMS), École Polytechnique.</p>
+    <p>&#169; Copyright 2026 Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris, Route de Saclay, Palaiseau, 91128, France.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

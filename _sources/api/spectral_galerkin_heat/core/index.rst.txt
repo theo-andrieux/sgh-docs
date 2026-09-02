@@ -1,0 +1,24 @@
+spectral_galerkin_heat.core
+===========================
+
+.. py:module:: spectral_galerkin_heat.core
+
+.. autoapi-nested-parse::
+
+   Core package: simulation parameters and laser definitions.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/spectral_galerkin_heat/core/laser/index
+   /api/spectral_galerkin_heat/core/parameters/index
+   /api/spectral_galerkin_heat/core/properties/index
+   /api/spectral_galerkin_heat/core/property_expr/index
+   /api/spectral_galerkin_heat/core/vector/index
+
+

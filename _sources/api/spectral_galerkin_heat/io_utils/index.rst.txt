@@ -1,0 +1,32 @@
+spectral_galerkin_heat.io_utils
+===============================
+
+.. py:module:: spectral_galerkin_heat.io_utils
+
+.. autoapi-nested-parse::
+
+   File I/O and post-processing utilities for simulations.
+
+   **Public API:**
+   - **Data structures**: :class:`StructuredField`, :class:`UnstructuredField`, :class:`FieldData`
+   - **I/O manager**: :class:`LocalFSIOManager` (file-system implementation)
+   - **XDMF I/O**: :func:`load_xdmf`, :func:`write_structured_fields`, :func:`write_unstructured_fields`, :class:`XdmfBuilder`
+   - **Laser paths**: :class:`GCodeLaserPath` (for G-code based laser motion)
+   - **Simulation loading**: :func:`list_runs`, :func:`load_run`
+   - **Analysis**: :func:`compute_L2_structured`, :func:`compute_L2_unstructured`, :func:`compare`
+   - **Visualization**: :func:`generate_plots` (post-processing tool for creating cut-plane visualizations)
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/spectral_galerkin_heat/io_utils/compute_L2_error/index
+   /api/spectral_galerkin_heat/io_utils/gcode_path/index
+   /api/spectral_galerkin_heat/io_utils/slices/index
+   /api/spectral_galerkin_heat/io_utils/xdmf_io/index
+
+

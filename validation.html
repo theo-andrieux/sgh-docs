@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Validation &amp; Results &mdash; fastHeatSolv 0.1.0 documentation</title>
+  <title>Validation &amp; Results &mdash; spectral_galerkin_heat 0.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -37,7 +37,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            fastHeatSolv
+            spectral_galerkin_heat
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -79,7 +79,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">fastHeatSolv</a>
+          <a href="index.html">spectral_galerkin_heat</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -99,96 +99,135 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="validation-results">
 <h1>Validation &amp; Results<a class="headerlink" href="#validation-results" title="Link to this heading"></a></h1>
-<p>fastHeatSolv has been checked against three references: closed-form analytical solutions in the
-linear regime, a finite-element (FE) model in the non-linear regime, and a published case study.
-In each case it reproduces the reference temperature field at a lower computational cost than an
-implicit FE solver.</p>
+<p>spectral_galerkin_heat has been checked against three references: the Rosenthal and Eagar–Tsai
+moving-source solutions in the linear regime, a high-fidelity finite-element (FE) model in the
+non-linear regime, and a published part-scale scan-strategy study. The first two are agreement
+checks against a reference. The third is not: there the non-linear physics changes the published
+result, which is the point of the comparison.</p>
 <section id="against-analytical-solutions-linear-regime">
 <h2>Against analytical solutions (linear regime)<a class="headerlink" href="#against-analytical-solutions-linear-regime" title="Link to this heading"></a></h2>
-<p>In the linear regime the moving-source solutions of Rosenthal (point source) and Eagar–Tsai
-(distributed Gaussian beam) provide exact references. The spectral solver is analytically exact
-here up to truncation, and its centreline temperature on the top surface follows the Eagar–Tsai
-solution.</p>
+<p>Two moving-source solutions serve as references. Rosenthal’s is closed-form but concentrates the
+heat input at a point, so it diverges at the beam centre; Eagar–Tsai convolves that point source
+with a Gaussian matching the beam profile and is evaluated by numerical integration. Both are
+posed on a semi-infinite medium, so the zero-flux boundaries of the finite cuboid are imposed by
+the method of images, with one image source along each principal direction.</p>
+<p>In the linear case only the Gaussian surface flux contributes to the modal forcing (every other
+term vanishes), so this comparison tests the reference eigenproblem and the modal integration
+that sit at the core of the method. The relative <span class="math notranslate nohighlight">\(L^2\)</span> difference between the SG and Eagar–Tsai
+predictions is below 0.1%.</p>
 <figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="_images/cut_stacked_linear_y.png"><img alt="xz-plane slices for Rosenthal, Eagar–Tsai and spectral solutions" src="_images/cut_stacked_linear_y.png" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Slices of the temperature field in the <span class="math notranslate nohighlight">\(xz\)</span> plane for the linear case: (a) Rosenthal, (b)
+Eagar–Tsai, (c) spectral (SG). The yellow and red isolines mark the solidus and liquidus.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id2">
 <a class="reference internal image-reference" href="_images/linear_lines.png"><img alt="Centreline temperature for Rosenthal, Eagar–Tsai and spectral solutions" src="_images/linear_lines.png" style="width: 80%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Temperature along the centreline on the top surface, comparing the Rosenthal, Eagar–Tsai and
-spectral (SG) solutions.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+spectral (SG) solutions.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<p>Refining the spectral resolution lowers the relative <span class="math notranslate nohighlight">\(L^2\)</span> error, with exponential convergence
-in the in-plane directions (<span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span>). Convergence in the build direction (<span class="math notranslate nohighlight">\(z\)</span>) is slower,
-reflecting the steep gradients of the localized surface heat source.</p>
-<figure class="align-center" id="id2">
-<a class="reference internal image-reference" href="_images/error_analytical_three_plots.png"><img alt="Relative L2 error versus number of modes per direction" src="_images/error_analytical_three_plots.png" style="width: 55%;" />
+<p>Refining the spectral resolution lowers the relative <span class="math notranslate nohighlight">\(L^2\)</span> error of each run against the
+finest-resolution SG solution in the same series, a self-convergence check. It drops fast in the
+in-plane directions (<span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span>) and markedly slower in the build direction (<span class="math notranslate nohighlight">\(z\)</span>). The cause is the
+basis, not the field: every cosine mode has zero derivative at the top surface, so the basis
+cannot represent the applied flux directly and it enters only through the surface forcing, whose
+vertical coefficients decay as <span class="math notranslate nohighlight">\(p^{-2}\)</span>. The volumetric field then converges as <span class="math notranslate nohighlight">\(N_z^{-3/2}\)</span> and
+the surface temperature only as <span class="math notranslate nohighlight">\(N_z^{-1}\)</span>, which is why the top surface sets the vertical
+resolution requirement.</p>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="_images/error_analytical_three_plots.png"><img alt="Self-convergence relative L2 error versus number of modes per direction" src="_images/error_analytical_three_plots.png" style="width: 55%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Relative <span class="math notranslate nohighlight">\(L^2\)</span> error between the spectral and analytical solutions versus the number of modes
-in each direction (log–log).</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+<p><span class="caption-text">Relative <span class="math notranslate nohighlight">\(L^2\)</span> error between each spectral (SG) run and the finest-resolution SG reference in the
+same series, versus the number of modes in each direction (log–log).</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 </section>
 <section id="against-a-finite-element-reference-non-linear-regime">
 <h2>Against a finite-element reference (non-linear regime)<a class="headerlink" href="#against-a-finite-element-reference-non-linear-regime" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="_images/setup_laser.png"><img alt="Problem setup, a moving Gaussian laser scanning a cuboid domain" src="_images/setup_laser.png" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Problem setup: a moving Gaussian laser scans the top surface (<span class="math notranslate nohighlight">\(z = L_z\)</span>) at speed <span class="math notranslate nohighlight">\(v_s\)</span>, where
+the absorbed flux <span class="math notranslate nohighlight">\(q_{\text{las}}\)</span> competes with the evaporative loss <span class="math notranslate nohighlight">\(q_{\text{evap}}\)</span>.
+Convective cooling <span class="math notranslate nohighlight">\(q_{\text{conv}} = h_c(T - T_0)\)</span> is imposed on the bottom surface (<span class="math notranslate nohighlight">\(z = 0\)</span>),
+and the lateral walls are adiabatic.</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>Once latent heat of fusion and evaporative cooling enter, no closed form exists, so the spectral
 solver is compared against an FE model that solves the same governing equations on the same
-domain with the same properties. The cut views show the spectral solver resolving the near-source
-gradients and the melt-pool shape, in agreement with FE and distinct from the analytical
-solution, which omits latent heat and evaporation.</p>
-<figure class="align-center" id="id3">
-<a class="reference internal image-reference" href="_images/cut_stacked_y.png"><img alt="xz-plane cut views for analytical, FE and spectral models" src="_images/cut_stacked_y.png" style="width: 95%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">Cut views of the temperature field in the <span class="math notranslate nohighlight">\(xz\)</span> plane: (a) Eagar–Tsai analytical, (b) finite
-element, (c) spectral.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
-</figcaption>
-</figure>
-<figure class="align-center" id="id4">
-<a class="reference internal image-reference" href="_images/nonlinear_lines.png"><img alt="Centreline temperature for analytical, FE and spectral models (non-linear)" src="_images/nonlinear_lines.png" style="width: 80%;" />
-</a>
-<figcaption>
-<p><span class="caption-text">Centreline temperature on the top surface comparing the Eagar–Tsai, FE and spectral solutions
-in the non-linear regime.</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
-</figcaption>
-</figure>
-<p>As in the analytical case, refining the modal resolution lowers the error of the spectral
-solution against the FE reference, again exponentially.</p>
+domain with the same properties. The slices show the spectral solver resolving the near-source
+gradients and the melt-pool shape in agreement with FE. At <span class="math notranslate nohighlight">\(N_x = 256\)</span>, <span class="math notranslate nohighlight">\(N_y = 128\)</span>,
+<span class="math notranslate nohighlight">\(N_z = 768\)</span> the relative <span class="math notranslate nohighlight">\(L^2\)</span> difference against FE is 0.67%, and the peak temperature differs
+by 0.93% (31.3 K).</p>
 <figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="_images/cut_stacked_FE_SG_y.png"><img alt="xz-plane slices for FE and spectral models" src="_images/cut_stacked_FE_SG_y.png" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Slices of the temperature field in the <span class="math notranslate nohighlight">\(xz\)</span> plane: (a) finite element (FE), (b) spectral (SG).
+The yellow and red isolines mark the solidus and liquidus.</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="_images/FE_SG_lines.png"><img alt="Centreline temperature for FE and spectral models (non-linear)" src="_images/FE_SG_lines.png" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Centreline temperature on the top surface comparing the FE and spectral solutions in the
+non-linear regime.</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Refining the modal resolution again lowers the error against the FE reference, but more slowly
+than in the linear case, and slowest in <span class="math notranslate nohighlight">\(z\)</span> for the reason given above. The error keeps dropping
+with further refinement, so a given target accuracy stays reachable: it simply costs more
+vertical modes.</p>
+<figure class="align-center" id="id7">
 <a class="reference internal image-reference" href="_images/error_FE_spectral_modes.png"><img alt="Relative L2 error between spectral and FE solutions versus modes" src="_images/error_FE_spectral_modes.png" style="width: 55%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Relative <span class="math notranslate nohighlight">\(L^2\)</span> error between the spectral solver and the FE reference versus the number of modes
-per direction (log–log).</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+per direction (log–log).</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 </section>
 <section id="performance">
 <h2>Performance<a class="headerlink" href="#performance" title="Link to this heading"></a></h2>
-<p>The solver advances linear diffusion by element-wise spectral updates, projects surface fluxes
-through a 2-D transform on the boundary, and contracts the latent-heat source over the melt-pool
-region alone, so it performs no global 3-D transforms (see <a class="reference internal" href="theory.html"><span class="doc">Theory &amp; Physics</span></a>). On a single CPU core
-it reaches FE-level accuracy at a fraction of the FE runtime, and the runtime-versus-DoF curve
-approaches a log–log slope near 3, consistent with the asymptotic
-<span class="math notranslate nohighlight">\(\mathcal{O}(N_{\text{vol}} \log N_{\text{vol}})\)</span> cost.</p>
+<p>Linear diffusion advances as an element-wise multiply in spectral space, so it is not what sets
+the cost. With temperature-dependent properties the property correction has to be evaluated over
+the whole domain, and the spectral transforms that carry it between physical and modal space
+dominate each step. The complexity is therefore
+<span class="math notranslate nohighlight">\(\mathcal{O}(N_{\text{vol}} \log N_{\text{vol}})\)</span> in the total number of degrees of freedom.
+On coarse grids a fixed per-step cost dominates instead and the runtime curve is flat; the
+asymptotic behaviour appears once the grid is large enough, beyond which the log–log slope is
+close to 1.</p>
+<p>For the non-linear case above, the FE reference needed roughly 189 h on a single core to resolve
+2,586,826 degrees of freedom with a 0.6 µm melt-pool mesh. On the same single core, the SG solver
+resolved a <span class="math notranslate nohighlight">\(256\times128\times768\)</span> grid (25,165,824 degrees of freedom, about an order of
+magnitude more) in 30.6 h, a factor of 6.2. The same run on a GPU took 0.83 h, a 227-fold
+reduction relative to the single-core FE baseline.</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-column docutils">
-<figure class="align-default" id="id6">
+<figure class="align-default" id="id8">
 <a class="reference internal image-reference" href="_images/runtime_vs_dof.png"><img alt="Runtime versus degrees of freedom for spectral and FE" src="_images/runtime_vs_dof.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Execution time versus number of degrees of freedom, spectral and FE (single core, Ryzen 9
-5900X).</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+5900X).</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 </div>
 <div class="sd-col sd-d-flex-column docutils">
-<figure class="align-default" id="id7">
+<figure class="align-default" id="id9">
 <a class="reference internal image-reference" href="_images/runtime_vs_error.png"><img alt="Work-precision diagram, runtime versus error" src="_images/runtime_vs_error.png" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Work–precision diagram: runtime as a function of numerical error. Lower-left is better.</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+<p><span class="caption-text">Work–precision diagram: runtime as a function of numerical error. Lower-left is better.</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 </div>
@@ -197,38 +236,38 @@ approaches a log–log slope near 3, consistent with the asymptotic
 </section>
 <section id="application-to-a-literature-case-study">
 <h2>Application to a literature case study<a class="headerlink" href="#application-to-a-literature-case-study" title="Link to this heading"></a></h2>
-<p>As an independent check, the solver reproduces the multi-island scan-strategy study of
-Ramani et al. (2022) for powder-bed fusion of 316L stainless steel, using the same process
-parameters and scan strategies. Evaluated at the same collocation points, the spectral model
-reproduces the published ranking of strategies through the thermal-uniformity metric <span class="math notranslate nohighlight">\(R(t)\)</span> and
-the per-strategy temperature fields.</p>
-<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
-<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
-<div class="sd-col sd-d-flex-column docutils">
-<figure class="align-default" id="id8">
-<a class="reference internal image-reference" href="_images/sg_thermal_uniformity.png"><img alt="Thermal uniformity metric R(t) computed by the spectral model" src="_images/sg_thermal_uniformity.png" style="width: 100%;" />
+<p>The solver is applied to the multi-island scan-strategy study of Ramani et al. (2022) for
+powder-bed fusion of 316L stainless steel, using the same process parameters and scan strategies.
+That study used a linear finite-difference model. The SG solver first reproduces it directly for
+validation, then the four strategies are repeated with evaporation and latent heat active and the
+grid refined to <span class="math notranslate nohighlight">\(N_x = N_y = 1200\)</span>, <span class="math notranslate nohighlight">\(N_z = 8\)</span>; thermophysical properties are kept constant, since a
+single-pass simulation in the same regime found temperature-dependence to play a negligible role once
+evaporation and latent heat are active.</p>
+<p>The ranking of the scan strategies is preserved but the absolute numbers are changed: accounting for
+latent heat and evaporation more than halves both the predicted peak temperature and the
+thermal-uniformity metric built on it. A linear thermal model can therefore reproduce the
+qualitative trend while substantially shifting the quantitative thermal state that a process
+metric is derived from.</p>
+<figure class="align-center" id="id10">
+<a class="reference internal image-reference" href="_images/sg_thermal_uniformity.png"><img alt="Thermal uniformity metric R(t) computed by the refined spectral model" src="_images/sg_thermal_uniformity.png" style="width: 80%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Thermal-uniformity metric <span class="math notranslate nohighlight">\(R(t)\)</span> per scan strategy, computed with the spectral model.</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+<p><span class="caption-text">Thermal-uniformity metric <span class="math notranslate nohighlight">\(R(t)\)</span> per scan strategy, from the refined SG run (evaporation and
+latent heat active). The legend gives each strategy’s mean <span class="math notranslate nohighlight">\(R\)</span>.</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-</div>
-<div class="sd-col sd-d-flex-column docutils">
-<figure class="align-default" id="id9">
-<a class="reference internal image-reference" href="_images/sg_thermal_maps.png"><img alt="End-of-scan temperature fields per strategy, spectral model" src="_images/sg_thermal_maps.png" style="width: 100%;" />
+<figure class="align-center" id="id11">
+<a class="reference internal image-reference" href="_images/sg_thermal_maps.png"><img alt="End-of-scan temperature fields per strategy, refined spectral model" src="_images/sg_thermal_maps.png" style="width: 75%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">End-of-scan temperature fields for each strategy (spectral model).</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+<p><span class="caption-text">Temperature fields after 25, 50, 75 and 100 islands for each strategy, from the refined SG run.</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-</div>
-</div>
-</div>
 <div class="note admonition">
 <p class="admonition-title">Reproducibility</p>
-<p>The timings above were measured on a single core of an AMD Ryzen 9 5900X CPU; GPU runs used an
-NVIDIA GeForce RTX 4070. The configuration files and scripts that generate each figure will be
-released with the code — see <a class="reference internal" href="status.html"><span class="doc">Status &amp; Access</span></a>.</p>
+<p>The SG-versus-FE timings were measured on a single core of an AMD Ryzen 9 5900X. The CPU/GPU
+scaling runs used a dual Intel Xeon Gold 5220R (48 cores / 96 threads) and an NVIDIA Quadro
+RTX 5000 (16 GB). See <a class="reference internal" href="examples.html"><span class="doc">Examples</span></a> for the runnable configurations.</p>
 </div>
 </section>
 </section>
@@ -244,7 +283,7 @@ released with the code — see <a class="reference internal" href="status.html">
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, Laboratoire de Mécanique des Solides (LMS), École Polytechnique.</p>
+    <p>&#169; Copyright 2026 Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris, Route de Saclay, Palaiseau, 91128, France.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

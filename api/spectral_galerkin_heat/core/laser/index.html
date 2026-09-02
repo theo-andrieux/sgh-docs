@@ -1,0 +1,340 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>spectral_galerkin_heat.core.laser &mdash; spectral_galerkin_heat 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="spectral_galerkin_heat.core.parameters" href="../parameters/index.html" />
+    <link rel="prev" title="spectral_galerkin_heat.core" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            spectral_galerkin_heat
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../theory.html">Theory &amp; Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../validation.html">Validation &amp; Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../outputs.html">Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../status.html">Status &amp; Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../citing.html">Citing &amp; Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../ARCHITECTURE.html">Architecture &amp; Design</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">spectral_galerkin_heat</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../backends/index.html">spectral_galerkin_heat.backends</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">spectral_galerkin_heat.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../io_utils/index.html">spectral_galerkin_heat.io_utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../physics/index.html">spectral_galerkin_heat.physics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../runner/index.html">spectral_galerkin_heat.runner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../solvers/index.html">spectral_galerkin_heat.solvers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">spectral_galerkin_heat</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">spectral_galerkin_heat</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">spectral_galerkin_heat.core</a></li>
+      <li class="breadcrumb-item active">spectral_galerkin_heat.core.laser</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/api/spectral_galerkin_heat/core/laser/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-spectral_galerkin_heat.core.laser">
+<span id="spectral-galerkin-heat-core-laser"></span><h1>spectral_galerkin_heat.core.laser<a class="headerlink" href="#module-spectral_galerkin_heat.core.laser" title="Link to this heading"></a></h1>
+<p>Laser path and state definitions.</p>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spectral_galerkin_heat.core.laser.LaserProfile" title="spectral_galerkin_heat.core.laser.LaserProfile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LaserProfile</span></code></a></p></td>
+<td><p>A beam profile: spatial shape and its energy-conserving normalization.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#spectral_galerkin_heat.core.laser.LaserState" title="spectral_galerkin_heat.core.laser.LaserState"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LaserState</span></code></a></p></td>
+<td><p>Immutable snapshot of the laser at one time point.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spectral_galerkin_heat.core.laser.LaserPath" title="spectral_galerkin_heat.core.laser.LaserPath"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LaserPath</span></code></a></p></td>
+<td><p>Abstract laser trajectory: position and power as a function of time.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spectral_galerkin_heat.core.laser.super_gaussian_area_factor" title="spectral_galerkin_heat.core.laser.super_gaussian_area_factor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">super_gaussian_area_factor</span></code></a>(order)</p></td>
+<td><p>Dimensionless <code class="docutils literal notranslate"><span class="pre">f</span></code> such that <code class="docutils literal notranslate"><span class="pre">∬</span> <span class="pre">s</span> <span class="pre">dA</span> <span class="pre">=</span> <span class="pre">f</span> <span class="pre">·</span> <span class="pre">r_x</span> <span class="pre">·</span> <span class="pre">r_y</span></code> for the</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#spectral_galerkin_heat.core.laser.super_gaussian_flux" title="spectral_galerkin_heat.core.laser.super_gaussian_flux"><code class="xref py py-obj docutils literal notranslate"><span class="pre">super_gaussian_flux</span></code></a>(xp, x, y, x0, y0, r_x, r_y, order, ...)</p></td>
+<td><p>Super-Gaussian flux <code class="docutils literal notranslate"><span class="pre">I₀</span> <span class="pre">·</span> <span class="pre">exp(-2</span> <span class="pre">ρⁿ)</span></code>, <code class="docutils literal notranslate"><span class="pre">ρ²</span> <span class="pre">=</span> <span class="pre">((x-x0)/r_x)²</span> <span class="pre">+</span> <span class="pre">((y-y0)/r_y)²</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spectral_galerkin_heat.core.laser.gaussian_cell_integrated_flux" title="spectral_galerkin_heat.core.laser.gaussian_cell_integrated_flux"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gaussian_cell_integrated_flux</span></code></a>(xp, x, y, x0, y0, r_x, ...)</p></td>
+<td><p>Return the cell-mean Gaussian flux, integrated analytically over each cell.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#spectral_galerkin_heat.core.laser.build_laser_profile" title="spectral_galerkin_heat.core.laser.build_laser_profile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_laser_profile</span></code></a>(name[, order, cell_integrated])</p></td>
+<td><p>Resolve a profile name to a <a class="reference internal" href="#spectral_galerkin_heat.core.laser.LaserProfile" title="spectral_galerkin_heat.core.laser.LaserProfile"><code class="xref py py-class docutils literal notranslate"><span class="pre">LaserProfile</span></code></a>. <code class="docutils literal notranslate"><span class="pre">order</span></code> is used only</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.laser.super_gaussian_area_factor">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.core.laser.</span></span><span class="sig-name descname"><span class="pre">super_gaussian_area_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">order</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.laser.super_gaussian_area_factor" title="Link to this definition"></a></dt>
+<dd><p>Dimensionless <code class="docutils literal notranslate"><span class="pre">f</span></code> such that <code class="docutils literal notranslate"><span class="pre">∬</span> <span class="pre">s</span> <span class="pre">dA</span> <span class="pre">=</span> <span class="pre">f</span> <span class="pre">·</span> <span class="pre">r_x</span> <span class="pre">·</span> <span class="pre">r_y</span></code> for the
+super-Gaussian <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">=</span> <span class="pre">exp(-2</span> <span class="pre">ρⁿ)</span></code>: <code class="docutils literal notranslate"><span class="pre">f(n)</span> <span class="pre">=</span> <span class="pre">π</span> <span class="pre">·</span> <span class="pre">2^(1-2/n)</span> <span class="pre">·</span> <span class="pre">Γ(2/n)</span> <span class="pre">/</span> <span class="pre">n</span></code>
+(<code class="docutils literal notranslate"><span class="pre">f(2)</span> <span class="pre">=</span> <span class="pre">π/2</span></code> Gaussian, <code class="docutils literal notranslate"><span class="pre">f(n→∞)</span> <span class="pre">→</span> <span class="pre">π</span></code> flat-top).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>order</strong> (<em>float</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.laser.super_gaussian_flux">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.core.laser.</span></span><span class="sig-name descname"><span class="pre">super_gaussian_flux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peak_intensity</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.laser.super_gaussian_flux" title="Link to this definition"></a></dt>
+<dd><p>Super-Gaussian flux <code class="docutils literal notranslate"><span class="pre">I₀</span> <span class="pre">·</span> <span class="pre">exp(-2</span> <span class="pre">ρⁿ)</span></code>, <code class="docutils literal notranslate"><span class="pre">ρ²</span> <span class="pre">=</span> <span class="pre">((x-x0)/r_x)²</span> <span class="pre">+</span> <span class="pre">((y-y0)/r_y)²</span></code>.</p>
+<p>Backend-agnostic via <code class="docutils literal notranslate"><span class="pre">xp</span></code> (numpy/cupy); <code class="docutils literal notranslate"><span class="pre">order</span> <span class="pre">=</span> <span class="pre">2</span></code> is the Gaussian.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.laser.gaussian_cell_integrated_flux">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.core.laser.</span></span><span class="sig-name descname"><span class="pre">gaussian_cell_integrated_flux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peak_intensity</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.laser.gaussian_cell_integrated_flux" title="Link to this definition"></a></dt>
+<dd><p>Return the cell-mean Gaussian flux, integrated analytically over each cell.</p>
+<p>Each node <code class="docutils literal notranslate"><span class="pre">(x_i,</span> <span class="pre">y_j)</span></code> stores the <em>mean</em> of <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">=</span> <span class="pre">I₀·exp(-2</span> <span class="pre">ρ²)</span></code> over its
+cell <code class="docutils literal notranslate"><span class="pre">[x_i</span> <span class="pre">±</span> <span class="pre">hx/2]</span> <span class="pre">×</span> <span class="pre">[y_j</span> <span class="pre">±</span> <span class="pre">hy/2]</span></code> instead of the point sample. The integral
+separates into 1-D factors</p>
+<blockquote>
+<div><p>∫_a^b exp(-2 u²/r²) du = r·√(π/8)·[erf(√2·b/r) − erf(√2·a/r)].</p>
+</div></blockquote>
+<p>Done so a beam narrower than the grid (<code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">≪</span> <span class="pre">h</span></code>) still deposits its full power.</p>
+<p><code class="docutils literal notranslate"><span class="pre">hx</span></code>/<code class="docutils literal notranslate"><span class="pre">hy</span></code> are the cell sizes (<code class="docutils literal notranslate"><span class="pre">geom.d.x</span></code>/<code class="docutils literal notranslate"><span class="pre">geom.d.y</span></code>). Gaussian only;
+other-order super-Gaussians have no elementary integral.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.laser.LaserProfile">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.core.laser.</span></span><span class="sig-name descname"><span class="pre">LaserProfile</span></span><a class="headerlink" href="#spectral_galerkin_heat.core.laser.LaserProfile" title="Link to this definition"></a></dt>
+<dd><p>A beam profile: spatial shape and its energy-conserving normalization.</p>
+<p>Both the area factor <code class="docutils literal notranslate"><span class="pre">f</span></code> and the spatial shape derive from <code class="docutils literal notranslate"><span class="pre">order</span></code>.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.laser.LaserProfile.area_factor">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">area_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#spectral_galerkin_heat.core.laser.LaserProfile.area_factor" title="Link to this definition"></a></dt>
+<dd><p>Dimensionless <code class="docutils literal notranslate"><span class="pre">f</span></code> such that <code class="docutils literal notranslate"><span class="pre">∬</span> <span class="pre">s</span> <span class="pre">dA</span> <span class="pre">=</span> <span class="pre">f</span> <span class="pre">·</span> <span class="pre">r_x</span> <span class="pre">·</span> <span class="pre">r_y</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.laser.LaserProfile.peak_intensity">
+<span class="sig-name descname"><span class="pre">peak_intensity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">power</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">absorptivity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_area</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.laser.LaserProfile.peak_intensity" title="Link to this definition"></a></dt>
+<dd><p>Energy-conserving peak <code class="docutils literal notranslate"><span class="pre">I₀</span> <span class="pre">=</span> <span class="pre">A·P</span> <span class="pre">/</span> <span class="pre">(f</span> <span class="pre">·</span> <span class="pre">ref_area)</span></code> (<code class="docutils literal notranslate"><span class="pre">ref_area</span> <span class="pre">=</span> <span class="pre">r_x·r_y</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>power</strong> (<em>float</em>)</p></li>
+<li><p><strong>absorptivity</strong> (<em>float</em>)</p></li>
+<li><p><strong>ref_area</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.laser.LaserProfile.flux">
+<span class="sig-name descname"><span class="pre">flux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peak_intensity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.laser.LaserProfile.flux" title="Link to this definition"></a></dt>
+<dd><p>Spatial flux field <code class="docutils literal notranslate"><span class="pre">I₀</span> <span class="pre">·</span> <span class="pre">s(x,</span> <span class="pre">y)</span></code> for this profile.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">cell_integrated</span></code> set (Gaussian only) and the cell sizes
+<code class="docutils literal notranslate"><span class="pre">hx</span></code>/<code class="docutils literal notranslate"><span class="pre">hy</span></code> supplied, returns the exact cell-averaged flux so the total
+deposited power equals <code class="docutils literal notranslate"><span class="pre">A·P</span></code> independent of beam position; otherwise
+point-samples the shape at the cell centres.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.laser.build_laser_profile">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.core.laser.</span></span><span class="sig-name descname"><span class="pre">build_laser_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell_integrated</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.laser.build_laser_profile" title="Link to this definition"></a></dt>
+<dd><p>Resolve a profile name to a <a class="reference internal" href="#spectral_galerkin_heat.core.laser.LaserProfile" title="spectral_galerkin_heat.core.laser.LaserProfile"><code class="xref py py-class docutils literal notranslate"><span class="pre">LaserProfile</span></code></a>. <code class="docutils literal notranslate"><span class="pre">order</span></code> is used only
+for <code class="docutils literal notranslate"><span class="pre">&quot;super_gaussian&quot;</span></code>; raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> on an unknown name.</p>
+<p><code class="docutils literal notranslate"><span class="pre">cell_integrated</span></code> enables exact analytic cell-averaging of the Gaussian
+flux (see <a class="reference internal" href="#spectral_galerkin_heat.core.laser.gaussian_cell_integrated_flux" title="spectral_galerkin_heat.core.laser.gaussian_cell_integrated_flux"><code class="xref py py-func docutils literal notranslate"><span class="pre">gaussian_cell_integrated_flux()</span></code></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>order</strong> (<em>float</em>)</p></li>
+<li><p><strong>cell_integrated</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#spectral_galerkin_heat.core.laser.LaserProfile" title="spectral_galerkin_heat.core.laser.LaserProfile">LaserProfile</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.laser.LaserState">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.core.laser.</span></span><span class="sig-name descname"><span class="pre">LaserState</span></span><a class="headerlink" href="#spectral_galerkin_heat.core.laser.LaserState" title="Link to this definition"></a></dt>
+<dd><p>Immutable snapshot of the laser at one time point.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>y</strong> (<em>x</em><em>,</em>) – Laser position in metres (within the domain <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">L]</span></code>).</p></li>
+<li><p><strong>power</strong> (<em>float</em>) – Laser power in watts.</p></li>
+<li><p><strong>is_on</strong> (<em>bool</em>) – True while the laser is emitting.</p></li>
+<li><p><strong>v</strong> (<em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em><em>, </em><em>optional</em>) – Velocity <code class="docutils literal notranslate"><span class="pre">(vx,</span> <span class="pre">vy)</span></code> in m/s, by default <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0)</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.laser.LaserPath">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.core.laser.</span></span><span class="sig-name descname"><span class="pre">LaserPath</span></span><a class="headerlink" href="#spectral_galerkin_heat.core.laser.LaserPath" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">abc.ABC</span></code></p>
+<p>Abstract laser trajectory: position and power as a function of time.</p>
+<p>Implementations return a <a class="reference internal" href="#spectral_galerkin_heat.core.laser.LaserState" title="spectral_galerkin_heat.core.laser.LaserState"><code class="xref py py-class docutils literal notranslate"><span class="pre">LaserState</span></code></a> per time step (consistent units:
+metres, watts, m/s). Set <code class="docutils literal notranslate"><span class="pre">is_on=False</span></code> (or power 0) once the laser leaves
+the domain.</p>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">ConstantVelocityLaser</span><span class="p">(</span><span class="n">LaserPath</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">vx</span><span class="p">,</span> <span class="n">power</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">x0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">vx</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">power</span> <span class="o">=</span> <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">vx</span><span class="p">,</span> <span class="n">power</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">get_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="k">return</span> <span class="n">LaserState</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x0</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">vx</span> <span class="o">*</span> <span class="n">time</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y0</span><span class="p">,</span>
+<span class="gp">... </span>                          <span class="bp">self</span><span class="o">.</span><span class="n">power</span><span class="p">,</span> <span class="n">is_on</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">v</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vx</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.laser.LaserPath.get_state">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.laser.LaserPath.get_state" title="Link to this definition"></a></dt>
+<dd><p>Return the <a class="reference internal" href="#spectral_galerkin_heat.core.laser.LaserState" title="spectral_galerkin_heat.core.laser.LaserState"><code class="xref py py-class docutils literal notranslate"><span class="pre">LaserState</span></code></a> at <em>time</em> (called once per time step).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>time</strong> (<em>float</em>) – Current simulation time in seconds (monotonically increasing).</p></li>
+<li><p><strong>dt</strong> (<em>float</em>) – Current time-step length in seconds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#spectral_galerkin_heat.core.laser.LaserState" title="spectral_galerkin_heat.core.laser.LaserState">LaserState</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="spectral_galerkin_heat.core" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../parameters/index.html" class="btn btn-neutral float-right" title="spectral_galerkin_heat.core.parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026 Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris, Route de Saclay, Palaiseau, 91128, France.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

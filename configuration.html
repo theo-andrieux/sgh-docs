@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Configuration Guide &mdash; fastHeatSolv 0.1.0 documentation</title>
+  <title>Configuration Guide &mdash; spectral_galerkin_heat 0.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -35,7 +35,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            fastHeatSolv
+            spectral_galerkin_heat
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -54,6 +54,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#property-reference">Property Reference</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#simulation"><code class="docutils literal notranslate"><span class="pre">simulation</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#domain"><code class="docutils literal notranslate"><span class="pre">domain</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fine-mesh"><code class="docutils literal notranslate"><span class="pre">fine_mesh</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#material"><code class="docutils literal notranslate"><span class="pre">material</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#laser"><code class="docutils literal notranslate"><span class="pre">laser</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#io"><code class="docutils literal notranslate"><span class="pre">io</span></code></a></li>
@@ -82,7 +83,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">fastHeatSolv</a>
+          <a href="index.html">spectral_galerkin_heat</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -103,8 +104,9 @@
   <section class="tex2jax_ignore mathjax_ignore" id="configuration-guide">
 <h1>Configuration Guide<a class="headerlink" href="#configuration-guide" title="Link to this heading"></a></h1>
 <p>Simulations are configured with YAML files that map the physical properties and runtime
-settings. Example configurations live under <code class="docutils literal notranslate"><span class="pre">simulations/config/</span></code>; this page mirrors
-<a class="reference download internal" download="" href="_downloads/7e9b03cf6de805c6324e1d72f494ce38/standard_test.yaml"><code class="xref download docutils literal notranslate"><span class="pre">standard_test.yaml</span></code></a>.</p>
+settings. Example configurations live under <code class="docutils literal notranslate"><span class="pre">simulations/examples/</span></code>; this page mirrors
+<a class="reference download internal" download="" href="_downloads/b5f585ecaf13985996efaeeb7bbc68ae/02_single_track.yaml"><code class="xref download docutils literal notranslate"><span class="pre">02_single_track.yaml</span></code></a>. For a
+walkthrough of the examples, see <a class="reference internal" href="examples.html"><span class="doc">Examples</span></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Physical quantities are written as a <code class="docutils literal notranslate"><span class="pre">{value,</span> <span class="pre">unit}</span></code> mapping, for example:</p>
@@ -123,20 +125,63 @@ below.</p>
 <p>Declares the run and solver behavior.</p>
 <ul class="simple">
 <li><p><strong>name</strong>: Identifier tag for the run (<code class="docutils literal notranslate"><span class="pre">str</span></code>).</p></li>
-<li><p><strong>method</strong>: Solver type (<code class="docutils literal notranslate"><span class="pre">str</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;spectral&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;fem&quot;</span></code>).</p></li>
-<li><p><strong>backend</strong>: Execution device (<code class="docutils literal notranslate"><span class="pre">str</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cpu&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;gpu&quot;</span></code>).</p></li>
+<li><p><strong>backend</strong>: Execution device (<code class="docutils literal notranslate"><span class="pre">str</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cpu&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gpu&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;cpu_linear&quot;</span></code>).</p></li>
 <li><p><strong>duration</strong>: Total physical simulation time (<code class="docutils literal notranslate"><span class="pre">s</span></code>).</p></li>
 <li><p><strong>dt</strong>: Time step size (<code class="docutils literal notranslate"><span class="pre">s</span></code>).</p></li>
 <li><p><strong>update_interval</strong>: Steps between ETA prints to the terminal (<code class="docutils literal notranslate"><span class="pre">int</span></code>).</p></li>
 </ul>
+<p>The following keys control the non-linear (temperature-dependent property) solve. They are only
+needed when the material properties are given as temperature-dependent branches (see <code class="docutils literal notranslate"><span class="pre">material</span></code>
+below); with constant scalar properties they can be omitted.</p>
+<ul class="simple">
+<li><p><strong>max_picard_iter</strong>: Maximum Picard fixed-point iterations per time step (<code class="docutils literal notranslate"><span class="pre">int</span></code>). The property
+correction typically needs ~80; ~30 is too low to converge.</p></li>
+<li><p><strong>picard_omega</strong>: Picard relaxation factor (<code class="docutils literal notranslate"><span class="pre">float</span></code>); the iteration contracts at a rate of about
+<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">picard_omega</span></code>.</p></li>
+<li><p><strong>picard_tol</strong>: Relative convergence tolerance on the modes (<code class="docutils literal notranslate"><span class="pre">float</span></code>); the iteration stops once
+the relative change falls below it.</p></li>
+</ul>
 </section>
 <section id="domain">
 <h3><code class="docutils literal notranslate"><span class="pre">domain</span></code><a class="headerlink" href="#domain" title="Link to this heading"></a></h3>
-<p>Dimensions and grid resolution.</p>
+<p>Dimensions and grid resolution. Both accept a plain list or the <code class="docutils literal notranslate"><span class="pre">{value,</span> <span class="pre">unit}</span></code> mapping form
+(the list goes under <code class="docutils literal notranslate"><span class="pre">value</span></code>):</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">domain</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">size</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.003</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0025</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0005</span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># [Lx, Ly, Lz]</span>
+<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;m&quot;</span>
+<span class="w">  </span><span class="nt">mesh</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">64</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">48</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">24</span><span class="p p-Indicator">]</span><span class="w">              </span><span class="c1"># [nx, ny, nz]</span>
+<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+</pre></div>
+</div>
 <ul class="simple">
 <li><p><strong>size</strong>: Box dimensions <code class="docutils literal notranslate"><span class="pre">[Lx,</span> <span class="pre">Ly,</span> <span class="pre">Lz]</span></code> in metres.</p></li>
-<li><p><strong>mesh</strong>: Grid resolution <code class="docutils literal notranslate"><span class="pre">[nx,</span> <span class="pre">ny,</span> <span class="pre">nz]</span></code> (integers).</p></li>
+<li><p><strong>mesh</strong>: Grid resolution <code class="docutils literal notranslate"><span class="pre">[nx,</span> <span class="pre">ny,</span> <span class="pre">nz]</span></code> (integers; dimensionless).</p></li>
 </ul>
+</section>
+<section id="fine-mesh">
+<h3><code class="docutils literal notranslate"><span class="pre">fine_mesh</span></code><a class="headerlink" href="#fine-mesh" title="Link to this heading"></a></h3>
+<p>Optional; controls where the latent-heat source is evaluated (relevant only when <code class="docutils literal notranslate"><span class="pre">L_f</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>).</p>
+<ul class="simple">
+<li><p><strong>Omitted (default): grid mode.</strong> The latent-heat source is evaluated on the coarse main grid.
+This is lower-memory and faster for small/quick runs.</p></li>
+<li><p><strong>Present: box mode.</strong> A refined, laser-following sub-box resolves the sharp mushy-zone
+gradients that the coarse grid cannot. Use it on large production grids where a fine mushy
+zone matters and the melt pool is a small fraction of the domain (so the localized projection
+is cheaper than a full-grid transform).</p></li>
+</ul>
+<p>Box-mode keys:</p>
+<ul class="simple">
+<li><p><strong>refinement</strong>: Fine cells per coarse cell, per axis (<code class="docutils literal notranslate"><span class="pre">int</span></code>, default <code class="docutils literal notranslate"><span class="pre">4</span></code>). The fine spacing is
+the coarse spacing divided by this factor.</p></li>
+<li><p><strong>box_size</strong>: Extent <code class="docutils literal notranslate"><span class="pre">[Lx,</span> <span class="pre">Ly,</span> <span class="pre">Lz]</span></code> of the box in metres (default <code class="docutils literal notranslate"><span class="pre">[0.9e-3,</span> <span class="pre">0.9e-3,</span> <span class="pre">0.04e-3]</span></code>).
+The x/y extents form a window that tracks the laser; the z extent is the near-surface depth.</p></li>
+</ul>
+<p>In box mode the box must enclose the melt pool: the latent-heat source is projected onto the
+modal basis only from inside it, so any melting beyond the box (deeper than its z extent, or
+outside the x/y window) is silently dropped. The solver checks this each step and logs a warning
+once if the latent-heat source reaches a box boundary — enlarge <code class="docutils literal notranslate"><span class="pre">box_size</span></code> if you see it.</p>
 </section>
 <section id="material">
 <h3><code class="docutils literal notranslate"><span class="pre">material</span></code><a class="headerlink" href="#material" title="Link to this heading"></a></h3>
@@ -150,12 +195,28 @@ below.</p>
 <li><p><strong>T_solidus</strong>: Solidus temperature (<code class="docutils literal notranslate"><span class="pre">K</span></code>)</p></li>
 <li><p><strong>T_liquidus</strong>: Liquidus temperature (<code class="docutils literal notranslate"><span class="pre">K</span></code>)</p></li>
 <li><p><strong>T0</strong>: Initial / ambient temperature (<code class="docutils literal notranslate"><span class="pre">K</span></code>)</p></li>
-<li><p><strong>h_conv</strong>: Convective heat transfer coefficient (<code class="docutils literal notranslate"><span class="pre">W/(m2.K)</span></code>)</p></li>
+<li><p><strong>h_conv_bottom</strong>: Convective heat transfer coefficient at the bottom face z=0 (<code class="docutils literal notranslate"><span class="pre">W/(m2.K)</span></code>)</p></li>
+<li><p><strong>h_conv_top</strong>: Convective heat transfer coefficient at the laser-facing top face z=Lz (<code class="docutils literal notranslate"><span class="pre">W/(m2.K)</span></code>)</p></li>
 <li><p><strong>DeltaH_LV</strong>: Specific enthalpy of vaporization (<code class="docutils literal notranslate"><span class="pre">J/kg</span></code>)</p></li>
 <li><p><strong>R_v</strong>: Specific gas constant for vapor (<code class="docutils literal notranslate"><span class="pre">J/(kg.K)</span></code>)</p></li>
 <li><p><strong>Pa</strong>: Ambient pressure (<code class="docutils literal notranslate"><span class="pre">Pa</span></code>)</p></li>
 <li><p><strong>T_boil</strong>: Boiling temperature (<code class="docutils literal notranslate"><span class="pre">K</span></code>)</p></li>
 </ul>
+<p><strong>Temperature-dependent properties.</strong> <code class="docutils literal notranslate"><span class="pre">k</span></code>, <code class="docutils literal notranslate"><span class="pre">rho</span></code> and <code class="docutils literal notranslate"><span class="pre">Cp</span></code> may instead be given as
+temperature-dependent expressions with separate solid and liquid branches, blended by the liquid
+fraction. Each branch is a string math expression of <code class="docutils literal notranslate"><span class="pre">T</span></code> (SI units, standard Python syntax
+<code class="docutils literal notranslate"><span class="pre">**</span></code> for exponentiation, not <code class="docutils literal notranslate"><span class="pre">^</span></code>), not limited to polynomials:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">k</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">solid</span><span class="p">:</span><span class="w">  </span><span class="s">&quot;9.248</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">0.01571</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">T&quot;</span>
+<span class="w">  </span><span class="nt">liquid</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;12.41</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">0.003279</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">T&quot;</span>
+<span class="nt">Cp</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">solid</span><span class="p">:</span><span class="w">  </span><span class="s">&quot;458.98</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">0.1328</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">T&quot;</span>
+<span class="w">  </span><span class="nt">liquid</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;769.86&quot;</span><span class="w">             </span><span class="c1"># constant branch (a bare-number string)</span>
+</pre></div>
+</div>
+<p>Using this form makes the solve non-linear; set the Picard keys under <code class="docutils literal notranslate"><span class="pre">simulation</span></code>
+(<code class="docutils literal notranslate"><span class="pre">max_picard_iter</span></code>, <code class="docutils literal notranslate"><span class="pre">picard_omega</span></code>, <code class="docutils literal notranslate"><span class="pre">picard_tol</span></code>). See example
+<code class="docutils literal notranslate"><span class="pre">simulations/examples/03_nonlinear_tdep.yaml</span></code>.</p>
 </section>
 <section id="laser">
 <h3><code class="docutils literal notranslate"><span class="pre">laser</span></code><a class="headerlink" href="#laser" title="Link to this heading"></a></h3>
@@ -173,10 +234,16 @@ below.</p>
 <li><p><strong>output_interval</strong>: Steps between outputs during the run (<code class="docutils literal notranslate"><span class="pre">int</span></code>). Set the value to <code class="docutils literal notranslate"><span class="pre">null</span></code> to
 disable periodic outputs.</p></li>
 <li><p><strong>outputs</strong>: Output types saved at each interval (e.g. <code class="docutils literal notranslate"><span class="pre">full_volume</span></code>). See <a class="reference internal" href="outputs.html#output-types"><span class="std std-ref">Output Types</span></a>.</p></li>
-<li><p><strong>at_end</strong>: Output types saved once at the end (e.g. <code class="docutils literal notranslate"><span class="pre">profiles</span></code>, <code class="docutils literal notranslate"><span class="pre">cut_views</span></code>). See
+<li><p><strong>at_end</strong>: Output types saved once at the end (e.g. <code class="docutils literal notranslate"><span class="pre">profiles</span></code>, <code class="docutils literal notranslate"><span class="pre">slices</span></code>). See
 <a class="reference internal" href="outputs.html#output-types"><span class="std std-ref">Output Types</span></a>.</p></li>
 <li><p><strong>profiles_locations</strong>: Optional. <code class="docutils literal notranslate"><span class="pre">'laser'</span></code>, <code class="docutils literal notranslate"><span class="pre">'hotspot'</span></code>, or an explicit <code class="docutils literal notranslate"><span class="pre">[x,</span> <span class="pre">y]</span></code> in metres.</p></li>
-<li><p><strong>cut_views_planes</strong>: Optional. Planes for 2D cut views (<code class="docutils literal notranslate"><span class="pre">xy</span></code>, <code class="docutils literal notranslate"><span class="pre">yz</span></code>, <code class="docutils literal notranslate"><span class="pre">xz</span></code>).</p></li>
+<li><p><strong>run_tag</strong>: Optional. Suffix for the run directory <code class="docutils literal notranslate"><span class="pre">out/&lt;timestamp&gt;_&lt;run_tag&gt;/</span></code> (default <code class="docutils literal notranslate"><span class="pre">sim</span></code>).</p></li>
+<li><p><strong>output_root</strong>: Optional. Base directory for run folders (default <code class="docutils literal notranslate"><span class="pre">out</span></code>).</p></li>
+<li><p><strong>slice_planes</strong>: Optional. Planes for the 2-D slice images. A plane names its two in-plane axes
+(<code class="docutils literal notranslate"><span class="pre">xz</span></code>, <code class="docutils literal notranslate"><span class="pre">yz</span></code>, <code class="docutils literal notranslate"><span class="pre">xy</span></code>); the slice normal is the remaining axis (so <code class="docutils literal notranslate"><span class="pre">xz</span></code> → normal <code class="docutils literal notranslate"><span class="pre">y</span></code>, the
+longitudinal melt-pool section). A single letter is taken as the normal directly.</p></li>
+<li><p><strong>slice_width</strong>, <strong>slice_height</strong>: Optional. In-plane extent of the slice image in metres
+(horizontal and vertical, centred on the laser spot).</p></li>
 </ul>
 </section>
 <section id="global-dataclass-simulationcontext">
@@ -185,10 +252,10 @@ disable periodic outputs.</p></li>
 <code class="docutils literal notranslate"><span class="pre">build_solver()</span></code> and the <code class="docutils literal notranslate"><span class="pre">StandaloneHeatRunner</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fast_heat_solv.core.parameters</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">spectral_galerkin_heat.core.parameters</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">NumParams</span><span class="p">,</span> <span class="n">GeomParams</span><span class="p">,</span> <span class="n">MaterialParams</span><span class="p">,</span> <span class="n">LaserParams</span><span class="p">,</span> <span class="n">FineMeshParams</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fast_heat_solv.core.laser</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaserPath</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">spectral_galerkin_heat.core.laser</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaserPath</span>
 
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">SimulationContext</span><span class="p">:</span>
@@ -198,7 +265,6 @@ disable periodic outputs.</p></li>
     <span class="n">laser</span><span class="p">:</span> <span class="n">LaserParams</span>
     <span class="n">laser_path</span><span class="p">:</span> <span class="n">LaserPath</span>
     <span class="n">io</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>                 <span class="c1"># flat I/O config dict from YAML</span>
-    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;spectral&quot;</span>           <span class="c1"># &quot;spectral&quot; or &quot;fem&quot;</span>
     <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;cpu&quot;</span>               <span class="c1"># &quot;cpu&quot;, &quot;gpu&quot;, or &quot;cpu_linear&quot;</span>
     <span class="n">fine</span><span class="p">:</span> <span class="n">FineMeshParams</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">FineMeshParams</span><span class="p">)</span>
 </pre></div>
@@ -219,7 +285,7 @@ disable periodic outputs.</p></li>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, Laboratoire de Mécanique des Solides (LMS), École Polytechnique.</p>
+    <p>&#169; Copyright 2026 Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris, Route de Saclay, Palaiseau, 91128, France.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

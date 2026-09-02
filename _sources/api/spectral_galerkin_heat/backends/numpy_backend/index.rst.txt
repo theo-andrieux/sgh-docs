@@ -1,0 +1,30 @@
+spectral_galerkin_heat.backends.numpy_backend
+=============================================
+
+.. py:module:: spectral_galerkin_heat.backends.numpy_backend
+
+.. autoapi-nested-parse::
+
+   CPU math backend: NumPy arrays with Numba CPU kernels.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   spectral_galerkin_heat.backends.numpy_backend.NumpyBackend
+
+
+Module Contents
+---------------
+
+.. py:class:: NumpyBackend
+
+   Bases: :py:obj:`spectral_galerkin_heat.backends.base.MathBackend`
+
+
+   CPU backend: NumPy arrays and Numba CPU kernels.
+
+

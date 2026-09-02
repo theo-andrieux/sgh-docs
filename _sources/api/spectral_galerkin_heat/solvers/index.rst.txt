@@ -1,0 +1,42 @@
+spectral_galerkin_heat.solvers
+==============================
+
+.. py:module:: spectral_galerkin_heat.solvers
+
+.. autoapi-nested-parse::
+
+   Concrete solver implementations.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/spectral_galerkin_heat/solvers/base/index
+   /api/spectral_galerkin_heat/solvers/spectral/index
+   /api/spectral_galerkin_heat/solvers/spectral_cpu_linear/index
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   spectral_galerkin_heat.solvers.build_solver
+
+
+Package Contents
+----------------
+
+.. py:function:: build_solver(context)
+
+   Select and construct the spectral heat solver for *context* from its
+   ``backend``.
+
+   Backends are imported lazily to keep CuPy/Numba off the import path until
+   needed.
+
+

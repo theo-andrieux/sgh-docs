@@ -1,0 +1,316 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>spectral_galerkin_heat.core.properties &mdash; spectral_galerkin_heat 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="spectral_galerkin_heat.core.property_expr" href="../property_expr/index.html" />
+    <link rel="prev" title="spectral_galerkin_heat.core.parameters" href="../parameters/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            spectral_galerkin_heat
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../theory.html">Theory &amp; Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../validation.html">Validation &amp; Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../outputs.html">Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../status.html">Status &amp; Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../citing.html">Citing &amp; Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../ARCHITECTURE.html">Architecture &amp; Design</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">spectral_galerkin_heat</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../backends/index.html">spectral_galerkin_heat.backends</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">spectral_galerkin_heat.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../io_utils/index.html">spectral_galerkin_heat.io_utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../physics/index.html">spectral_galerkin_heat.physics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../runner/index.html">spectral_galerkin_heat.runner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../solvers/index.html">spectral_galerkin_heat.solvers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">spectral_galerkin_heat</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">spectral_galerkin_heat</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">spectral_galerkin_heat.core</a></li>
+      <li class="breadcrumb-item active">spectral_galerkin_heat.core.properties</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/api/spectral_galerkin_heat/core/properties/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-spectral_galerkin_heat.core.properties">
+<span id="spectral-galerkin-heat-core-properties"></span><h1>spectral_galerkin_heat.core.properties<a class="headerlink" href="#module-spectral_galerkin_heat.core.properties" title="Link to this heading"></a></h1>
+<p>Temperature-dependent material properties (expression branches + f_l blend).</p>
+<p>Each property <code class="docutils literal notranslate"><span class="pre">k(T)</span></code>, <code class="docutils literal notranslate"><span class="pre">rho(T)</span></code>, <code class="docutils literal notranslate"><span class="pre">c(T)</span></code> is described by a solid-branch and a
+liquid-branch expression of <code class="docutils literal notranslate"><span class="pre">T</span></code> blended pointwise by the liquid fraction <code class="docutils literal notranslate"><span class="pre">f_l(T)</span></code>
+between the solidus and liquidus temperatures:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">p</span><span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">f_l</span><span class="p">)</span> <span class="o">*</span> <span class="n">p_solid</span><span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="o">+</span> <span class="n">f_l</span> <span class="o">*</span> <span class="n">p_liquid</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This matches the reference 316L form used by the finite-element reference solver.
+The blended property is non-polynomial with slope kinks at <code class="docutils literal notranslate"><span class="pre">T_S</span></code>/<code class="docutils literal notranslate"><span class="pre">T_L</span></code>; this
+never enters the spectral scheme, because the weak-form property correction
+samples <code class="docutils literal notranslate"><span class="pre">k</span></code> and <code class="docutils literal notranslate"><span class="pre">a</span></code> but never differentiates them in <code class="docutils literal notranslate"><span class="pre">T</span></code>.</p>
+<p>A plain scalar is also accepted (both branches collapse to the constant), so
+existing constant-property configs keep working unchanged.</p>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spectral_galerkin_heat.core.properties.TempProperty" title="spectral_galerkin_heat.core.properties.TempProperty"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TempProperty</span></code></a></p></td>
+<td><p>A single temperature-dependent property with solid/liquid branch expressions.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#spectral_galerkin_heat.core.properties.MaterialModel" title="spectral_galerkin_heat.core.properties.MaterialModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MaterialModel</span></code></a></p></td>
+<td><p>Aggregate of the temperature-dependent thermophysical properties.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spectral_galerkin_heat.core.properties.liquid_fraction" title="spectral_galerkin_heat.core.properties.liquid_fraction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">liquid_fraction</span></code></a>(T, T_solidus, T_liquidus)</p></td>
+<td><p>Liquid fraction <code class="docutils literal notranslate"><span class="pre">f_l(T)</span></code> clamped to <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.properties.liquid_fraction">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.core.properties.</span></span><span class="sig-name descname"><span class="pre">liquid_fraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_solidus</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_liquidus</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.properties.liquid_fraction" title="Link to this definition"></a></dt>
+<dd><p>Liquid fraction <code class="docutils literal notranslate"><span class="pre">f_l(T)</span></code> clamped to <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">0</span></code> below the solidus, <code class="docutils literal notranslate"><span class="pre">1</span></code> above the liquidus, linear in between. When
+<code class="docutils literal notranslate"><span class="pre">T_liquidus</span> <span class="pre">&lt;=</span> <span class="pre">T_solidus</span></code> (no mushy band configured) the ramp degenerates
+to a step at <code class="docutils literal notranslate"><span class="pre">T_solidus</span></code>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.properties.TempProperty">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.core.properties.</span></span><span class="sig-name descname"><span class="pre">TempProperty</span></span><a class="headerlink" href="#spectral_galerkin_heat.core.properties.TempProperty" title="Link to this definition"></a></dt>
+<dd><p>A single temperature-dependent property with solid/liquid branch expressions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>liquid</strong> (<em>solid</em><em>,</em>) – Math expression of <code class="docutils literal notranslate"><span class="pre">T</span></code> for each phase (see
+<a class="reference internal" href="../property_expr/index.html#spectral_galerkin_heat.core.property_expr.PropertyExpr" title="spectral_galerkin_heat.core.property_expr.PropertyExpr"><code class="xref py py-class docutils literal notranslate"><span class="pre">spectral_galerkin_heat.core.property_expr.PropertyExpr</span></code></a>).</p></li>
+<li><p><strong>T_liquidus</strong> (<em>T_solidus</em><em>,</em>) – Mushy-band limits used to blend parameters via <a class="reference internal" href="#spectral_galerkin_heat.core.properties.liquid_fraction" title="spectral_galerkin_heat.core.properties.liquid_fraction"><code class="xref py py-func docutils literal notranslate"><span class="pre">liquid_fraction()</span></code></a>.</p></li>
+<li><p><strong>is_constant</strong> (<em>bool</em>) – True when both branches are the same single constant, which lets the
+solver take the constant-coefficient fast path.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.properties.TempProperty.from_config">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_solidus</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_liquidus</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.properties.TempProperty.from_config" title="Link to this definition"></a></dt>
+<dd><p>Build a <a class="reference internal" href="#spectral_galerkin_heat.core.properties.TempProperty" title="spectral_galerkin_heat.core.properties.TempProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">TempProperty</span></code></a> from a config value.</p>
+<p>Accepts:</p>
+<ul class="simple">
+<li><p>a plain number, or a <code class="docutils literal notranslate"><span class="pre">{value,</span> <span class="pre">unit}</span></code> mapping → constant property;</p></li>
+<li><p>a <code class="docutils literal notranslate"><span class="pre">{solid:</span> <span class="pre">&quot;&lt;expr</span> <span class="pre">of</span> <span class="pre">T&gt;&quot;,</span> <span class="pre">liquid:</span> <span class="pre">&quot;&lt;expr</span> <span class="pre">of</span> <span class="pre">T&gt;&quot;}</span></code> mapping → branch
+expressions (a missing branch falls back to the other).</p></li>
+</ul>
+<p>A branch mapping may also carry <code class="docutils literal notranslate"><span class="pre">reference:</span></code> (the constant k̄/ρ̄/C̄p,
+read by the material parser) and <code class="docutils literal notranslate"><span class="pre">unit:</span></code>. Both are ignored here.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>spec</strong> (<em>Any</em>)</p></li>
+<li><p><strong>T_solidus</strong> (<em>float</em>)</p></li>
+<li><p><strong>T_liquidus</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#spectral_galerkin_heat.core.properties.TempProperty" title="spectral_galerkin_heat.core.properties.TempProperty">TempProperty</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.properties.MaterialModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.core.properties.</span></span><span class="sig-name descname"><span class="pre">MaterialModel</span></span><a class="headerlink" href="#spectral_galerkin_heat.core.properties.MaterialModel" title="Link to this definition"></a></dt>
+<dd><p>Aggregate of the temperature-dependent thermophysical properties.</p>
+<p>Bundles <code class="docutils literal notranslate"><span class="pre">k(T)</span></code>, <code class="docutils literal notranslate"><span class="pre">rho(T)</span></code>, <code class="docutils literal notranslate"><span class="pre">c(T)</span></code> and the derived volumetric sensible
+heat capacity <code class="docutils literal notranslate"><span class="pre">a(T)</span> <span class="pre">=</span> <span class="pre">rho(T)</span> <span class="pre">*</span> <span class="pre">c(T)</span></code>. Used by the property-correction path
+of the spectral solver; <code class="docutils literal notranslate"><span class="pre">None</span></code> on a material with only scalar properties.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.properties.MaterialModel.a">
+<span class="sig-name descname"><span class="pre">a</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">T</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.properties.MaterialModel.a" title="Link to this definition"></a></dt>
+<dd><p>Volumetric sensible heat capacity <code class="docutils literal notranslate"><span class="pre">a(T)</span> <span class="pre">=</span> <span class="pre">rho(T)</span> <span class="pre">*</span> <span class="pre">c(T)</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.properties.MaterialModel.k_prime_a_prime">
+<span class="sig-name descname"><span class="pre">k_prime_a_prime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k_bar</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_bar</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.properties.MaterialModel.k_prime_a_prime" title="Link to this definition"></a></dt>
+<dd><p>Fluctuations <code class="docutils literal notranslate"><span class="pre">(k(T)</span> <span class="pre">-</span> <span class="pre">k_bar,</span> <span class="pre">a(T)</span> <span class="pre">-</span> <span class="pre">a_bar)</span></code> in a single fused pass.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.properties.MaterialModel.latent_heat_source">
+<span class="sig-name descname"><span class="pre">latent_heat_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_prev</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_L</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">L_f</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.properties.MaterialModel.latent_heat_source" title="Link to this definition"></a></dt>
+<dd><p>Latent-heat sink <code class="docutils literal notranslate"><span class="pre">Q</span> <span class="pre">=</span> <span class="pre">-rho(T)</span> <span class="pre">L_f</span> <span class="pre">(f_l(T)-f_l(T_prev))/dt</span></code> into <em>out</em>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.properties.MaterialModel.is_constant">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_constant</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#spectral_galerkin_heat.core.properties.MaterialModel.is_constant" title="Link to this definition"></a></dt>
+<dd><p>True when every property is a single constant (null-correction path).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.properties.MaterialModel.recommended_references">
+<span class="sig-name descname"><span class="pre">recommended_references</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">T_lo</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_hi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">512</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.properties.MaterialModel.recommended_references" title="Link to this definition"></a></dt>
+<dd><p>Recommended reference scalars over the working band <code class="docutils literal notranslate"><span class="pre">[T_lo,</span> <span class="pre">T_hi]</span></code>.</p>
+<p>The user supplies each T-dependent property’s reference constant
+explicitly, as a <code class="docutils literal notranslate"><span class="pre">reference:</span></code> key inside its config block. This helper
+only computes a recommendation for each: the midpoint of the property’s
+own extrema sampled across the range, <code class="docutils literal notranslate"><span class="pre">½(min</span> <span class="pre">p</span> <span class="pre">+</span> <span class="pre">max</span> <span class="pre">p)</span></code>. Centering every
+reference in the middle of its working range reduces the peak fluctuations
+and helps convergence.</p>
+<p>Returns the recommended <code class="docutils literal notranslate"><span class="pre">(k,</span> <span class="pre">rho,</span> <span class="pre">Cp)</span></code> references.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>T_lo</strong> (<em>float</em>)</p></li>
+<li><p><strong>T_hi</strong> (<em>float</em>)</p></li>
+<li><p><strong>n_samples</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.core.properties.MaterialModel.from_config">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mat_cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_solidus</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_liquidus</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.core.properties.MaterialModel.from_config" title="Link to this definition"></a></dt>
+<dd><p>Build a <a class="reference internal" href="#spectral_galerkin_heat.core.properties.MaterialModel" title="spectral_galerkin_heat.core.properties.MaterialModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaterialModel</span></code></a> from the <code class="docutils literal notranslate"><span class="pre">material</span></code> config section.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">None</span></code> when none of <code class="docutils literal notranslate"><span class="pre">k</span></code>, <code class="docutils literal notranslate"><span class="pre">rho</span></code>, <code class="docutils literal notranslate"><span class="pre">Cp</span></code> is given as
+solid/liquid branch expressions, i.e. the material is fully constant.
+The solver then keeps its existing constant-coefficient path.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mat_cfg</strong> (<em>dict</em>)</p></li>
+<li><p><strong>T_solidus</strong> (<em>float</em>)</p></li>
+<li><p><strong>T_liquidus</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="#spectral_galerkin_heat.core.properties.MaterialModel" title="spectral_galerkin_heat.core.properties.MaterialModel">MaterialModel</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../parameters/index.html" class="btn btn-neutral float-left" title="spectral_galerkin_heat.core.parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../property_expr/index.html" class="btn btn-neutral float-right" title="spectral_galerkin_heat.core.property_expr" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026 Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris, Route de Saclay, Palaiseau, 91128, France.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

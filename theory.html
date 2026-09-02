@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Theory &amp; Physics &mdash; fastHeatSolv 0.1.0 documentation</title>
+  <title>Theory &amp; Physics &mdash; spectral_galerkin_heat 0.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -25,7 +25,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Validation &amp; Results" href="validation.html" />
-    <link rel="prev" title="fastHeatSolv Documentation" href="index.html" /> 
+    <link rel="prev" title="spectral_galerkin_heat Documentation" href="index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -37,7 +37,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            fastHeatSolv
+            spectral_galerkin_heat
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -51,10 +51,10 @@
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Theory &amp; Physics</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#problem-governing-equation">Problem &amp; governing equation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#model-reduction">Model reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reference-medium-decomposition">Reference-medium decomposition</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#spectral-galerkin-discretisation">Spectral (Galerkin) discretisation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#time-integration">Time integration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#dimensional-reduction-why-it-s-fast">Dimensional reduction — why it’s fast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scope">Scope</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#notation-units">Notation &amp; units</a></li>
 </ul>
 </li>
@@ -81,7 +81,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">fastHeatSolv</a>
+          <a href="index.html">spectral_galerkin_heat</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -101,12 +101,15 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="theory-physics">
 <h1>Theory &amp; Physics<a class="headerlink" href="#theory-physics" title="Link to this heading"></a></h1>
-<p>fastHeatSolv solves the <strong>non-linear transient heat equation</strong> with a <em>spectral Galerkin</em>
-(SG) method. The idea is to represent the temperature field as a sum of global modes that
-satisfy the boundary conditions exactly, so that linear heat diffusion becomes a set of
-<em>decoupled</em> ordinary differential equations that can be integrated <strong>exactly and
-unconditionally stably</strong>. The non-linear sources, laser heating, evaporative cooling,
-convection and latent heat, are then handled by a fast, dimensionally-reduced projection.</p>
+<p>spectral_galerkin_heat solves the <strong>non-linear transient heat equation</strong> with a <em>semi-analytical
+spectral Galerkin</em> (SG) method. Following reference-medium methods from computational
+mechanics, the problem is split into a linear, constant-coefficient reference operator and a
+collection of non-linear forcing terms. The reference operator is represented in an eigenbasis
+whose eigenfunctions are known analytically, so the reference problem reduces to one ordinary
+differential equation per mode, integrated analytically in time.
+Everything else, including temperature-dependent properties, latent heat, and the non-linear
+surface fluxes (laser, evaporation, convection), is carried as a forcing term and resolved by a
+relaxed fixed-point iteration.</p>
 <p>This page summarises the method. For runnable examples see <a class="reference internal" href="examples.html"><span class="doc">Examples</span></a>; for the full
 derivation and validation see the accompanying article (preprint forthcoming).</p>
 <section id="problem-governing-equation">
@@ -115,49 +118,59 @@ derivation and validation see the accompanying article (preprint forthcoming).</
 equation reads</p>
 <div class="math notranslate nohighlight">
 \[
-\frac{\partial (\rho \, c_{\text{eff}} \, T)}{\partial t} = \nabla \cdot (k \nabla T),
+\rho \left[ c + \sum_j L_j \frac{\partial f_j}{\partial T} \right] \frac{\partial T}{\partial t}
+  = \nabla \cdot (\boldsymbol{K} \cdot \nabla T) + S,
 \]</div>
-<p>where <span class="math notranslate nohighlight">\(T\)</span> is temperature, <span class="math notranslate nohighlight">\(\rho = \rho(T)\)</span> the temperature-dependent mass density, and
-<span class="math notranslate nohighlight">\(k = k(T)\)</span> the temperature-dependent thermal conductivity. Phase change enters through an
-<strong>apparent heat capacity</strong> <span class="math notranslate nohighlight">\(c_{\text{eff}}\)</span> that bundles the sensible heat of each phase with
-the latent heat <span class="math notranslate nohighlight">\(L_j\)</span> released across each transition:</p>
-<div class="math notranslate nohighlight">
-\[
-c_{\text{eff}}(T) = \frac{\partial h}{\partial T}
-  = \sum_i c_i \, \chi_i(T) + \sum_j L_j \frac{\partial f_j}{\partial T},
-\]</div>
-<p>with <span class="math notranslate nohighlight">\(\chi_i\)</span> the mass fraction of phase <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(f_j(T)\)</span> the transformed fraction of the
+<p>where <span class="math notranslate nohighlight">\(T\)</span> is temperature, <span class="math notranslate nohighlight">\(\rho = \rho(T)\)</span> the temperature-dependent mass density,
+<span class="math notranslate nohighlight">\(\boldsymbol{K} = \boldsymbol{K}(T)\)</span> the (generally anisotropic) thermal conductivity tensor,
+and <span class="math notranslate nohighlight">\(c = \sum_i c_i \chi_i\)</span> the sensible heat capacity summed over the phase mass fractions
+<span class="math notranslate nohighlight">\(\chi_i\)</span>. Phase change enters through the latent heat <span class="math notranslate nohighlight">\(L_j\)</span> released across each transition,
+weighted by <span class="math notranslate nohighlight">\(\partial f_j / \partial T\)</span>, where <span class="math notranslate nohighlight">\(f_j(T)\)</span> is the transformed fraction of the
 <span class="math notranslate nohighlight">\(j\)</span>-th transition (0 below the solidus <span class="math notranslate nohighlight">\(T_{s,j}\)</span>, 1 above the liquidus <span class="math notranslate nohighlight">\(T_{e,j}\)</span>, smoothly
-varying in between).</p>
-<p>The applied heat fluxes are prescribed as <strong>non-linear Neumann boundary conditions</strong> — the
+varying in between). <span class="math notranslate nohighlight">\(S\)</span> collects any additional volumetric source.</p>
+<p>The applied heat fluxes are prescribed as <strong>non-linear Neumann boundary conditions</strong>, the
 sum of all surface contributions (laser, evaporation, convection):</p>
 <div class="math notranslate nohighlight">
 \[
--k \, \frac{\partial T}{\partial n} = \sum_{m=1}^{N} q_m(\mathbf{x}, t, T) \quad \text{on } \Gamma .
+-(\boldsymbol{K} \cdot \nabla T) \cdot \boldsymbol{n} = \sum_{s=1}^{N_s} q_s(t, T)
+  \quad \text{on } \partial\Omega .
 \]</div>
 </section>
-<section id="model-reduction">
-<h2>Model reduction<a class="headerlink" href="#model-reduction" title="Link to this heading"></a></h2>
-<p>Two simplifications make the spectral treatment possible while preserving the physics that
-matter for melt-pool prediction:</p>
-<ul class="simple">
-<li><p><strong>Constant thermophysical properties.</strong> <span class="math notranslate nohighlight">\(\rho\)</span>, <span class="math notranslate nohighlight">\(k\)</span> and the sensible <span class="math notranslate nohighlight">\(c\)</span> are taken as
-temperature-independent. This deliberately isolates the dominant non-linearity — the
-<em>latent-heat stiffness</em> — which prior work identifies as the main source of error in
-melt-pool geometry and cooling rates.</p></li>
-<li><p><strong>Zeroth-order (volume-averaged) properties.</strong> Each spatially varying coefficient is
-replaced by its <em>zeroth-order term</em> — its volume average — discarding the fluctuation about
-it. This gives the constants <span class="math notranslate nohighlight">\(\bar{c}\)</span>, <span class="math notranslate nohighlight">\(\bar{k}\)</span>, <span class="math notranslate nohighlight">\(\bar{\rho}\)</span> for the sensible capacity,
-conductivity and density, valid because the phase-changing melt pool occupies a small
-fraction of the domain: the fluctuations are confined to that small region, so away from it
-each property is dominated by its (effectively constant) solid-phase value. The latent heat
-is <em>not</em> averaged away — it is retained as a localized volumetric source.</p></li>
-</ul>
-<p>The simplified equation is then</p>
+<section id="reference-medium-decomposition">
+<h2>Reference-medium decomposition<a class="headerlink" href="#reference-medium-decomposition" title="Link to this heading"></a></h2>
+<p>The spectral treatment rests on a <em>reference-medium</em> splitting, standard in reference-medium
+methods for heterogeneous mechanics. Each temperature-dependent property is written as a
+constant reference value plus a fluctuation about it:</p>
 <div class="math notranslate nohighlight">
 \[
-\bar{\rho} \, c_{\text{eff}}(T) \, \frac{\partial T}{\partial t} = \bar{k} \, \Delta T .
+\rho(T) = \bar{\rho} + \tilde{\rho}(T), \qquad
+c(T) = \bar{c} + \tilde{c}(T), \qquad
+\boldsymbol{K}(T) = \bar{k}\,\mathbb{I} + \tilde{\boldsymbol{K}}(T).
 \]</div>
+<p>This defines a <strong>linear, isotropic, constant-coefficient reference operator</strong>
+<span class="math notranslate nohighlight">\(\mathcal{L} = \bar{\rho}\bar{c}\,\partial_t - \bar{k}\nabla^2\)</span> whose eigensystem depends only
+on the geometry and the (homogeneous Neumann) boundaries. The heat equation is then rewritten
+<em>exactly</em> as this reference operator acting on <span class="math notranslate nohighlight">\(T\)</span> equal to a bulk forcing <span class="math notranslate nohighlight">\(R(T)\)</span>, with a
+matching surface relation:</p>
+<div class="math notranslate nohighlight">
+\[
+R(T) = \nabla \cdot (\tilde{\boldsymbol{K}} \cdot \nabla T)
+  - \rho \sum_j L_j \frac{\partial f_j}{\partial T}\,\dot{T}
+  - \left( \bar{\rho}\,\tilde{c} + \tilde{\rho}\,\bar{c} + \tilde{\rho}\,\tilde{c} \right)\dot{T}
+  + S,
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+R_s(T) = \sum_{s=1}^{N_s} q_s + (\tilde{\boldsymbol{K}} \cdot \nabla T) \cdot \boldsymbol{n}.
+\]</div>
+<p>The property fluctuations <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{K}}\)</span>, <span class="math notranslate nohighlight">\(\tilde{\rho}\)</span>,
+<span class="math notranslate nohighlight">\(\tilde{c}\)</span>, the latent heat, and the boundary fluxes are all carried in <span class="math notranslate nohighlight">\(R\)</span> and <span class="math notranslate nohighlight">\(R_s\)</span>. The
+reference constants <span class="math notranslate nohighlight">\(\bar{\rho}, \bar{c}, \bar{k}\)</span> only set the operator that is integrated
+analytically; the fixed-point iteration that resolves the boundary and latent-heat
+non-linearities resolves the property fluctuation at the same time, so at convergence the
+<strong>full variable-coefficient (temperature-dependent) solution</strong> is recovered. In the code this
+fluctuation term is the <em>property correction</em>, applied whenever <code class="docutils literal notranslate"><span class="pre">k</span></code>, <code class="docutils literal notranslate"><span class="pre">rho</span></code> or <code class="docutils literal notranslate"><span class="pre">Cp</span></code> are given as
+temperature-dependent branches (see <a class="reference internal" href="examples.html"><span class="doc">Examples</span></a>, example 3).</p>
 </section>
 <section id="spectral-galerkin-discretisation">
 <h2>Spectral (Galerkin) discretisation<a class="headerlink" href="#spectral-galerkin-discretisation" title="Link to this heading"></a></h2>
@@ -170,30 +183,35 @@ solutions are <strong>cosines</strong>. The orthonormal 3-D eigenbasis is</p>
   \cos\!\left(\tfrac{m\pi x}{L_x}\right)
   \cos\!\left(\tfrac{n\pi y}{L_y}\right)
   \cos\!\left(\tfrac{p\pi z}{L_z}\right),
-\qquad
-C_m = \sqrt{\tfrac{2 - \delta_{m0}}{L_x}},
 \]</div>
-<p>with eigenvalues <span class="math notranslate nohighlight">\(\lambda_{mnp} = (\tfrac{m\pi}{L_x})^2 + (\tfrac{n\pi}{L_y})^2 + (\tfrac{p\pi}{L_z})^2\)</span>.
+<p>with normalisation <span class="math notranslate nohighlight">\(C_m = \sqrt{\tfrac{2 - \delta_{m0}}{L_x}}\)</span> (and likewise for <span class="math notranslate nohighlight">\(C_n\)</span>, <span class="math notranslate nohighlight">\(C_p\)</span>) and
+eigenvalues <span class="math notranslate nohighlight">\(\lambda_{mnp} = (\tfrac{m\pi}{L_x})^2 + (\tfrac{n\pi}{L_y})^2 + (\tfrac{p\pi}{L_z})^2\)</span>.
 The temperature is expanded over these modes,</p>
 <div class="math notranslate nohighlight">
 \[
 T(\mathbf{x}, t) \approx \sum_{m,n,p} \Theta_{mnp}(t)\, \Phi_{mnp}(\mathbf{x}),
 \]</div>
-<p>and the governing equation is projected onto each <span class="math notranslate nohighlight">\(\Phi_{mnp}\)</span> (the Galerkin step). Using
-orthonormality and Green’s identity, diffusion reduces to <span class="math notranslate nohighlight">\(-\bar{k}\lambda_{mnp}\Theta_{mnp}\)</span> and
-every source — boundary fluxes and the latent-heat volumetric term — collapses into a single
-<strong>modal forcing</strong> <span class="math notranslate nohighlight">\(F_{mnp}(t)\)</span>. The PDE becomes a <em>decoupled</em> ODE per mode:</p>
+<p>and the reference operator is projected onto each <span class="math notranslate nohighlight">\(\Phi_{mnp}\)</span> (the Galerkin step). Using
+orthonormality and Green’s identity, the reference diffusion reduces to
+<span class="math notranslate nohighlight">\(-\bar{k}\lambda_{mnp}\Theta_{mnp}\)</span>, and every forcing contribution (the boundary fluxes, the
+latent-heat volumetric term, and the property-fluctuation terms of <span class="math notranslate nohighlight">\(R\)</span> and <span class="math notranslate nohighlight">\(R_s\)</span>) collapses
+into a single <strong>modal forcing</strong> <span class="math notranslate nohighlight">\(F_{mnp}(t)\)</span>. The PDE becomes a system of <strong>modal ODEs</strong> in time,
+one per mode:</p>
 <div class="math notranslate nohighlight">
 \[
 \bar{\rho} \bar{c} \, \dot{\Theta}_{mnp}(t) + \bar{k} \lambda_{mnp}\, \Theta_{mnp}(t) = F_{mnp}(t).
 \]</div>
+<p>The left-hand side carries no mode-to-mode coupling because the isotropic reference operator has no
+cross-derivative terms; the modes are still tied together through <span class="math notranslate nohighlight">\(F_{mnp}(t)\)</span>, which is evaluated
+from the full temperature field and therefore depends on every mode. What the eigenbasis buys is a
+reference operator that is diagonal, not a set of independent scalar problems.</p>
 <p>Because the non-linear fluxes must be evaluated in physical space and projected back, the
-solver alternates between physical and spectral space — a <strong>pseudo-spectral</strong> strategy.</p>
+solver alternates between physical and spectral space: a <strong>pseudo-spectral</strong> strategy.</p>
 </section>
 <section id="time-integration">
 <h2>Time integration<a class="headerlink" href="#time-integration" title="Link to this heading"></a></h2>
-<p>The modal system is stiff (through diffusion) but linear in <span class="math notranslate nohighlight">\(\Theta_{mnp}\)</span>. Defining the
-decay rate <span class="math notranslate nohighlight">\(\gamma_{mnp} = \bar{k}\lambda_{mnp}/(\bar{\rho}\bar{c})\)</span> and freezing the forcing over a step
+<p>The modal system is stiff but linear in <span class="math notranslate nohighlight">\(\Theta_{mnp}\)</span>. Defining the
+decay rate <span class="math notranslate nohighlight">\(\mu_{mnp} = \bar{k}\lambda_{mnp}/(\bar{\rho}\bar{c})\)</span> and freezing the forcing over a step
 <span class="math notranslate nohighlight">\(\Delta t\)</span>, the linear part is integrated <strong>exactly</strong> with a first-order exponential
 time-differencing (ETD1) update:</p>
 <div class="math notranslate nohighlight">
@@ -201,53 +219,37 @@ time-differencing (ETD1) update:</p>
 \Theta_{mnp}(t + \Delta t) = E_{mnp}\, \Theta_{mnp}(t) + Q_{mnp}\, F_{mnp}(t),
 \]</div>
 <div class="math notranslate nohighlight">
-\[
-E_{mnp} = e^{-\gamma_{mnp}\Delta t},
+\[\begin{split}
+E_{mnp} = e^{-\mu_{mnp}\Delta t},
 \qquad
-Q_{mnp} = \frac{1 - e^{-\gamma_{mnp}\Delta t}}{\gamma_{mnp}\, \bar{\rho} \bar{c}} .
-\]</div>
-<p>The propagators <span class="math notranslate nohighlight">\(E_{mnp}\)</span> and <span class="math notranslate nohighlight">\(Q_{mnp}\)</span> are <strong>precomputed once</strong>, so the time step reduces to
-an element-wise array multiply in spectral space — and is unconditionally stable regardless
-of <span class="math notranslate nohighlight">\(\Delta t\)</span>. The scheme extends to higher order (ETD2, ETD-RK4) at no structural cost. The
-non-linear fluxes within each step are resolved by a relaxed fixed-point iteration to a
-tolerance <span class="math notranslate nohighlight">\(\epsilon\)</span>.</p>
+Q_{mnp} =
+\begin{cases}
+\dfrac{1 - e^{-\mu_{mnp}\Delta t}}{\mu_{mnp}\, \bar{\rho} \bar{c}}, &amp; \mu_{mnp} \neq 0, \\[2ex]
+\dfrac{\Delta t}{\bar{\rho} \bar{c}}, &amp; \mu_{mnp} = 0 .
+\end{cases}
+\end{split}\]</div>
+<p>The second branch is the <span class="math notranslate nohighlight">\(\mu_{mnp} \to 0\)</span> limit of the first and applies to the mean mode
+<span class="math notranslate nohighlight">\((0,0,0)\)</span>, which does not decay and simply accumulates its forcing.</p>
+<p>The propagators <span class="math notranslate nohighlight">\(E_{mnp}\)</span> and <span class="math notranslate nohighlight">\(Q_{mnp}\)</span> are <strong>precomputed once</strong>, so advancing the linear part
+reduces to an element-wise array multiply in spectral space. Since <span class="math notranslate nohighlight">\(E_{mnp} = e^{-\mu_{mnp}\Delta t}\)</span>
+never exceeds 1, this part introduces no step-size limit of its own.</p>
+<p>The non-linear forcing within each step is resolved by a Picard fixed-point iteration: each pass
+reconstructs <span class="math notranslate nohighlight">\(T\)</span>, re-evaluates <span class="math notranslate nohighlight">\(F_{mnp}\)</span>, and blends the new modal iterate with the previous
+one through a relaxation factor <span class="math notranslate nohighlight">\(\omega \in (0,1]\)</span> (config key <code class="docutils literal notranslate"><span class="pre">picard_omega</span></code>) until the
+relative change of the modes falls below a tolerance <span class="math notranslate nohighlight">\(\epsilon\)</span> (<code class="docutils literal notranslate"><span class="pre">picard_tol</span></code>). The step size is
+set by this iteration rather than by the linear part: lagging the forcing across a step imposes a
+convergence restriction that tightens as the non-linearity strengthens, and the Picard iteration
+converges linearly, so strongly temperature-dependent regimes need more iterations or a smaller
+<span class="math notranslate nohighlight">\(\Delta t\)</span>.</p>
 </section>
-<section id="dimensional-reduction-why-it-s-fast">
-<h2>Dimensional reduction — why it’s fast<a class="headerlink" href="#dimensional-reduction-why-it-s-fast" title="Link to this heading"></a></h2>
-<p>Naively, evaluating the non-linear sources would need a full 3-D transform every iteration,
-costing <span class="math notranslate nohighlight">\(\mathcal{O}(N_{\text{vol}}\log N_{\text{vol}})\)</span> with <span class="math notranslate nohighlight">\(N_{\text{vol}} = N_x N_y N_z\)</span>.
-fastHeatSolv avoids this by exploiting the separability of the basis and the <em>locality</em> of
-the physics:</p>
-<ul class="simple">
-<li><p><strong>Surface fluxes → 2-D transform.</strong> The vertical factor of <span class="math notranslate nohighlight">\(\Phi_{mnp}\)</span> evaluates to a
-scalar at the boundary, so a surface-flux projection factorizes into a <strong>2-D DCT</strong> over the
-boundary plus a multiply by the out-of-plane mode. Cost drops to
-<span class="math notranslate nohighlight">\(\mathcal{O}(N_{\text{surf}}\log N_{\text{surf}})\)</span> with <span class="math notranslate nohighlight">\(N_{\text{surf}} = N_x N_y\)</span>.</p></li>
-<li><p><strong>Latent heat → localized tensor contraction.</strong> The latent-heat source is non-zero only in
-the small melt-pool region <span class="math notranslate nohighlight">\(\Omega_{\text{active}}\)</span>. Its projection is computed by a direct
-contraction over those <span class="math notranslate nohighlight">\(M \ll N_{\text{vol}}\)</span> points against precomputed 1-D eigenfunction
-values, costing <span class="math notranslate nohighlight">\(\mathcal{O}(M \cdot N_{\text{modes}})\)</span>.</p></li>
-</ul>
-<p>By confining the dominant work to a surface and a small active sub-volume, the solver reaches
-finite-element accuracy at a fraction of the cost — the bridge to the measured speedups
-reported on the Validation page.</p>
-<div class="warning admonition">
-<p class="admonition-title">Assumptions &amp; limitations</p>
-<ul class="simple">
-<li><p><strong>Domain:</strong> cuboid only — the cosine eigenbasis requires boundaries aligned with the
-Cartesian axes. (Other boundary types, e.g. Dirichlet → sine basis, are supported by the
-framework but not used here.)</p></li>
-<li><p><strong>Properties:</strong> density, conductivity and sensible heat are reduced to constants — their
-volume-averaged (zeroth-order) values <span class="math notranslate nohighlight">\(\bar{\rho}\)</span>, <span class="math notranslate nohighlight">\(\bar{k}\)</span>, <span class="math notranslate nohighlight">\(\bar{c}\)</span> — which keeps their
-bulk effect but discards the temperature and spatial variation about the average. This holds
-while the melt pool stays a small fraction of the domain. Only the latent heat is kept as a
-non-linear source.</p></li>
-<li><p><strong>Captures:</strong> transient conduction, latent heat of fusion, non-linear surface fluxes
-(laser, evaporation, convection), finite-domain boundary effects.</p></li>
-<li><p><strong>Does not capture:</strong> fluid flow / Marangoni convection, vapour recoil mechanics, or the
-in-domain variation of <span class="math notranslate nohighlight">\(k\)</span> and <span class="math notranslate nohighlight">\(\rho\)</span> about their averaged values.</p></li>
-</ul>
-</div>
+<section id="scope">
+<h2>Scope<a class="headerlink" href="#scope" title="Link to this heading"></a></h2>
+<p>The formulation is posed on a fixed cuboid with Neumann boundary conditions; the same derivation
+carries over to cylindrical and spherical domains and to Dirichlet or Robin conditions, but those
+are not implemented here. The domain does not evolve, so material addition during a build is out
+of scope. The model resolves heat transfer only: melt-pool dynamics such as convection, Marangoni
+flow, recoil pressure and keyhole formation would require solving the flow problem alongside it
+and are not represented.</p>
 </section>
 <section id="notation-units">
 <h2>Notation &amp; units<a class="headerlink" href="#notation-units" title="Link to this heading"></a></h2>
@@ -263,92 +265,102 @@ in-domain variation of <span class="math notranslate nohighlight">\(k\)</span> a
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(T\)</span></p></td>
 <td><p>Temperature</p></td>
 <td><p>K</p></td>
-<td><p>—</p></td>
+<td><p>-</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\bar{\rho}\)</span></p></td>
-<td><p>(Volume-averaged) density</p></td>
+<td><p>Reference density</p></td>
 <td><p>kg·m⁻³</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">material.rho</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\bar{k}\)</span></p></td>
-<td><p>(Volume-averaged) thermal conductivity</p></td>
+<td><p>Reference thermal conductivity</p></td>
 <td><p>W·m⁻¹·K⁻¹</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">material.k</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\bar{c}\)</span></p></td>
-<td><p>(Volume-averaged) sensible heat capacity</p></td>
+<td><p>Reference sensible heat capacity</p></td>
 <td><p>J·kg⁻¹·K⁻¹</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">material.Cp</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(L_j\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\tilde{\rho},\tilde{c},\tilde{\boldsymbol{K}}\)</span></p></td>
+<td><p>Property fluctuations about the reference</p></td>
+<td><p>(as above)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(L_j\)</span></p></td>
 <td><p>Latent heat of fusion</p></td>
 <td><p>J·kg⁻¹</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">material.L_f</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(T_{s,j},\,T_{e,j}\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(T_{s,j},\,T_{e,j}\)</span></p></td>
 <td><p>Solidus / liquidus temperatures</p></td>
 <td><p>K</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">material.T_solidus</span></code>, <code class="docutils literal notranslate"><span class="pre">material.T_liquidus</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(h\)</span></p></td>
-<td><p>Specific enthalpy</p></td>
-<td><p>J·kg⁻¹</p></td>
-<td><p>—</p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(f_j\)</span></p></td>
+<td><p>Transformed (liquid) fraction</p></td>
+<td><p>-</p></td>
+<td><p>-</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(c_{\text{eff}}\)</span></p></td>
-<td><p>Apparent (effective) heat capacity</p></td>
-<td><p>J·kg⁻¹·K⁻¹</p></td>
-<td><p>—</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(q_m\)</span></p></td>
-<td><p>Boundary heat flux (<span class="math notranslate nohighlight">\(m\)</span>-th contribution)</p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(q_s\)</span></p></td>
+<td><p>Boundary heat flux (<span class="math notranslate nohighlight">\(s\)</span>-th contribution)</p></td>
 <td><p>W·m⁻²</p></td>
-<td><p>—</p></td>
+<td><p>-</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(L_x,L_y,L_z\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(R,R_s\)</span></p></td>
+<td><p>Bulk / surface forcing</p></td>
+<td><p>-</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(L_x,L_y,L_z\)</span></p></td>
 <td><p>Domain dimensions</p></td>
 <td><p>m</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">domain.size</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(N_x,N_y,N_z\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(N_x,N_y,N_z\)</span></p></td>
 <td><p>Grid resolution / number of modes per axis</p></td>
-<td><p>—</p></td>
+<td><p>-</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">domain.mesh</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\Phi_{mnp}\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\Phi_{mnp}\)</span></p></td>
 <td><p>Spatial eigenmode</p></td>
-<td><p>—</p></td>
-<td><p>—</p></td>
+<td><p>-</p></td>
+<td><p>-</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\lambda_{mnp}\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\lambda_{mnp}\)</span></p></td>
 <td><p>Laplacian eigenvalue</p></td>
 <td><p>m⁻²</p></td>
-<td><p>—</p></td>
+<td><p>-</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\Theta_{mnp}\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\Theta_{mnp}\)</span></p></td>
 <td><p>Modal temperature coefficient</p></td>
 <td><p>K·m³ᐟ²</p></td>
-<td><p>—</p></td>
+<td><p>-</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(F_{mnp}\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(F_{mnp}\)</span></p></td>
 <td><p>Modal forcing (projected sources)</p></td>
-<td><p>—</p></td>
-<td><p>—</p></td>
+<td><p>-</p></td>
+<td><p>-</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\Delta t\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\Delta t\)</span></p></td>
 <td><p>Time step</p></td>
 <td><p>s</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">simulation.dt</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\gamma_{mnp}\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\mu_{mnp}\)</span></p></td>
 <td><p>Modal decay rate</p></td>
 <td><p>s⁻¹</p></td>
-<td><p>—</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\omega\)</span></p></td>
+<td><p>Picard relaxation factor</p></td>
+<td><p>-</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">picard_omega</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\epsilon\)</span></p></td>
 <td><p>Fixed-point tolerance</p></td>
-<td><p>—</p></td>
-<td><p>—</p></td>
+<td><p>-</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">picard_tol</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -359,14 +371,14 @@ in-domain variation of <span class="math notranslate nohighlight">\(k\)</span> a
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="index.html" class="btn btn-neutral float-left" title="fastHeatSolv Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="index.html" class="btn btn-neutral float-left" title="spectral_galerkin_heat Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="validation.html" class="btn btn-neutral float-right" title="Validation &amp; Results" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, Laboratoire de Mécanique des Solides (LMS), École Polytechnique.</p>
+    <p>&#169; Copyright 2026 Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris, Route de Saclay, Palaiseau, 91128, France.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

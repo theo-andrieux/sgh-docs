@@ -1,0 +1,61 @@
+spectral_galerkin_heat
+======================
+
+.. py:module:: spectral_galerkin_heat
+
+.. autoapi-nested-parse::
+
+   spectral_galerkin_heat: spectral heat solver for additive manufacturing.
+
+   Copyright 2026 Laboratoire de Mécanique des Solides (LMS),
+   École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris,
+   Route de Saclay, Palaiseau, 91128, France.
+
+   Author: Théo Andrieux, Jules Dichamp, Manas V. Upadhyay
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+   This package provides a fast, spectrally-accurate heat equation solver
+   optimized for additive manufacturing (3D printing) simulations. It supports
+   both CPU and GPU backends and handles complex physical phenomena including
+   phase change and evaporation.
+
+   **Public API:**
+
+   - **Core interfaces**: :class:`~spectral_galerkin_heat.core.parameters.SimulationContext`,
+     :class:`~spectral_galerkin_heat.core.laser.LaserPath`, :class:`~spectral_galerkin_heat.core.laser.LaserState`
+   - **Backends**: :class:`~spectral_galerkin_heat.backends.MathBackend`,
+     :func:`~spectral_galerkin_heat.backends.get_backend`,
+     :func:`~spectral_galerkin_heat.backends.register_backend`
+   - **Solvers**: :class:`~spectral_galerkin_heat.solvers.HeatSolver`,
+     :class:`~spectral_galerkin_heat.solvers.spectral.SpectralSolver`
+   - **I/O**: :class:`~spectral_galerkin_heat.io_utils.LocalFSIOManager`,
+     :func:`~spectral_galerkin_heat.io_utils.load_xdmf`, :func:`~spectral_galerkin_heat.io_utils.write_structured_fields`
+   - **Runner**: :class:`~spectral_galerkin_heat.runner.StandaloneHeatRunner`
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/spectral_galerkin_heat/backends/index
+   /api/spectral_galerkin_heat/core/index
+   /api/spectral_galerkin_heat/io_utils/index
+   /api/spectral_galerkin_heat/physics/index
+   /api/spectral_galerkin_heat/runner/index
+   /api/spectral_galerkin_heat/solvers/index
+
+
