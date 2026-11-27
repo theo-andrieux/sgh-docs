@@ -53,6 +53,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../configuration.html">Configuration Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../outputs.html">Output Types</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../paper.html">Reproducing Results from the Paper</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">About:</span></p>
 <ul>
@@ -163,6 +164,10 @@ by default 1e-3.</p></li>
 uses the solver default. Set via <code class="docutils literal notranslate"><span class="pre">simulation.picard_tol</span></code>.</p></li>
 <li><p><strong>picard_omega</strong> (<em>float</em><em>, </em><em>optional</em>) – Under-relaxation (mixing) factor for the Picard loop. <code class="docutils literal notranslate"><span class="pre">None</span></code> (default)
 uses the solver default. Set via <code class="docutils literal notranslate"><span class="pre">simulation.picard_omega</span></code>.</p></li>
+<li><p><strong>threads</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Number of CPU threads for the Numba kernels, the DCTs and BLAS, by
+default 1. <code class="docutils literal notranslate"><span class="pre">None</span></code> uses every core. Set via
+<code class="docutils literal notranslate"><span class="pre">simulation.threads</span></code> (an integer, or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> for every core); see
+<a class="reference internal" href="../threads/index.html#module-spectral_galerkin_heat.core.threads" title="spectral_galerkin_heat.core.threads"><code class="xref py py-mod docutils literal notranslate"><span class="pre">spectral_galerkin_heat.core.threads</span></code></a>.</p></li>
 </ul>
 </dd>
 </dl>
@@ -309,7 +314,7 @@ to resolve the sharp mushy-zone gradients the coarse spectral grid cannot.</p>
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>refinement</strong> (<em>int</em>) – Per-axis cell-refinement factor of the fine mesh relative to the global
-spectral grid (fine spacing <code class="docutils literal notranslate"><span class="pre">=</span> <span class="pre">geom.d</span> <span class="pre">/</span> <span class="pre">refinement</span></code>), by default 4.</p></li>
+spectral grid (fine spacing <code class="docutils literal notranslate"><span class="pre">=</span> <span class="pre">geom.d</span> <span class="pre">/</span> <span class="pre">refinement</span></code>), by default 1.</p></li>
 <li><p><strong>box_size</strong> (<a class="reference internal" href="../vector/index.html#spectral_galerkin_heat.core.vector.Vec3" title="spectral_galerkin_heat.core.vector.Vec3"><em>Vec3</em></a>) – Extent of the refined, laser-following sub-box in metres <code class="docutils literal notranslate"><span class="pre">(Lx_box,</span> <span class="pre">Ly_box,</span> <span class="pre">Lz_box)</span></code>: the
 x/y extents span the laser footprint, the z extent is the near-surface
 depth. By default <code class="docutils literal notranslate"><span class="pre">Vec3(0.9e-3,</span> <span class="pre">0.9e-3,</span> <span class="pre">0.04e-3)</span></code>.</p></li>

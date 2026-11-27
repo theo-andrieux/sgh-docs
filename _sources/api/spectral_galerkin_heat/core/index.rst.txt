@@ -19,6 +19,7 @@ Submodules
    /api/spectral_galerkin_heat/core/parameters/index
    /api/spectral_galerkin_heat/core/properties/index
    /api/spectral_galerkin_heat/core/property_expr/index
+   /api/spectral_galerkin_heat/core/threads/index
    /api/spectral_galerkin_heat/core/vector/index
 
 

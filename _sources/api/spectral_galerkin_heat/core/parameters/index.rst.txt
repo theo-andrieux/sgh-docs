@@ -58,8 +58,13 @@ Module Contents
    :vartype picard_tol: float, optional
    :ivar picard_omega: Under-relaxation (mixing) factor for the Picard loop. ``None`` (default)
                        uses the solver default. Set via ``simulation.picard_omega``.
-
    :vartype picard_omega: float, optional
+   :ivar threads: Number of CPU threads for the Numba kernels, the DCTs and BLAS, by
+                  default 1. ``None`` uses every core. Set via
+                  ``simulation.threads`` (an integer, or ``"all"`` for every core); see
+                  :mod:`spectral_galerkin_heat.core.threads`.
+
+   :vartype threads: int or None, optional
 
 
 .. py:class:: MaterialParams
@@ -207,7 +212,7 @@ Module Contents
    to resolve the sharp mushy-zone gradients the coarse spectral grid cannot.
 
    :ivar refinement: Per-axis cell-refinement factor of the fine mesh relative to the global
-                     spectral grid (fine spacing ``= geom.d / refinement``), by default 4.
+                     spectral grid (fine spacing ``= geom.d / refinement``), by default 1.
    :vartype refinement: int
    :ivar box_size: Extent of the refined, laser-following sub-box in metres ``(Lx_box, Ly_box, Lz_box)``: the
                    x/y extents span the laser footprint, the z extent is the near-surface

@@ -1,0 +1,41 @@
+spectral_galerkin_heat.core.threads
+===================================
+
+.. py:module:: spectral_galerkin_heat.core.threads
+
+.. autoapi-nested-parse::
+
+   CPU thread control for the solver's three parallel libraries.
+
+   The same thread count applies to:
+
+   * Numba (``prange`` kernels), via :func:`numba.set_num_threads`;
+   * scipy.fft (the DCTs), whose calls pass ``workers=numba.get_num_threads()``;
+   * BLAS (behind ``numpy.einsum``/``tensordot``), via threadpoolctl.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   spectral_galerkin_heat.core.threads.configure_threads
+
+
+Module Contents
+---------------
+
+.. py:function:: configure_threads(threads = 1)
+
+   Set the number of CPU threads used by Numba, the DCTs and BLAS.
+
+   :param threads: Number of threads, by default 1 so that a run never takes over a
+                   shared machine by accident. ``None`` uses every thread Numba was
+                   started with (all cores unless ``NUMBA_NUM_THREADS`` says otherwise).
+   :type threads: int or None
+
+   :returns: The number of threads in use.
+   :rtype: int
+
+

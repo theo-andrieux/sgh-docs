@@ -486,6 +486,7 @@ window.runMermaid = runMermaid;</script>
 <li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="outputs.html">Output Types</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="paper.html">Reproducing Results from the Paper</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">About:</span></p>
 <ul>
@@ -600,11 +601,13 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="api/spectral_galerkin_heat/io_utils/compute_L2_error/index.html#spectral_galerkin_heat.io_utils.compute_L2_error.compute_L2_structured">compute_L2_structured() (in module spectral_galerkin_heat.io_utils.compute_L2_error)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/spectral_galerkin_heat/io_utils/compute_L2_error/index.html#spectral_galerkin_heat.io_utils.compute_L2_error.compute_L2_unstructured">compute_L2_unstructured() (in module spectral_galerkin_heat.io_utils.compute_L2_error)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/spectral_galerkin_heat/physics/spectral_ops/index.html#spectral_galerkin_heat.physics.spectral_ops.compute_latent_heat_source">compute_latent_heat_source() (in module spectral_galerkin_heat.physics.spectral_ops)</a>
+</li>
+      <li><a href="api/spectral_galerkin_heat/core/threads/index.html#spectral_galerkin_heat.core.threads.configure_threads">configure_threads() (in module spectral_galerkin_heat.core.threads)</a>
 </li>
       <li><a href="api/spectral_galerkin_heat/backends/cupy_backend/index.html#spectral_galerkin_heat.backends.cupy_backend.CupyBackend">CupyBackend (class in spectral_galerkin_heat.backends.cupy_backend)</a>
 </li>
@@ -780,6 +783,8 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="api/spectral_galerkin_heat/core/property_expr/index.html#module-spectral_galerkin_heat.core.property_expr">spectral_galerkin_heat.core.property_expr</a>
 </li>
+        <li><a href="api/spectral_galerkin_heat/core/threads/index.html#module-spectral_galerkin_heat.core.threads">spectral_galerkin_heat.core.threads</a>
+</li>
         <li><a href="api/spectral_galerkin_heat/core/vector/index.html#module-spectral_galerkin_heat.core.vector">spectral_galerkin_heat.core.vector</a>
 </li>
         <li><a href="api/spectral_galerkin_heat/io_utils/index.html#module-spectral_galerkin_heat.io_utils">spectral_galerkin_heat.io_utils</a>
@@ -859,12 +864,18 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="api/spectral_galerkin_heat/physics/spectral_ops/index.html#spectral_galerkin_heat.physics.spectral_ops.reconstruct_temperature_box">reconstruct_temperature_box() (in module spectral_galerkin_heat.physics.spectral_ops)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/spectral_galerkin_heat/physics/spectral_ops/index.html#spectral_galerkin_heat.physics.spectral_ops.reconstruct_volume">reconstruct_volume() (in module spectral_galerkin_heat.physics.spectral_ops)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/spectral_galerkin_heat/core/parameters/index.html#spectral_galerkin_heat.core.parameters.LaserParams.ref_area">ref_area (spectral_galerkin_heat.core.parameters.LaserParams property)</a>
 </li>
+      <li><a href="api/spectral_galerkin_heat/physics/spectral_cpu_kernels/index.html#spectral_galerkin_heat.physics.spectral_cpu_kernels.relax_modes">relax_modes() (in module spectral_galerkin_heat.physics.spectral_cpu_kernels)</a>
+
+      <ul>
+        <li><a href="api/spectral_galerkin_heat/physics/spectral_gpu_kernels/index.html#spectral_galerkin_heat.physics.spectral_gpu_kernels.relax_modes">(in module spectral_galerkin_heat.physics.spectral_gpu_kernels)</a>
+</li>
+      </ul></li>
       <li><a href="api/spectral_galerkin_heat/analytical/rosenthal/index.html#spectral_galerkin_heat.analytical.rosenthal.rosenthal_field">rosenthal_field() (in module spectral_galerkin_heat.analytical.rosenthal)</a>
 </li>
       <li><a href="api/spectral_galerkin_heat/runner/index.html#spectral_galerkin_heat.runner.StandaloneHeatRunner.run">run() (spectral_galerkin_heat.runner.StandaloneHeatRunner method)</a>
@@ -979,6 +990,13 @@ window.runMermaid = runMermaid;</script>
 </li>
       </ul></li>
       <li>
+    spectral_galerkin_heat.core.threads
+
+      <ul>
+        <li><a href="api/spectral_galerkin_heat/core/threads/index.html#module-spectral_galerkin_heat.core.threads">module</a>
+</li>
+      </ul></li>
+      <li>
     spectral_galerkin_heat.core.vector
 
       <ul>
@@ -999,6 +1017,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="api/spectral_galerkin_heat/io_utils/compute_L2_error/index.html#module-spectral_galerkin_heat.io_utils.compute_L2_error">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     spectral_galerkin_heat.io_utils.gcode_path
 
@@ -1006,8 +1026,6 @@ window.runMermaid = runMermaid;</script>
         <li><a href="api/spectral_galerkin_heat/io_utils/gcode_path/index.html#module-spectral_galerkin_heat.io_utils.gcode_path">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     spectral_galerkin_heat.io_utils.slices
 
@@ -1152,14 +1170,20 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="api/spectral_galerkin_heat/physics/spectral_state/index.html#spectral_galerkin_heat.physics.spectral_state.FineMeshState.update">update() (spectral_galerkin_heat.physics.spectral_state.FineMeshState method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/spectral_galerkin_heat/physics/spectral_ops/index.html#spectral_galerkin_heat.physics.spectral_ops.update_latent_heat_history">update_latent_heat_history() (in module spectral_galerkin_heat.physics.spectral_ops)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/spectral_galerkin_heat/physics/spectral_cpu_kernels/index.html#spectral_galerkin_heat.physics.spectral_cpu_kernels.update_modes_etd1">update_modes_etd1() (in module spectral_galerkin_heat.physics.spectral_cpu_kernels)</a>
 
       <ul>
         <li><a href="api/spectral_galerkin_heat/physics/spectral_gpu_kernels/index.html#spectral_galerkin_heat.physics.spectral_gpu_kernels.update_modes_etd1">(in module spectral_galerkin_heat.physics.spectral_gpu_kernels)</a>
+</li>
+      </ul></li>
+      <li><a href="api/spectral_galerkin_heat/physics/spectral_cpu_kernels/index.html#spectral_galerkin_heat.physics.spectral_cpu_kernels.update_modes_etd1_source">update_modes_etd1_source() (in module spectral_galerkin_heat.physics.spectral_cpu_kernels)</a>
+
+      <ul>
+        <li><a href="api/spectral_galerkin_heat/physics/spectral_gpu_kernels/index.html#spectral_galerkin_heat.physics.spectral_gpu_kernels.update_modes_etd1_source">(in module spectral_galerkin_heat.physics.spectral_gpu_kernels)</a>
 </li>
       </ul></li>
   </ul></td>

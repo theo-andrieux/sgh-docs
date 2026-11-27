@@ -1,0 +1,342 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reproducing Results from the Paper &mdash; spectral_galerkin_heat 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8d563738"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Status &amp; Access" href="status.html" />
+    <link rel="prev" title="Examples" href="examples.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            spectral_galerkin_heat
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory &amp; Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation &amp; Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="outputs.html">Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Reproducing Results from the Paper</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figs-35-linear-single-scan">Figs. 3–5: linear single scan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figs-69-nonlinear-single-scan">Figs. 6–9: nonlinear single scan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figs-10-and-11-complexity-and-performance-comparisons">Figs. 10 and 11: complexity and performance comparisons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figs-12-and-14-smartscan-case-study">Figs. 12 and 14: SmartScan case study</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#scan-paths">Scan paths</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="status.html">Status &amp; Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing &amp; Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ARCHITECTURE.html">Architecture &amp; Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">spectral_galerkin_heat</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Reproducing Results from the Paper</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/paper.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="reproducing-results-from-the-paper">
+<h1>Reproducing Results from the Paper<a class="headerlink" href="#reproducing-results-from-the-paper" title="Link to this heading"></a></h1>
+<p>The folder <code class="docutils literal notranslate"><span class="pre">simulations/paper/</span></code> contains the scripts and configuration files needed to run the
+simulations of the paper:</p>
+<blockquote>
+<div><p>T. Andrieux, A. Ntinos, M. V. Upadhyay, <em>Efficient spectral Galerkin framework for nonlinear
+transient heat transfer in finite domains</em>.</p>
+</div></blockquote>
+<p>Run every command from the repository root. The GPU cases need the GPU environment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync<span class="w"> </span>--extra<span class="w"> </span>gpu
+</pre></div>
+</div>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Figures</p></th>
+<th class="head"><p>Case</p></th>
+<th class="head"><p>Command</p></th>
+<th class="head"><p>Hardware</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>3–5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fig03-05_linear/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">main.py</span></code>, then <code class="docutils literal notranslate"><span class="pre">analytical_references.py</span></code></p></td>
+<td><p>CPU</p></td>
+</tr>
+<tr class="row-odd"><td><p>6–9</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fig06-09_nonlinear/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">main.py</span></code></p></td>
+<td><p>GPU</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fig10_sg_runtime/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sweep.py</span></code>, then <code class="docutils literal notranslate"><span class="pre">plot.py</span></code></p></td>
+<td><p>one CPU core</p></td>
+</tr>
+<tr class="row-odd"><td><p>11</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fig11_cpu_vs_gpu/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sweep.py</span></code></p></td>
+<td><p>GPU, and CPU on all cores</p></td>
+</tr>
+<tr class="row-even"><td><p>12</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fig12_smartscan_linear/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">run_smartscan.py</span></code></p></td>
+<td><p>GPU</p></td>
+</tr>
+<tr class="row-odd"><td><p>14</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fig14_smartscan_nonlinear/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">run_smartscan.py</span></code></p></td>
+<td><p>GPU</p></td>
+</tr>
+</tbody>
+</table>
+<p>Each case folder contains a <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> in the same format as the <a class="reference internal" href="examples.html"><span class="doc">Examples</span></a>. Three scripts
+run the cases:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">simulations/main.py</span></code> runs a single configuration.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">simulations/paper/sweep.py</span></code> runs one configuration on a set of grids.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">simulations/paper/run_smartscan.py</span></code> runs four scan strategies and records a thermal-uniformity
+metric after each island.</p></li>
+</ul>
+<p>In the single-scan cases (Figs. 3–11), a Gaussian laser beam of 24 W and radius 30 µm scans a 316L
+cuboid at 0.15 m/s. The nonlinear cases (Figs. 6–11) share the same material, with
+temperature-dependent conductivity, density and heat capacity, latent heat of fusion, evaporation
+at the top face and convection at the bottom face (<span class="math notranslate nohighlight">\(h_c = 3000\)</span> W/(m²·K)).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Depending on the version of the code, results may differ slightly. Runtimes depend on the machine;
+the hardware used for each run is reported in the paper.</p>
+</div>
+</section>
+<section id="figs-35-linear-single-scan">
+<span id="paper-linear"></span><h2>Figs. 3–5: linear single scan<a class="headerlink" href="#figs-35-linear-single-scan" title="Link to this heading"></a></h2>
+<p><a class="reference download internal" download="" href="_downloads/ca6ff0d59d7ba5ea8ecc3c7f925eb7b7/config.yaml"><code class="xref download docutils literal notranslate"><span class="pre">config.yaml</span></code></a> scans the beam along the
+centerline of a 2 × 1 × 0.5 mm³ domain, on a <span class="math notranslate nohighlight">\(256 \times 128 \times 512\)</span> grid, with constant
+properties and no surface losses. The <code class="docutils literal notranslate"><span class="pre">cpu_linear</span></code> backend applies the laser source alone, without
+latent heat, evaporation or Picard iteration.
+<a class="reference download internal" download="" href="_downloads/51007818a0f5b30b0e42999e18da0443/analytical_references.py"><code class="xref download docutils literal notranslate"><span class="pre">analytical_references.py</span></code></a>
+evaluates the Eagar–Tsai and Rosenthal solutions on the same grid and compares the SG field with
+Eagar–Tsai.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/main.py<span class="w"> </span>simulations/paper/fig03-05_linear/config.yaml
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/paper/fig03-05_linear/analytical_references.py
+</pre></div>
+</div>
+<p>The first command writes the SG field to <code class="docutils literal notranslate"><span class="pre">out/&lt;timestamp&gt;_paper_fig03-05_linear/fields/</span></code>. The
+second reads the latest such run (or the file given with <code class="docutils literal notranslate"><span class="pre">--sg</span></code>), writes
+<code class="docutils literal notranslate"><span class="pre">out/paper_fig03-05_references/eagar_tsai.xmf</span></code> and <code class="docutils literal notranslate"><span class="pre">rosenthal.xmf</span></code>, and prints the relative
+<span class="math notranslate nohighlight">\(L^2\)</span> difference between the SG field and Eagar–Tsai.</p>
+</section>
+<section id="figs-69-nonlinear-single-scan">
+<span id="paper-nonlinear"></span><h2>Figs. 6–9: nonlinear single scan<a class="headerlink" href="#figs-69-nonlinear-single-scan" title="Link to this heading"></a></h2>
+<p><a class="reference download internal" download="" href="_downloads/c2f9bba684cad282edbbcec942704e20/config.yaml"><code class="xref download docutils literal notranslate"><span class="pre">config.yaml</span></code></a> solves the nonlinear
+problem in the same 2 × 1 × 0.5 mm³ domain, on a <span class="math notranslate nohighlight">\(256 \times 128 \times 768\)</span> regular grid. It
+writes the volume field every 1000 steps and at the end of the run (step 6000, <span class="math notranslate nohighlight">\(t = 12\)</span> ms).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/main.py<span class="w"> </span>simulations/paper/fig06-09_nonlinear/config.yaml
+</pre></div>
+</div>
+<p>The paper compares this field with a finite-element (FE) reference. Given a temperature field in
+XDMF format, the <code class="docutils literal notranslate"><span class="pre">compute_L2_error</span></code> tool compares the last time step of both files:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>spectral_galerkin_heat.io_utils.compute_L2_error<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>path/to/your_temperature_field.xdmf<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>out/&lt;run_dir&gt;/fields/field_step006000.xmf<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--attr-a<span class="w"> </span>Temperature<span class="w"> </span>--attr-b<span class="w"> </span>temperature<span class="w"> </span>--no-error-output
+</pre></div>
+</div>
+</section>
+<section id="figs-10-and-11-complexity-and-performance-comparisons">
+<span id="paper-runtime"></span><h2>Figs. 10 and 11: complexity and performance comparisons<a class="headerlink" href="#figs-10-and-11-complexity-and-performance-comparisons" title="Link to this heading"></a></h2>
+<p>Both figures use a reduced single scan: a 1 × 0.5 × 0.25 mm³ domain, with the laser starting at
+<span class="math notranslate nohighlight">\(x = L_x/4\)</span> on the centerline and scanning for 1 ms. A <code class="docutils literal notranslate"><span class="pre">sweep.yaml</span></code> lists the grids to run:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Fig. 10</p></th>
+<th class="head"><p>Fig. 11</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Grids</p></td>
+<td><p><span class="math notranslate nohighlight">\(8 \times 5 \times 12\)</span> to <span class="math notranslate nohighlight">\(384 \times 192 \times 300\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(16 \times 8 \times 8\)</span> to <span class="math notranslate nohighlight">\(1024 \times 512 \times 512\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Precision</p></td>
+<td><p>double</p></td>
+<td><p>single</p></td>
+</tr>
+<tr class="row-even"><td><p>Hardware</p></td>
+<td><p>one CPU core</p></td>
+<td><p>GPU, and CPU on all cores</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Fig. 11 runs in single precision on both the GPU and the CPU, so that the two are compared on equal
+terms. Most consumer and workstation GPUs deliver only a small fraction of their single-precision
+throughput in double precision.</p>
+</div>
+<p>To run the two set of simulations:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/paper/sweep.py<span class="w"> </span>simulations/paper/fig10_sg_runtime/sweep.yaml
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/paper/fig10_sg_runtime/plot.py
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/paper/sweep.py<span class="w"> </span>simulations/paper/fig11_cpu_vs_gpu/sweep.yaml
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">sweep.py</span></code> runs each grid and appends its measured runtime to <code class="docutils literal notranslate"><span class="pre">runtime.csv</span></code>. For Fig. 10 it also
+writes <code class="docutils literal notranslate"><span class="pre">errors.csv</span></code>, the relative <span class="math notranslate nohighlight">\(L^2\)</span> error of each grid against the finest one, and <code class="docutils literal notranslate"><span class="pre">plot.py</span></code>
+draws the two panels of the figure into <code class="docutils literal notranslate"><span class="pre">out/paper_fig10_sg_runtime/figures/</span></code>. Results go to
+<code class="docutils literal notranslate"><span class="pre">out/paper_fig10_sg_runtime/</span></code> and <code class="docutils literal notranslate"><span class="pre">out/paper_fig11_cpu_vs_gpu/</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">runtime.csv</span></code> grows with each sweep; delete it before a new one. The FE curve of Fig. 10 is not
+computed here; <code class="docutils literal notranslate"><span class="pre">plot.py</span></code> adds it when the sweep folder contains a <code class="docutils literal notranslate"><span class="pre">fe_results.csv</span></code>.</p>
+</section>
+<section id="figs-12-and-14-smartscan-case-study">
+<span id="paper-smartscan"></span><h2>Figs. 12 and 14: SmartScan case study<a class="headerlink" href="#figs-12-and-14-smartscan-case-study" title="Link to this heading"></a></h2>
+<p>These cases reproduce the island scan-strategy study of
+<a class="reference external" href="https://doi.org/10.1016/j.addma.2022.102643">Ramani et al. (2022)</a>. A 60 × 60 × 0.2 mm³ 316L plate
+is scanned over 100 islands of 5 × 5 mm², each with 25 hatch lines at 600 mm/s and 200 W.
+Convection is set to <span class="math notranslate nohighlight">\(h = 25\)</span> W/(m²·K).</p>
+<p><a class="reference download internal" download="" href="_downloads/686de13148ccdee20b53eaea564de528/config.yaml"><code class="xref download docutils literal notranslate"><span class="pre">fig12</span> <span class="pre">config.yaml</span></code></a> solves the
+case in a linear configuration, reproducing the linear thermal model of Ramani et al. It uses their
+200 µm in-plane grid, with a finer resolution in <span class="math notranslate nohighlight">\(z\)</span> (<span class="math notranslate nohighlight">\(300 \times 300 \times 4\)</span>), and a time step of
+1/3000 s.
+<a class="reference download internal" download="" href="_downloads/b92904385036cf458d9885b73b99d301/config.yaml"><code class="xref download docutils literal notranslate"><span class="pre">fig14</span> <span class="pre">config.yaml</span></code></a> is the
+same case with latent heat and evaporation, on a refined <span class="math notranslate nohighlight">\(1200 \times 1200 \times 4\)</span> grid with a
+time step of 1/12000 s.</p>
+<p><code class="docutils literal notranslate"><span class="pre">run_smartscan.py</span></code> runs the four strategies one after another. After each island it computes the
+thermal-uniformity metric <span class="math notranslate nohighlight">\(R\)</span> as defined by Ramani et al.: the top-surface temperature is fitted
+with radial basis functions, and <span class="math notranslate nohighlight">\(R\)</span> is the standard deviation of the fitted temperature divided by
+the melting temperature (1658 K).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/paper/run_smartscan.py<span class="w"> </span>simulations/paper/fig12_smartscan_linear/config.yaml
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>simulations/paper/run_smartscan.py<span class="w"> </span>simulations/paper/fig14_smartscan_nonlinear/config.yaml
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--strategies</span> <span class="pre">smartscan</span> <span class="pre">lhi</span></code> runs a subset of <code class="docutils literal notranslate"><span class="pre">successive</span></code>, <code class="docutils literal notranslate"><span class="pre">successive_chessboard</span></code>, <code class="docutils literal notranslate"><span class="pre">lhi</span></code>,
+<code class="docutils literal notranslate"><span class="pre">smartscan</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--islands</span> <span class="pre">5</span></code> stops each strategy after five islands.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--backend</span> <span class="pre">cpu</span></code> overrides <code class="docutils literal notranslate"><span class="pre">simulation.backend</span></code>.</p></li>
+</ul>
+<p>Results go to <code class="docutils literal notranslate"><span class="pre">out/&lt;run_tag&gt;/&lt;strategy&gt;/</span></code>, or to the folder given with <code class="docutils literal notranslate"><span class="pre">--out</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">thermal_uniformity.csv</span></code>: one row per island, with <span class="math notranslate nohighlight">\(R\)</span>, the peak surface temperature and the
+mean number of Picard iterations.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">island_025.xmf</span></code> to <code class="docutils literal notranslate"><span class="pre">island_100.xmf</span></code>: the top-surface temperature after 25, 50, 75 and 100
+islands, readable in ParaView.</p></li>
+</ul>
+<p>The log, <code class="docutils literal notranslate"><span class="pre">out/&lt;run_tag&gt;/smartscan.log</span></code>, prints the mean <span class="math notranslate nohighlight">\(R\)</span> of each strategy at its end. These
+simulations were initially run on a Quadro RTX 5000: the linear case took about 17 min and the
+nonlinear case about 16 h.</p>
+<section id="scan-paths">
+<h3>Scan paths<a class="headerlink" href="#scan-paths" title="Link to this heading"></a></h3>
+<p>The folder <code class="docutils literal notranslate"><span class="pre">smartscan_gcodes/</span></code> contains the G-code files of the four strategies.</p>
+<ul class="simple">
+<li><p>Island 1 is in the bottom-left corner. The numbers grow along each row and change direction on
+every other row, so consecutive islands are always neighbors.</p></li>
+<li><p>Odd-numbered islands have scan lines along <span class="math notranslate nohighlight">\(x\)</span>, even-numbered islands along <span class="math notranslate nohighlight">\(y\)</span>.</p></li>
+<li><p>The laser jumps between islands take no time.</p></li>
+</ul>
+<p>The successive strategy scans islands 1 to 100 in order. The successive chessboard scans the odd
+islands, then the even ones. The LHI and SmartScan orders are those listed in the appendix of
+Ramani et al.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="examples.html" class="btn btn-neutral float-left" title="Examples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="status.html" class="btn btn-neutral float-right" title="Status &amp; Access" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026 Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris, Route de Saclay, Palaiseau, 91128, France.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

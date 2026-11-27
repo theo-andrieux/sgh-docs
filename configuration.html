@@ -65,6 +65,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="outputs.html">Output Types</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="paper.html">Reproducing Results from the Paper</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">About:</span></p>
 <ul>
@@ -105,7 +106,7 @@
 <h1>Configuration Guide<a class="headerlink" href="#configuration-guide" title="Link to this heading"></a></h1>
 <p>Simulations are configured with YAML files that map the physical properties and runtime
 settings. Example configurations live under <code class="docutils literal notranslate"><span class="pre">simulations/examples/</span></code>; this page mirrors
-<a class="reference download internal" download="" href="_downloads/b5f585ecaf13985996efaeeb7bbc68ae/02_single_track.yaml"><code class="xref download docutils literal notranslate"><span class="pre">02_single_track.yaml</span></code></a>. For a
+<a class="reference download internal" download="" href="_downloads/fb3d66964c6496514cd60b1dee61649f/02_single_scan.yaml"><code class="xref download docutils literal notranslate"><span class="pre">02_single_scan.yaml</span></code></a>. For a
 walkthrough of the examples, see <a class="reference internal" href="examples.html"><span class="doc">Examples</span></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -129,6 +130,8 @@ below.</p>
 <li><p><strong>duration</strong>: Total physical simulation time (<code class="docutils literal notranslate"><span class="pre">s</span></code>).</p></li>
 <li><p><strong>dt</strong>: Time step size (<code class="docutils literal notranslate"><span class="pre">s</span></code>).</p></li>
 <li><p><strong>update_interval</strong>: Steps between ETA prints to the terminal (<code class="docutils literal notranslate"><span class="pre">int</span></code>).</p></li>
+<li><p><strong>threads</strong> (optional): Number of CPU threads (<code class="docutils literal notranslate"><span class="pre">int</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> for every core), shared by the
+Numba kernels, the DCTs and BLAS. Default <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
 </ul>
 <p>The following keys control the non-linear (temperature-dependent property) solve. They are only
 needed when the material properties are given as temperature-dependent branches (see <code class="docutils literal notranslate"><span class="pre">material</span></code>
@@ -173,9 +176,10 @@ is cheaper than a full-grid transform).</p></li>
 </ul>
 <p>Box-mode keys:</p>
 <ul class="simple">
-<li><p><strong>refinement</strong>: Fine cells per coarse cell, per axis (<code class="docutils literal notranslate"><span class="pre">int</span></code>, default <code class="docutils literal notranslate"><span class="pre">4</span></code>). The fine spacing is
+<li><p><strong>refinement</strong>: Fine cells per coarse cell, per axis (<code class="docutils literal notranslate"><span class="pre">int</span></code>, default <code class="docutils literal notranslate"><span class="pre">1</span></code>). The fine spacing is
 the coarse spacing divided by this factor.</p></li>
-<li><p><strong>box_size</strong>: Extent <code class="docutils literal notranslate"><span class="pre">[Lx,</span> <span class="pre">Ly,</span> <span class="pre">Lz]</span></code> of the box in metres (default <code class="docutils literal notranslate"><span class="pre">[0.9e-3,</span> <span class="pre">0.9e-3,</span> <span class="pre">0.04e-3]</span></code>).
+<li><p><strong>box_size</strong>: Extent <code class="docutils literal notranslate"><span class="pre">[Lx,</span> <span class="pre">Ly,</span> <span class="pre">Lz]</span></code> of the box in metres, as a plain list or the <code class="docutils literal notranslate"><span class="pre">{value,</span> <span class="pre">unit}</span></code>
+mapping form (default <code class="docutils literal notranslate"><span class="pre">[0.9e-3,</span> <span class="pre">0.9e-3,</span> <span class="pre">0.04e-3]</span></code>).
 The x/y extents form a window that tracks the laser; the z extent is the near-surface depth.</p></li>
 </ul>
 <p>In box mode the box must enclose the melt pool: the latent-heat source is projected onto the
