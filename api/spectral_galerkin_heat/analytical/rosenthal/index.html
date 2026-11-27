@@ -1,0 +1,199 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>spectral_galerkin_heat.analytical.rosenthal &mdash; spectral_galerkin_heat 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="spectral_galerkin_heat.backends" href="../../backends/index.html" />
+    <link rel="prev" title="spectral_galerkin_heat.analytical.eagar_tsai" href="../eagar_tsai/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            spectral_galerkin_heat
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../theory.html">Theory &amp; Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../validation.html">Validation &amp; Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../outputs.html">Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../status.html">Status &amp; Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../citing.html">Citing &amp; Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../ARCHITECTURE.html">Architecture &amp; Design</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">spectral_galerkin_heat</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">spectral_galerkin_heat.analytical</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../backends/index.html">spectral_galerkin_heat.backends</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/index.html">spectral_galerkin_heat.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../io_utils/index.html">spectral_galerkin_heat.io_utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../physics/index.html">spectral_galerkin_heat.physics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../runner/index.html">spectral_galerkin_heat.runner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../solvers/index.html">spectral_galerkin_heat.solvers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">spectral_galerkin_heat</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">spectral_galerkin_heat</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">spectral_galerkin_heat.analytical</a></li>
+      <li class="breadcrumb-item active">spectral_galerkin_heat.analytical.rosenthal</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/api/spectral_galerkin_heat/analytical/rosenthal/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-spectral_galerkin_heat.analytical.rosenthal">
+<span id="spectral-galerkin-heat-analytical-rosenthal"></span><h1>spectral_galerkin_heat.analytical.rosenthal<a class="headerlink" href="#module-spectral_galerkin_heat.analytical.rosenthal" title="Link to this heading"></a></h1>
+<p>Rosenthal quasi-steady solution for a moving point source, with wall images.</p>
+<p>Reference: D. Rosenthal, The theory of moving sources of heat and its
+application to metal treatments, Transactions of the ASME 68 (1946) 849-866.</p>
+<p>In the laser frame (xi = x - x_laser, R the distance to the source):</p>
+<blockquote>
+<div><p>T - T0 = A P / (2 pi k) * exp[-v (xi + R) / (2 alpha)] / R</p>
+</div></blockquote>
+<p>for a source moving in +x at speed v on the surface of a semi-infinite body.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spectral_galerkin_heat.analytical.rosenthal.rosenthal_field" title="spectral_galerkin_heat.analytical.rosenthal.rosenthal_field"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rosenthal_field</span></code></a>(x, y, z, *, rho, k, Cp, T0, A, P, Ly, ...)</p></td>
+<td><p>Rosenthal temperature field on the grid <code class="docutils literal notranslate"><span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">z</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.analytical.rosenthal.rosenthal_field">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.analytical.rosenthal.</span></span><span class="sig-name descname"><span class="pre">rosenthal_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">rho</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Cp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ly</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Lz</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_laser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_laser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_min</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-09</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">images</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.analytical.rosenthal.rosenthal_field" title="Link to this definition"></a></dt>
+<dd><p>Rosenthal temperature field on the grid <code class="docutils literal notranslate"><span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">z</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>1-D arrays</em>) – Evaluation coordinates (m), in the domain frame.</p></li>
+<li><p><strong>y</strong> (<em>1-D arrays</em>) – Evaluation coordinates (m), in the domain frame.</p></li>
+<li><p><strong>z</strong> (<em>1-D arrays</em>) – Evaluation coordinates (m), in the domain frame.</p></li>
+<li><p><strong>rho</strong> (<em>float</em>) – Density, conductivity, heat capacity, ambient temperature.</p></li>
+<li><p><strong>k</strong> (<em>float</em>) – Density, conductivity, heat capacity, ambient temperature.</p></li>
+<li><p><strong>Cp</strong> (<em>float</em>) – Density, conductivity, heat capacity, ambient temperature.</p></li>
+<li><p><strong>T0</strong> (<em>float</em>) – Density, conductivity, heat capacity, ambient temperature.</p></li>
+<li><p><strong>A</strong> (<em>float</em>) – Absorptivity and laser power (W).</p></li>
+<li><p><strong>P</strong> (<em>float</em>) – Absorptivity and laser power (W).</p></li>
+<li><p><strong>Ly</strong> (<em>float</em>) – Domain width and height (m), used to place the image sources.</p></li>
+<li><p><strong>Lz</strong> (<em>float</em>) – Domain width and height (m), used to place the image sources.</p></li>
+<li><p><strong>x_laser</strong> (<em>float</em>) – Source position (m) on the top face <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">Lz</span></code>.</p></li>
+<li><p><strong>y_laser</strong> (<em>float</em>) – Source position (m) on the top face <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">Lz</span></code>.</p></li>
+<li><p><strong>v</strong> (<em>float</em>) – Laser speed along +x (m/s).</p></li>
+<li><p><strong>r_min</strong> (<em>float</em>) – Distance floor (m) that keeps the source point finite.</p></li>
+<li><p><strong>images</strong> (<em>bool</em><em>, </em><em>default True</em>) – Add images across the scan-parallel walls <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">Ly</span></code> and
+the bottom <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">0</span></code>. The quasi-steady solution has no image across the
+x walls (the source is taken to have travelled from x = -inf).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>ndarray, shape (z.size, y.size, x.size), float64</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../eagar_tsai/index.html" class="btn btn-neutral float-left" title="spectral_galerkin_heat.analytical.eagar_tsai" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../backends/index.html" class="btn btn-neutral float-right" title="spectral_galerkin_heat.backends" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026 Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris, Route de Saclay, Palaiseau, 91128, France.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

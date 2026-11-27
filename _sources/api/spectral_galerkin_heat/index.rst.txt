@@ -51,6 +51,7 @@ Submodules
 .. toctree::
    :maxdepth: 1
 
+   /api/spectral_galerkin_heat/analytical/index
    /api/spectral_galerkin_heat/backends/index
    /api/spectral_galerkin_heat/core/index
    /api/spectral_galerkin_heat/io_utils/index

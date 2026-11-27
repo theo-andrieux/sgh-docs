@@ -1,0 +1,101 @@
+spectral_galerkin_heat.analytical.eagar_tsai
+============================================
+
+.. py:module:: spectral_galerkin_heat.analytical.eagar_tsai
+
+.. autoapi-nested-parse::
+
+   Eagar-Tsai solution for a moving Gaussian heat source, with wall images.
+
+   Reference: T. W. Eagar, N. S. Tsai, Temperature fields produced by traveling
+   distributed heat sources, Welding Journal 62 (12) (1983) 346s-355s.
+
+   In the laser frame (xi = x - x_laser, eta = y - y_laser, depth d = Lz - z):
+
+       T - T0 = A P / [pi rho Cp sqrt(pi alpha)]
+                * int_0^t  exp[-((xi + v tau)^2 + eta^2) / (4 alpha tau + sigma^2)
+                                - d^2 / (4 alpha tau)]
+                           / [sqrt(tau) (4 alpha tau + sigma^2)]  d tau
+
+   with sigma^2 = r_b^2 / 2, where r_b is the 1/e^2 beam radius used by the solver,
+   ``I(r) = 2 A P / (pi r_b^2) exp(-2 r^2 / r_b^2)``.
+
+   Time-stepped source. Passing the solver's ``dt`` here: the source emitting at
+   time t' sits where the laser was at the start of its step.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   spectral_galerkin_heat.analytical.eagar_tsai.eagar_tsai_field
+
+
+Module Contents
+---------------
+
+.. py:function:: eagar_tsai_field(x, y, z, *, rho, k, Cp, T0, A, P, r_b, Lx, Ly, Lz, x_laser, y_laser, v, t_total, dt = None, n_tau = 400, tau_min = 1e-10, images = True)
+
+   Eagar-Tsai temperature field on the grid ``x, y, z``.
+
+   The field is evaluated at the instant the laser sits at
+   ``(x_laser, y_laser)`` on the top face ``z = Lz``, after travelling at
+   constant signed velocity ``v`` along x for ``t_total`` seconds.
+
+   :param x: Evaluation coordinates (m), in the domain frame ``[0, Lx] x [0, Ly] x
+             [0, Lz]``.
+   :type x: 1-D arrays
+   :param y: Evaluation coordinates (m), in the domain frame ``[0, Lx] x [0, Ly] x
+             [0, Lz]``.
+   :type y: 1-D arrays
+   :param z: Evaluation coordinates (m), in the domain frame ``[0, Lx] x [0, Ly] x
+             [0, Lz]``.
+   :type z: 1-D arrays
+   :param rho: Density, conductivity, heat capacity, initial and ambient temperature.
+   :type rho: float
+   :param k: Density, conductivity, heat capacity, initial and ambient temperature.
+   :type k: float
+   :param Cp: Density, conductivity, heat capacity, initial and ambient temperature.
+   :type Cp: float
+   :param T0: Density, conductivity, heat capacity, initial and ambient temperature.
+   :type T0: float
+   :param A: Absorptivity, laser power (W) and 1/e^2 beam radius (m).
+   :type A: float
+   :param P: Absorptivity, laser power (W) and 1/e^2 beam radius (m).
+   :type P: float
+   :param r_b: Absorptivity, laser power (W) and 1/e^2 beam radius (m).
+   :type r_b: float
+   :param Lx: Domain size (m), used to place the image sources.
+   :type Lx: float
+   :param Ly: Domain size (m), used to place the image sources.
+   :type Ly: float
+   :param Lz: Domain size (m), used to place the image sources.
+   :type Lz: float
+   :param x_laser: Laser position (m) at the evaluation instant.
+   :type x_laser: float
+   :param y_laser: Laser position (m) at the evaluation instant.
+   :type y_laser: float
+   :param v: Signed laser velocity along x (m/s).
+   :type v: float
+   :param t_total: Travel time (s), the upper bound of the tau integral.
+   :type t_total: float
+   :param dt: Solver time step (s). When given, the source is held at its
+              start-of-step position over each step, as in the solver.
+   :type dt: float, optional
+   :param n_tau: Number of geometric quadrature points and lower cut-off of the tau
+                 integral.
+   :type n_tau: int, float
+   :param tau_min: Number of geometric quadrature points and lower cut-off of the tau
+                   integral.
+   :type tau_min: int, float
+   :param images: Add five image sources (reflections across x = 0, x = Lx, y = 0,
+                  y = Ly and the bottom z = 0) so the field satisfies the insulated walls.
+                  The heated top face needs no image. False returns the bare
+                  semi-infinite solution.
+   :type images: bool, default True
+
+   :rtype: ndarray, shape (z.size, y.size, x.size), float64
+
+

@@ -1,0 +1,73 @@
+spectral_galerkin_heat.analytical.rosenthal
+===========================================
+
+.. py:module:: spectral_galerkin_heat.analytical.rosenthal
+
+.. autoapi-nested-parse::
+
+   Rosenthal quasi-steady solution for a moving point source, with wall images.
+
+   Reference: D. Rosenthal, The theory of moving sources of heat and its
+   application to metal treatments, Transactions of the ASME 68 (1946) 849-866.
+
+   In the laser frame (xi = x - x_laser, R the distance to the source):
+
+       T - T0 = A P / (2 pi k) * exp[-v (xi + R) / (2 alpha)] / R
+
+   for a source moving in +x at speed v on the surface of a semi-infinite body.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   spectral_galerkin_heat.analytical.rosenthal.rosenthal_field
+
+
+Module Contents
+---------------
+
+.. py:function:: rosenthal_field(x, y, z, *, rho, k, Cp, T0, A, P, Ly, Lz, x_laser, y_laser, v, r_min = 1e-09, images = True)
+
+   Rosenthal temperature field on the grid ``x, y, z``.
+
+   :param x: Evaluation coordinates (m), in the domain frame.
+   :type x: 1-D arrays
+   :param y: Evaluation coordinates (m), in the domain frame.
+   :type y: 1-D arrays
+   :param z: Evaluation coordinates (m), in the domain frame.
+   :type z: 1-D arrays
+   :param rho: Density, conductivity, heat capacity, ambient temperature.
+   :type rho: float
+   :param k: Density, conductivity, heat capacity, ambient temperature.
+   :type k: float
+   :param Cp: Density, conductivity, heat capacity, ambient temperature.
+   :type Cp: float
+   :param T0: Density, conductivity, heat capacity, ambient temperature.
+   :type T0: float
+   :param A: Absorptivity and laser power (W).
+   :type A: float
+   :param P: Absorptivity and laser power (W).
+   :type P: float
+   :param Ly: Domain width and height (m), used to place the image sources.
+   :type Ly: float
+   :param Lz: Domain width and height (m), used to place the image sources.
+   :type Lz: float
+   :param x_laser: Source position (m) on the top face ``z = Lz``.
+   :type x_laser: float
+   :param y_laser: Source position (m) on the top face ``z = Lz``.
+   :type y_laser: float
+   :param v: Laser speed along +x (m/s).
+   :type v: float
+   :param r_min: Distance floor (m) that keeps the source point finite.
+   :type r_min: float
+   :param images: Add images across the scan-parallel walls ``y = 0``, ``y = Ly`` and
+                  the bottom ``z = 0``. The quasi-steady solution has no image across the
+                  x walls (the source is taken to have travelled from x = -inf).
+   :type images: bool, default True
+
+   :rtype: ndarray, shape (z.size, y.size, x.size), float64
+
+

@@ -1,0 +1,231 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>spectral_galerkin_heat.analytical.eagar_tsai &mdash; spectral_galerkin_heat 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="spectral_galerkin_heat.analytical.rosenthal" href="../rosenthal/index.html" />
+    <link rel="prev" title="spectral_galerkin_heat.analytical" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            spectral_galerkin_heat
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../theory.html">Theory &amp; Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../validation.html">Validation &amp; Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../outputs.html">Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../status.html">Status &amp; Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../citing.html">Citing &amp; Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../ARCHITECTURE.html">Architecture &amp; Design</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">spectral_galerkin_heat</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">spectral_galerkin_heat.analytical</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../backends/index.html">spectral_galerkin_heat.backends</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/index.html">spectral_galerkin_heat.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../io_utils/index.html">spectral_galerkin_heat.io_utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../physics/index.html">spectral_galerkin_heat.physics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../runner/index.html">spectral_galerkin_heat.runner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../solvers/index.html">spectral_galerkin_heat.solvers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">spectral_galerkin_heat</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">spectral_galerkin_heat</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">spectral_galerkin_heat.analytical</a></li>
+      <li class="breadcrumb-item active">spectral_galerkin_heat.analytical.eagar_tsai</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/api/spectral_galerkin_heat/analytical/eagar_tsai/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-spectral_galerkin_heat.analytical.eagar_tsai">
+<span id="spectral-galerkin-heat-analytical-eagar-tsai"></span><h1>spectral_galerkin_heat.analytical.eagar_tsai<a class="headerlink" href="#module-spectral_galerkin_heat.analytical.eagar_tsai" title="Link to this heading"></a></h1>
+<p>Eagar-Tsai solution for a moving Gaussian heat source, with wall images.</p>
+<p>Reference: T. W. Eagar, N. S. Tsai, Temperature fields produced by traveling
+distributed heat sources, Welding Journal 62 (12) (1983) 346s-355s.</p>
+<p>In the laser frame (xi = x - x_laser, eta = y - y_laser, depth d = Lz - z):</p>
+<blockquote>
+<div><dl>
+<dt>T - T0 = A P / [pi rho Cp sqrt(pi alpha)]</dt><dd><ul>
+<li><dl>
+<dt>int_0^t  exp[-((xi + v tau)^2 + eta^2) / (4 alpha tau + sigma^2)</dt><dd><blockquote>
+<div><ul class="simple">
+<li><p>d^2 / (4 alpha tau)]</p></li>
+</ul>
+</div></blockquote>
+<p>/ [sqrt(tau) (4 alpha tau + sigma^2)]  d tau</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<p>with sigma^2 = r_b^2 / 2, where r_b is the 1/e^2 beam radius used by the solver,
+<code class="docutils literal notranslate"><span class="pre">I(r)</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">A</span> <span class="pre">P</span> <span class="pre">/</span> <span class="pre">(pi</span> <span class="pre">r_b^2)</span> <span class="pre">exp(-2</span> <span class="pre">r^2</span> <span class="pre">/</span> <span class="pre">r_b^2)</span></code>.</p>
+<p>Time-stepped source. Passing the solver’s <code class="docutils literal notranslate"><span class="pre">dt</span></code> here: the source emitting at
+time t’ sits where the laser was at the start of its step.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spectral_galerkin_heat.analytical.eagar_tsai.eagar_tsai_field" title="spectral_galerkin_heat.analytical.eagar_tsai.eagar_tsai_field"><code class="xref py py-obj docutils literal notranslate"><span class="pre">eagar_tsai_field</span></code></a>(x, y, z, *, rho, k, Cp, T0, A, P, ...)</p></td>
+<td><p>Eagar-Tsai temperature field on the grid <code class="docutils literal notranslate"><span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">z</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="spectral_galerkin_heat.analytical.eagar_tsai.eagar_tsai_field">
+<span class="sig-prename descclassname"><span class="pre">spectral_galerkin_heat.analytical.eagar_tsai.</span></span><span class="sig-name descname"><span class="pre">eagar_tsai_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">rho</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Cp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Lx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ly</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Lz</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_laser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_laser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_total</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">400</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau_min</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">images</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spectral_galerkin_heat.analytical.eagar_tsai.eagar_tsai_field" title="Link to this definition"></a></dt>
+<dd><p>Eagar-Tsai temperature field on the grid <code class="docutils literal notranslate"><span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">z</span></code>.</p>
+<p>The field is evaluated at the instant the laser sits at
+<code class="docutils literal notranslate"><span class="pre">(x_laser,</span> <span class="pre">y_laser)</span></code> on the top face <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">Lz</span></code>, after travelling at
+constant signed velocity <code class="docutils literal notranslate"><span class="pre">v</span></code> along x for <code class="docutils literal notranslate"><span class="pre">t_total</span></code> seconds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>1-D arrays</em>) – Evaluation coordinates (m), in the domain frame <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">Lx]</span> <span class="pre">x</span> <span class="pre">[0,</span> <span class="pre">Ly]</span> <span class="pre">x</span>
+<span class="pre">[0,</span> <span class="pre">Lz]</span></code>.</p></li>
+<li><p><strong>y</strong> (<em>1-D arrays</em>) – Evaluation coordinates (m), in the domain frame <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">Lx]</span> <span class="pre">x</span> <span class="pre">[0,</span> <span class="pre">Ly]</span> <span class="pre">x</span>
+<span class="pre">[0,</span> <span class="pre">Lz]</span></code>.</p></li>
+<li><p><strong>z</strong> (<em>1-D arrays</em>) – Evaluation coordinates (m), in the domain frame <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">Lx]</span> <span class="pre">x</span> <span class="pre">[0,</span> <span class="pre">Ly]</span> <span class="pre">x</span>
+<span class="pre">[0,</span> <span class="pre">Lz]</span></code>.</p></li>
+<li><p><strong>rho</strong> (<em>float</em>) – Density, conductivity, heat capacity, initial and ambient temperature.</p></li>
+<li><p><strong>k</strong> (<em>float</em>) – Density, conductivity, heat capacity, initial and ambient temperature.</p></li>
+<li><p><strong>Cp</strong> (<em>float</em>) – Density, conductivity, heat capacity, initial and ambient temperature.</p></li>
+<li><p><strong>T0</strong> (<em>float</em>) – Density, conductivity, heat capacity, initial and ambient temperature.</p></li>
+<li><p><strong>A</strong> (<em>float</em>) – Absorptivity, laser power (W) and 1/e^2 beam radius (m).</p></li>
+<li><p><strong>P</strong> (<em>float</em>) – Absorptivity, laser power (W) and 1/e^2 beam radius (m).</p></li>
+<li><p><strong>r_b</strong> (<em>float</em>) – Absorptivity, laser power (W) and 1/e^2 beam radius (m).</p></li>
+<li><p><strong>Lx</strong> (<em>float</em>) – Domain size (m), used to place the image sources.</p></li>
+<li><p><strong>Ly</strong> (<em>float</em>) – Domain size (m), used to place the image sources.</p></li>
+<li><p><strong>Lz</strong> (<em>float</em>) – Domain size (m), used to place the image sources.</p></li>
+<li><p><strong>x_laser</strong> (<em>float</em>) – Laser position (m) at the evaluation instant.</p></li>
+<li><p><strong>y_laser</strong> (<em>float</em>) – Laser position (m) at the evaluation instant.</p></li>
+<li><p><strong>v</strong> (<em>float</em>) – Signed laser velocity along x (m/s).</p></li>
+<li><p><strong>t_total</strong> (<em>float</em>) – Travel time (s), the upper bound of the tau integral.</p></li>
+<li><p><strong>dt</strong> (<em>float</em><em>, </em><em>optional</em>) – Solver time step (s). When given, the source is held at its
+start-of-step position over each step, as in the solver.</p></li>
+<li><p><strong>n_tau</strong> (<em>int</em><em>, </em><em>float</em>) – Number of geometric quadrature points and lower cut-off of the tau
+integral.</p></li>
+<li><p><strong>tau_min</strong> (<em>int</em><em>, </em><em>float</em>) – Number of geometric quadrature points and lower cut-off of the tau
+integral.</p></li>
+<li><p><strong>images</strong> (<em>bool</em><em>, </em><em>default True</em>) – Add five image sources (reflections across x = 0, x = Lx, y = 0,
+y = Ly and the bottom z = 0) so the field satisfies the insulated walls.
+The heated top face needs no image. False returns the bare
+semi-infinite solution.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>ndarray, shape (z.size, y.size, x.size), float64</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="spectral_galerkin_heat.analytical" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../rosenthal/index.html" class="btn btn-neutral float-right" title="spectral_galerkin_heat.analytical.rosenthal" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026 Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS UMR 7649, Institut Polytechnique de Paris, Route de Saclay, Palaiseau, 91128, France.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
